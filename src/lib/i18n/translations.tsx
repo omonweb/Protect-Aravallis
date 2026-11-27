@@ -81,6 +81,7 @@ export interface TranslationDictionary {
     showMore: (remaining: number) => string;
     noSnapshotsTitle: string;
     noSnapshotsDesc: string;
+    noPublishedNote: string;
   };
   voices: {
     heading: string;
@@ -90,6 +91,7 @@ export interface TranslationDictionary {
     showMore: (remaining: number) => string;
     emptyTitle: string;
     emptyDesc: string;
+    noClipsDesc: string;
     tapToPlay: string;
   };
   participate: {
@@ -98,6 +100,7 @@ export interface TranslationDictionary {
     step1Tag: string;
     step1Title: string;
     step1Desc: string;
+    postersComingSoon: string;
     step2Tag: string;
     step2Title: string;
     step2Desc: string;
@@ -117,6 +120,7 @@ export interface TranslationDictionary {
   coalition: {
     heading: string;
     countLabel: (count: number) => string;
+    emptyNote: string;
   };
   footer: {
     aboutHeading: string;
@@ -231,6 +235,7 @@ export const TRANSLATIONS: Record<Language, TranslationDictionary> = {
       noSnapshotsTitle: "No Appeal Snapshots Published Yet",
       noSnapshotsDesc:
         "Send your appeal to the HPC with us in CC to have your snapshot published.",
+      noPublishedNote: "Submitted citizen appeals will appear here once published.",
     },
     voices: {
       heading: "Geotagged Public Voices",
@@ -241,6 +246,7 @@ export const TRANSLATIONS: Record<Language, TranslationDictionary> = {
       showMore: (remaining: number) => `Show More (${remaining} Remaining)`,
       emptyTitle: "No Videos Found",
       emptyDesc: "No verified recordings published for this region yet.",
+      noClipsDesc: "No citizen clips published yet. Be the first to share a 10-second geotagged clip.",
       tapToPlay: "Tap to play",
     },
     participate: {
@@ -251,6 +257,7 @@ export const TRANSLATIONS: Record<Language, TranslationDictionary> = {
       step1Title: "Sample Posters",
       step1Desc:
         "Download and print a poster or hold it up on your phone/tablet while recording your clip.",
+      postersComingSoon: "Sample posters coming soon.",
       step2Tag: "Step 02",
       step2Title: "Record a 10s Geotagged Video",
       step2Desc:
@@ -274,6 +281,7 @@ export const TRANSLATIONS: Record<Language, TranslationDictionary> = {
     coalition: {
       heading: "Associated NGOs & Organisations",
       countLabel: (count: number) => `${count} organisations on record`,
+      emptyNote: "Endorsing organisations list updating soon.",
     },
     footer: {
       aboutHeading: "Protect the Aravalli",
@@ -386,6 +394,7 @@ export const TRANSLATIONS: Record<Language, TranslationDictionary> = {
       noSnapshotsTitle: "अभी तक कोई अपील प्रकाशित नहीं हुई है",
       noSnapshotsDesc:
         "अपनी अपील HPC को हमें CC में रखकर भेजें ताकि आपका स्नैपशॉट प्रकाशित हो सके।",
+      noPublishedNote: "प्रस्तुत नागरिक अपीलें प्रकाशित होने के बाद यहाँ दिखाई देंगी।",
     },
     voices: {
       heading: "जियोटैग्ड नागरिक आवाजें",
@@ -396,6 +405,8 @@ export const TRANSLATIONS: Record<Language, TranslationDictionary> = {
       showMore: (remaining: number) => `और वीडियो देखें (${remaining} शेष)`,
       emptyTitle: "कोई वीडियो नहीं मिला",
       emptyDesc: "इस क्षेत्र के लिए अभी कोई सत्यापित रिकॉर्डिंग प्रकाशित नहीं हुई है।",
+      noClipsDesc:
+        "अभी तक कोई नागरिक वीडियो प्रकाशित नहीं हुआ है। 10-सेकंड का जियोटैग्ड वीडियो साझा करने वाले पहले व्यक्ति बनें।",
       tapToPlay: "चलाने के लिए टैप करें",
     },
     participate: {
@@ -406,6 +417,7 @@ export const TRANSLATIONS: Record<Language, TranslationDictionary> = {
       step1Title: "अभियान पोस्टर",
       step1Desc:
         "पोस्टर डाउनलोड कर प्रिंट करें या वीडियो रिकॉर्ड करते समय इसे फोन/टैबलेट पर प्रदर्शित करें।",
+      postersComingSoon: "अभियान पोस्टर जल्द ही उपलब्ध होंगे।",
       step2Tag: "चरण 02",
       step2Title: "10 से. जियोटैग्ड वीडियो बनाएं",
       step2Desc:
@@ -429,6 +441,7 @@ export const TRANSLATIONS: Record<Language, TranslationDictionary> = {
     coalition: {
       heading: "सहयोगी नागरिक संगठन व संस्थाएं",
       countLabel: (count: number) => `${count} संगठन दर्ज`,
+      emptyNote: "समर्थन करने वाले संगठनों की सूची शीघ्र ही अपडेट की जा रही है।",
     },
     footer: {
       aboutHeading: "प्रोटेक्ट द अरावली",

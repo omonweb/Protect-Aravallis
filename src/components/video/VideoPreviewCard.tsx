@@ -153,10 +153,12 @@ export function VideoPreviewCard({
             <span className="px-1.5 sm:px-2 py-0.5 bg-[#C2411D] text-[#F4F1EA] text-[9.5px] sm:text-[10px] font-semibold rounded-md shadow-xs">
               {(video as DemoVideoItem).demoIndex}
             </span>
-          ) : (
+          ) : (video as CitizenVideoItem).regionName ? (
             <span className="px-1.5 sm:px-2 py-0.5 bg-[#181E1A]/85 text-[#EAE5DA] text-[9px] sm:text-[10px] rounded-md border border-white/15 font-medium shadow-xs">
               {(video as CitizenVideoItem).regionName}
             </span>
+          ) : (
+            <span />
           )}
           <span className="px-1.5 sm:px-2 py-0.5 bg-[#181E1A]/85 text-[#F4F1EA] text-[9px] sm:text-[10px] rounded-md border border-white/15 font-medium shadow-xs">
             {formatDuration(duration)}

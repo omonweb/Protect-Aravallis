@@ -87,4 +87,23 @@ describe("i18n & Translations Unit Tests", () => {
     const resolvedAbout = emptyAboutHi || settings.aboutText;
     expect(resolvedAbout).toBe(settings.aboutText);
   });
+
+  it("provides empty-state copy in both English and Hindi", () => {
+    const en = getTranslations("en");
+    const hi = getTranslations("hi");
+
+    expect(en.participate.postersComingSoon).toBe("Sample posters coming soon.");
+    expect(en.voices.noClipsDesc).toBe(
+      "No citizen clips published yet. Be the first to share a 10-second geotagged clip."
+    );
+    expect(en.appeals.noPublishedNote).toBe(
+      "Submitted citizen appeals will appear here once published."
+    );
+    expect(en.coalition.emptyNote).toBe("Endorsing organisations list updating soon.");
+
+    expect(hi.participate.postersComingSoon).toBeTruthy();
+    expect(hi.voices.noClipsDesc).toBeTruthy();
+    expect(hi.appeals.noPublishedNote).toBeTruthy();
+    expect(hi.coalition.emptyNote).toBeTruthy();
+  });
 });

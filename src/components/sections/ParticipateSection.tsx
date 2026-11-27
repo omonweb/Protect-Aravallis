@@ -108,28 +108,34 @@ export function ParticipateSection({
           </div>
 
           <div className="lg:col-span-8">
-            <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
-              {samplePosters.map((poster) => (
-                <button
-                  key={poster.id}
-                  onClick={() => setActivePoster(poster)}
-                  className="group text-left space-y-2 focus:outline-none cursor-pointer"
-                >
-                  <div className="transition-transform duration-150 group-hover:-translate-y-1">
-                    <PosterCardThumbnail poster={poster} />
-                  </div>
-                  <div className="flex items-center justify-between border-b border-[#E2DDD3] pb-1.5">
-                    <span className="text-[10px] text-[#181E1A]/70 font-medium">
-                      {poster.refCode}
-                    </span>
-                    <span className="text-[11px] text-[#C2411D] group-hover:underline inline-flex items-center gap-0.5 font-medium">
-                      View / Save
-                      <ArrowUpRight className="w-3 h-3" />
-                    </span>
-                  </div>
-                </button>
-              ))}
-            </div>
+            {samplePosters.length > 0 ? (
+              <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
+                {samplePosters.map((poster) => (
+                  <button
+                    key={poster.id}
+                    onClick={() => setActivePoster(poster)}
+                    className="group text-left space-y-2 focus:outline-none cursor-pointer"
+                  >
+                    <div className="transition-transform duration-150 group-hover:-translate-y-1">
+                      <PosterCardThumbnail poster={poster} />
+                    </div>
+                    <div className="flex items-center justify-between border-b border-[#E2DDD3] pb-1.5">
+                      <span className="text-[10px] text-[#181E1A]/70 font-medium">
+                        {poster.refCode}
+                      </span>
+                      <span className="text-[11px] text-[#C2411D] group-hover:underline inline-flex items-center gap-0.5 font-medium">
+                        View / Save
+                        <ArrowUpRight className="w-3 h-3" />
+                      </span>
+                    </div>
+                  </button>
+                ))}
+              </div>
+            ) : (
+              <div className="border border-dashed border-[#E2DDD3] bg-[#EAE5DA]/45 rounded-xl px-5 py-6 text-xs text-[#181E1A]/65 font-medium">
+                {t.participate.postersComingSoon}
+              </div>
+            )}
           </div>
         </div>
 
@@ -225,27 +231,29 @@ export function ParticipateSection({
               {isHindi ? t.participate.gpsLockNotice : (settings.gpsLockNotice || t.participate.gpsLockNotice)}
             </div>
 
-            {/* 3 Playable 9:16 Demo Videos */}
-            <div className="space-y-3">
-              <div className="flex items-center justify-between border-b border-[#E2DDD3] pb-2">
-                <span className="text-xs font-semibold text-[#181E1A]">
-                  {t.participate.demoHeader}
-                </span>
-                <span className="text-[10px] text-[#181E1A]/60 font-medium">{t.participate.tapToPlayDemo}</span>
-              </div>
+            {/* Playable 9:16 Demo Videos */}
+            {demoVideos.length > 0 && (
+              <div className="space-y-3">
+                <div className="flex items-center justify-between border-b border-[#E2DDD3] pb-2">
+                  <span className="text-xs font-semibold text-[#181E1A]">
+                    {t.participate.demoHeader}
+                  </span>
+                  <span className="text-[10px] text-[#181E1A]/60 font-medium">{t.participate.tapToPlayDemo}</span>
+                </div>
 
-              <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3 sm:gap-4">
-                {demoVideos.map((demo) => (
-                  <div key={demo.id} className="w-full max-w-[220px]">
-                    <VideoPreviewCard
-                      video={demo}
-                      compact
-                      onClick={() => setActiveDemoVideo(demo)}
-                    />
-                  </div>
-                ))}
+                <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3 sm:gap-4">
+                  {demoVideos.map((demo) => (
+                    <div key={demo.id} className="w-full max-w-[220px]">
+                      <VideoPreviewCard
+                        video={demo}
+                        compact
+                        onClick={() => setActiveDemoVideo(demo)}
+                      />
+                    </div>
+                  ))}
+                </div>
               </div>
-            </div>
+            )}
           </div>
         </div>
 

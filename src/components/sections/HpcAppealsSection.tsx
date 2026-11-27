@@ -283,19 +283,19 @@ export function HpcAppealsSection({
         </div>
 
         {/* Unified Published Appeal Snapshots Grid */}
-        <div className="space-y-6">
-          <div className="flex items-center justify-between border-b border-[#E2DDD3] pb-2.5">
-            <div>
-              <h3 className="text-xs font-semibold text-[#181E1A]">
-                {isHindi ? t.appeals.snapshotsHeading : (settings.appealsSnapshotsHeading || t.appeals.snapshotsHeading)}
-              </h3>
-              <p className="text-xs text-[#181E1A]/65 mt-0.5">
-                {isHindi ? t.appeals.snapshotsSubheading : (settings.appealsSnapshotsSubheading || t.appeals.snapshotsSubheading)} {t.appeals.showingCount(visibleAppeals.length, appealsList.length)}
-              </p>
+        {appealsList.length > 0 ? (
+          <div className="space-y-6">
+            <div className="flex items-center justify-between border-b border-[#E2DDD3] pb-2.5">
+              <div>
+                <h3 className="text-xs font-semibold text-[#181E1A]">
+                  {isHindi ? t.appeals.snapshotsHeading : (settings.appealsSnapshotsHeading || t.appeals.snapshotsHeading)}
+                </h3>
+                <p className="text-xs text-[#181E1A]/65 mt-0.5">
+                  {isHindi ? t.appeals.snapshotsSubheading : (settings.appealsSnapshotsSubheading || t.appeals.snapshotsSubheading)} {t.appeals.showingCount(visibleAppeals.length, appealsList.length)}
+                </p>
+              </div>
             </div>
-          </div>
 
-          {visibleAppeals.length > 0 ? (
             <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4 sm:gap-5">
               {visibleAppeals.map((appeal, idx) => (
                 <AppealSnapshotCard
@@ -306,25 +306,26 @@ export function HpcAppealsSection({
                 />
               ))}
             </div>
-          ) : (
-            <div className="py-12 text-center border border-dashed border-[#E2DDD3] rounded-lg p-6 space-y-1">
-              <p className="font-semibold text-sm text-[#181E1A]">{t.appeals.noSnapshotsTitle}</p>
-              <p className="text-xs text-[#181E1A]/60">{t.appeals.noSnapshotsDesc}</p>
-            </div>
-          )}
 
-          {/* "Show More" Button */}
-          {hasMore && (
-            <div className="pt-2 flex justify-center">
-              <button
-                onClick={handleShowMore}
-                className="px-8 py-3 border border-[#E2DDD3] bg-white hover:bg-[#181E1A] hover:text-[#F4F1EA] text-[#181E1A] text-xs font-medium transition-colors rounded-lg shadow-xs cursor-pointer"
-              >
-                {t.appeals.showMore(remainingCount)}
-              </button>
-            </div>
-          )}
-        </div>
+            {/* "Show More" Button */}
+            {hasMore && (
+              <div className="pt-2 flex justify-center">
+                <button
+                  onClick={handleShowMore}
+                  className="px-8 py-3 border border-[#E2DDD3] bg-white hover:bg-[#181E1A] hover:text-[#F4F1EA] text-[#181E1A] text-xs font-medium transition-colors rounded-lg shadow-xs cursor-pointer"
+                >
+                  {t.appeals.showMore(remainingCount)}
+                </button>
+              </div>
+            )}
+          </div>
+        ) : (
+          <div className="border border-dashed border-[#E2DDD3] bg-[#EAE5DA]/45 rounded-xl px-5 py-6 text-center">
+            <p className="text-xs text-[#181E1A]/65 font-medium">
+              {t.appeals.noPublishedNote}
+            </p>
+          </div>
+        )}
       </div>
 
       {/* Appeal Lightbox Modal */}

@@ -27,39 +27,47 @@ export function CoalitionSection({ ngos, settings }: CoalitionSectionProps) {
               {heading}
             </h2>
           </div>
-          <div className="text-xs text-[#181E1A]/65 font-medium">
-            {t.coalition.countLabel(ngos.length)}
+          {ngos.length > 0 && (
+            <div className="text-xs text-[#181E1A]/65 font-medium">
+              {t.coalition.countLabel(ngos.length)}
+            </div>
+          )}
+        </div>
+
+        {ngos.length > 0 ? (
+          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-2.5 sm:gap-3">
+            {ngos.map((org) => {
+              const isLink = Boolean(org.url);
+              const Component = isLink ? "a" : "div";
+              const props = isLink
+                ? {
+                    href: org.url,
+                    target: "_blank",
+                    rel: "noopener noreferrer",
+                  }
+                : {};
+
+              return (
+                <Component
+                  key={org.name}
+                  {...props}
+                  className="group flex items-center justify-between gap-2 px-3 py-2.5 bg-[#F7F4EE]/60 hover:bg-white border border-[#E2DDD3] hover:border-[#181E1A]/30 transition-all rounded-lg focus:outline-none min-w-0"
+                >
+                  <span className="text-xs sm:text-sm font-medium text-[#181E1A] group-hover:text-[#C2411D] transition-colors truncate">
+                    {org.name}
+                  </span>
+                  {isLink && (
+                    <ArrowUpRight className="w-3.5 h-3.5 text-[#181E1A]/40 group-hover:text-[#C2411D] shrink-0 transition-colors" />
+                  )}
+                </Component>
+              );
+            })}
           </div>
-        </div>
-
-        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-2.5 sm:gap-3">
-          {ngos.map((org) => {
-            const isLink = Boolean(org.url);
-            const Component = isLink ? "a" : "div";
-            const props = isLink
-              ? {
-                  href: org.url,
-                  target: "_blank",
-                  rel: "noopener noreferrer",
-                }
-              : {};
-
-            return (
-              <Component
-                key={org.name}
-                {...props}
-                className="group flex items-center justify-between gap-2 px-3 py-2.5 bg-[#F7F4EE]/60 hover:bg-white border border-[#E2DDD3] hover:border-[#181E1A]/30 transition-all rounded-lg focus:outline-none min-w-0"
-              >
-                <span className="text-xs sm:text-sm font-medium text-[#181E1A] group-hover:text-[#C2411D] transition-colors truncate">
-                  {org.name}
-                </span>
-                {isLink && (
-                  <ArrowUpRight className="w-3.5 h-3.5 text-[#181E1A]/40 group-hover:text-[#C2411D] shrink-0 transition-colors" />
-                )}
-              </Component>
-            );
-          })}
-        </div>
+        ) : (
+          <p className="text-xs sm:text-sm text-[#181E1A]/65 font-medium">
+            {t.coalition.emptyNote}
+          </p>
+        )}
       </div>
     </section>
   );
