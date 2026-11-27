@@ -1,26 +1,96 @@
 @import "tailwindcss";
 
+/* =========================================================
+   SAVE ARAVALLI — Warm Earthy Design Token System
+   ========================================================= */
+
+@theme {
+  /* Palette */
+  --color-bg-paper: #F4F1EA;
+  --color-bg-stone: #EAE5DA;
+  --color-bg-sheet: #FFFFFF;
+  --color-ink-obsidian: #121311;
+  --color-ink-forest: #181E1A;
+  --color-accent-terracotta: #C2411D;
+  --color-accent-terracotta-hover: #A63515;
+  --color-accent-forest: #1C4532;
+  --color-accent-forest-hover: #143324;
+  --color-border-warm: #E2DDD3;
+
+  /* Typography */
+  --font-display: var(--font-lora), Lora, Georgia, serif;
+  --font-serif: var(--font-lora), Lora, Georgia, serif;
+  --font-body: var(--font-plus-jakarta-sans), "Plus Jakarta Sans", ui-sans-serif, system-ui;
+  --font-sans: var(--font-plus-jakarta-sans), "Plus Jakarta Sans", ui-sans-serif, system-ui;
+  --font-devanagari: var(--font-devanagari), "Noto Sans Devanagari", sans-serif;
+}
+
+/* Raw CSS custom properties for direct use */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --bg-paper: #F4F1EA;
+  --bg-stone: #EAE5DA;
+  --bg-sheet: #FFFFFF;
+  --ink-obsidian: #121311;
+  --ink-forest: #181E1A;
+  --accent-terracotta: #C2411D;
+  --accent-terracotta-hover: #A63515;
+  --accent-forest: #1C4532;
+  --accent-forest-hover: #143324;
+  --border-warm: #E2DDD3;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+/* =========================================================
+   BODY BASE
+   ========================================================= */
+html,
+body {
+  overflow-x: clip;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--bg-paper);
+  color: var(--ink-forest);
+  font-family: var(--font-plus-jakarta-sans), var(--font-devanagari), "Plus Jakarta Sans", ui-sans-serif, system-ui;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* =========================================================
+   TYPOGRAPHY UTILITIES & DEVANAGARI SUPPORT
+   ========================================================= */
+.font-display {
+  font-family: var(--font-lora), var(--font-devanagari), Lora, Georgia, serif;
+}
+
+.font-label {
+  font-family: var(--font-plus-jakarta-sans), var(--font-devanagari), "Plus Jakarta Sans", ui-sans-serif, system-ui;
+  letter-spacing: 0.03em;
+}
+
+.font-devanagari {
+  font-family: var(--font-devanagari), var(--font-plus-jakarta-sans), "Plus Jakarta Sans", sans-serif;
+}
+
+html[lang="hi"] body,
+html[lang="hi"] {
+  font-family: var(--font-devanagari), var(--font-plus-jakarta-sans), "Plus Jakarta Sans", ui-sans-serif, system-ui;
+}
+
+html[lang="hi"] .font-display {
+  font-family: var(--font-devanagari), var(--font-lora), serif;
+}
+
+/* =========================================================
+   SCROLL LOCK & SCROLLBAR UTILITIES
+   ========================================================= */
+body.scroll-locked {
+  overflow: hidden;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
 }
