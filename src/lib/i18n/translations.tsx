@@ -114,6 +114,10 @@ export interface TranslationDictionary {
     whatsappPreLabel: string;
     copyMessage: string;
     sendWhatsappBtn: string;
+    openWhatsappWeb: string;
+    qrModalTitle: string;
+    qrModalDesc: string;
+    whatsappNumberLabel: string;
     consentText: string;
     qrPrompt: string;
   };
@@ -124,8 +128,11 @@ export interface TranslationDictionary {
   };
   footer: {
     aboutHeading: string;
+    quickLinksHeading: string;
     contactsHeading: string;
+    hpcEmailLabel: string;
     appealsDeskLabel: string;
+    sendAppealCta: string;
     whatsappDeskLabel: string;
     copyright: string;
     subline: string;
@@ -273,7 +280,12 @@ export const TRANSLATIONS: Record<Language, TranslationDictionary> = {
         "WhatsApp submission only for 10-second clips — no email attachments required. Approved recordings are published to the Citizen Voices archive.",
       whatsappPreLabel: "Pre-filled WhatsApp message",
       copyMessage: "Copy Message",
-      sendWhatsappBtn: "Send Video on WhatsApp",
+      sendWhatsappBtn: "Send 10s Clip on WhatsApp",
+      openWhatsappWeb: "Open WhatsApp Web",
+      qrModalTitle: "Scan to Send 10s Clip on WhatsApp",
+      qrModalDesc:
+        "Point your phone camera at this QR code to open WhatsApp with the pre-filled campaign message.",
+      whatsappNumberLabel: "WhatsApp Campaign Number",
       consentText:
         "Include your Name & City. By sending a clip, you consent to it being featured publicly in this archive.",
       qrPrompt: "On a laptop? Scan to open WhatsApp on your phone",
@@ -285,8 +297,11 @@ export const TRANSLATIONS: Record<Language, TranslationDictionary> = {
     },
     footer: {
       aboutHeading: "Protect the Aravalli",
-      contactsHeading: "Contacts & Channels",
+      quickLinksHeading: "Campaign Sections",
+      contactsHeading: "HPC & Appeals Contact",
+      hpcEmailLabel: "High-Powered Committee (HPC)",
       appealsDeskLabel: "Appeals CC Desk",
+      sendAppealCta: "Send Appeal to the HPC",
       whatsappDeskLabel: "WhatsApp Campaign Desk",
       copyright: "© 2026 Protect the Aravalli Citizen Archive · Non-commercial public initiative",
       subline: "Next.js · Sanity CMS · Geotagged citizen record",
@@ -433,7 +448,12 @@ export const TRANSLATIONS: Record<Language, TranslationDictionary> = {
         "10-सेकंड के वीडियो केवल व्हाट्सएप पर भेजें — किसी ईमेल अटैचमेंट की आवश्यकता नहीं। स्वीकृत वीडियो नागरिक संग्रह में प्रकाशित किए जाते हैं।",
       whatsappPreLabel: "तैयार व्हाट्सएप संदेश",
       copyMessage: "संदेश कॉपी करें",
-      sendWhatsappBtn: "व्हाट्सएप पर वीडियो भेजें",
+      sendWhatsappBtn: "व्हाट्सएप पर 10 से. वीडियो भेजें",
+      openWhatsappWeb: "व्हाट्सएप वेब खोलें",
+      qrModalTitle: "व्हाट्सएप पर 10 से. वीडियो भेजने के लिए स्कैन करें",
+      qrModalDesc:
+        "पहले से तैयार अभियान संदेश के साथ व्हाट्सएप खोलने के लिए अपने फोन के कैमरे से इस QR कोड को स्कैन करें।",
+      whatsappNumberLabel: "व्हाट्सएप अभियान नंबर",
       consentText:
         "अपना नाम और शहर अवश्य लिखें। वीडियो भेजकर आप इसे इस सार्वजनिक संग्रह में प्रदर्शित करने की सहमति देते हैं।",
       qrPrompt: "लैपटॉप पर हैं? फोन से स्कैन कर व्हाट्सएप खोलें",
@@ -445,8 +465,11 @@ export const TRANSLATIONS: Record<Language, TranslationDictionary> = {
     },
     footer: {
       aboutHeading: "प्रोटेक्ट द अरावली",
-      contactsHeading: "संपर्क व सूचना स्रोत",
+      quickLinksHeading: "अभियान अनुभाग",
+      contactsHeading: "HPC व अपील संपर्क",
+      hpcEmailLabel: "उच्चाधिकार प्राप्त समिति (HPC)",
       appealsDeskLabel: "अपील सीसी डेस्क",
+      sendAppealCta: "HPC को नागरिक अपील भेजें",
       whatsappDeskLabel: "व्हाट्सएप अभियान डेस्क",
       copyright: "© 2026 प्रोटेक्ट द अरावली नागरिक अभिलेखागार · गैर-व्यावसायिक सार्वजनिक पहल",
       subline: "Next.js · Sanity CMS · जियोटैग्ड नागरिक रिकॉर्ड",

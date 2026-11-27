@@ -22,7 +22,6 @@ export function Navbar({ settings }: NavbarProps = {}) {
     { label: t.nav.appeals, id: "appeals" },
     { label: t.nav.voices, id: "voices" },
     { label: t.nav.participate, id: "participate" },
-    { label: t.nav.coalition, id: "coalition" },
     { label: t.nav.about, id: "about" },
   ];
 

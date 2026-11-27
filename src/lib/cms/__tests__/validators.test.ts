@@ -2,6 +2,7 @@ import { describe, it, expect } from "vitest";
 import {
   buildAppealUrls,
   buildWhatsAppUrl,
+  formatWhatsAppNumber,
   validateVideoAsset,
   filterAndPaginateVideos,
   paginateItems,
@@ -117,6 +118,16 @@ Concerned Citizen`;
     it("handles already clean numbers and empty strings cleanly", () => {
       const url = buildWhatsAppUrl("919999999999", "Test");
       expect(url).toBe("https://wa.me/919999999999?text=Test");
+    });
+  });
+
+  describe("formatWhatsAppNumber", () => {
+    it("formats 12-digit Indian numbers, 10-digit numbers, and international numbers cleanly", () => {
+      expect(formatWhatsAppNumber("919415064311")).toBe("+91 94150 64311");
+      expect(formatWhatsAppNumber("+91 (98765) 43210")).toBe("+91 98765 43210");
+      expect(formatWhatsAppNumber("9876543210")).toBe("+91 98765 43210");
+      expect(formatWhatsAppNumber("14155552671")).toBe("+14155552671");
+      expect(formatWhatsAppNumber("")).toBe("");
     });
   });
 

@@ -12,12 +12,14 @@ vi.mock("next-sanity", () => ({
 describe("CMS client getCampaignPageData Unit Tests", () => {
   const originalProjectId = process.env.NEXT_PUBLIC_SANITY_PROJECT_ID;
   const originalMockMode = process.env.NEXT_PUBLIC_SANITY_MOCK_MODE;
+  const originalWhatsapp = process.env.NEXT_PUBLIC_WHATSAPP_NUMBER;
 
   beforeEach(() => {
     vi.resetModules();
     fetchMock.mockReset();
     process.env.NEXT_PUBLIC_SANITY_PROJECT_ID = "test-project-id";
     delete process.env.NEXT_PUBLIC_SANITY_MOCK_MODE;
+    delete process.env.NEXT_PUBLIC_WHATSAPP_NUMBER;
   });
 
   afterEach(() => {
@@ -30,6 +32,11 @@ describe("CMS client getCampaignPageData Unit Tests", () => {
       delete process.env.NEXT_PUBLIC_SANITY_MOCK_MODE;
     } else {
       process.env.NEXT_PUBLIC_SANITY_MOCK_MODE = originalMockMode;
+    }
+    if (originalWhatsapp === undefined) {
+      delete process.env.NEXT_PUBLIC_WHATSAPP_NUMBER;
+    } else {
+      process.env.NEXT_PUBLIC_WHATSAPP_NUMBER = originalWhatsapp;
     }
   });
 
@@ -94,6 +101,31 @@ describe("CMS client getCampaignPageData Unit Tests", () => {
     expect(data.samplePosters).toEqual([]);
 
     warnSpy.mockRestore();
+  });
+
+  it("prefers Sanity whatsappNumber over NEXT_PUBLIC_WHATSAPP_NUMBER and provides official GPS app defaults", async () => {
+    process.env.NEXT_PUBLIC_WHATSAPP_NUMBER = "919415064311";
+    fetchMock.mockResolvedValueOnce({
+      whatsappNumber: "919111222333",
+    });
+    fetchMock.mockResolvedValue([]);
+
+    const { getCampaignPageData } = await import("../client");
+    const data = await getCampaignPageData();
+
+    expect(data.siteSettings.whatsappNumber).toBe("919111222333");
+    expect(data.siteSettings.androidPrimaryApp.url).toBe(
+      "https://play.google.com/store/apps/details?id=com.gpsmapcamera.gpsmapvideocamera"
+    );
+    expect(data.siteSettings.androidBackupApp.url).toBe(
+      "https://play.google.com/store/apps/details?id=com.jeyluta.timestampcamerafree"
+    );
+    expect(data.siteSettings.iosPrimaryApp.url).toBe(
+      "https://apps.apple.com/in/app/gps-map-video-camera-geotag/id1625067048"
+    );
+    expect(data.siteSettings.iosBackupApp.url).toBe(
+      "https://apps.apple.com/in/app/timestamp-camera-basic/id840110184"
+    );
   });
 
   it("returns MOCK_CAMPAIGN_PAGE_DATA when NEXT_PUBLIC_SANITY_MOCK_MODE is 'true'", async () => {

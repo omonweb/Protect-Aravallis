@@ -11,14 +11,34 @@ import {
 } from "lucide-react";
 import { QRCodeSVG } from "qrcode.react";
 import { DemoVideoItem, SamplePosterItem, SiteSettings } from "@/lib/cms/types";
-import { buildWhatsAppUrl } from "@/lib/cms/validators";
+import { buildWhatsAppUrl, formatWhatsAppNumber } from "@/lib/cms/validators";
 import { ProtestPosterGraphic } from "../posters/ProtestPosterGraphic";
 import { PosterPreviewModal } from "../posters/PosterPreviewModal";
 import { VideoPreviewCard } from "../video/VideoPreviewCard";
 import { VideoLightboxModal } from "../video/VideoLightboxModal";
 import { Toast } from "../ui/Toast";
+import { WhatsAppQrModal } from "../ui/WhatsAppQrModal";
 import { useLanguage } from "@/lib/i18n/LanguageContext";
 import { getTranslations } from "@/lib/i18n/translations";
+
+const DEFAULT_GPS_APPS = {
+  androidPrimary: {
+    name: "GPS Map Video Camera",
+    url: "https://play.google.com/store/apps/details?id=com.gpsmapcamera.gpsmapvideocamera",
+  },
+  androidBackup: {
+    name: "Timestamp Camera",
+    url: "https://play.google.com/store/apps/details?id=com.jeyluta.timestampcamerafree",
+  },
+  iosPrimary: {
+    name: "GPS Map Video Camera: Geotag",
+    url: "https://apps.apple.com/in/app/gps-map-video-camera-geotag/id1625067048",
+  },
+  iosBackup: {
+    name: "Timestamp Camera Basic",
+    url: "https://apps.apple.com/in/app/timestamp-camera-basic/id840110184",
+  },
+} as const;
 
 interface ParticipateSectionProps {
   settings: SiteSettings;
@@ -54,20 +74,43 @@ export function ParticipateSection({
 }: ParticipateSectionProps) {
   const [activePoster, setActivePoster] = useState<SamplePosterItem | null>(null);
   const [activeDemoVideo, setActiveDemoVideo] = useState<DemoVideoItem | null>(null);
+  const [qrModalOpen, setQrModalOpen] = useState(false);
   const [copiedKey, setCopiedKey] = useState<string | null>(null);
   const [toastMessage, setToastMessage] = useState<string | null>(null);
   const { language, isHindi } = useLanguage();
   const t = getTranslations(language);
 
   const whatsappPhone =
-    process.env.NEXT_PUBLIC_WHATSAPP_NUMBER ||
-    settings.whatsappNumber ||
+    settings.whatsappNumber?.trim() ||
+    process.env.NEXT_PUBLIC_WHATSAPP_NUMBER?.trim() ||
     "919800000000";
+
+  const formattedWhatsappPhone = useMemo(
+    () => formatWhatsAppNumber(whatsappPhone),
+    [whatsappPhone]
+  );
 
   const whatsappUrl = useMemo(
     () => buildWhatsAppUrl(whatsappPhone, settings.whatsappTemplate),
     [whatsappPhone, settings.whatsappTemplate]
   );
+
+  const androidPrimaryApp = {
+    name: settings.androidPrimaryApp?.name?.trim() || DEFAULT_GPS_APPS.androidPrimary.name,
+    url: settings.androidPrimaryApp?.url?.trim() || DEFAULT_GPS_APPS.androidPrimary.url,
+  };
+  const androidBackupApp = {
+    name: settings.androidBackupApp?.name?.trim() || DEFAULT_GPS_APPS.androidBackup.name,
+    url: settings.androidBackupApp?.url?.trim() || DEFAULT_GPS_APPS.androidBackup.url,
+  };
+  const iosPrimaryApp = {
+    name: settings.iosPrimaryApp?.name?.trim() || DEFAULT_GPS_APPS.iosPrimary.name,
+    url: settings.iosPrimaryApp?.url?.trim() || DEFAULT_GPS_APPS.iosPrimary.url,
+  };
+  const iosBackupApp = {
+    name: settings.iosBackupApp?.name?.trim() || DEFAULT_GPS_APPS.iosBackup.name,
+    url: settings.iosBackupApp?.url?.trim() || DEFAULT_GPS_APPS.iosBackup.url,
+  };
 
   const copyToClipboard = (text: string, key: string, toast: string) => {
     if (typeof navigator !== "undefined" && navigator.clipboard) {
@@ -164,28 +207,28 @@ export function ParticipateSection({
                   </span>
                   <span className="text-[10px] text-[#181E1A]/60 font-medium">Video Stamp</span>
                 </div>
-                {settings.androidPrimaryApp.url ? (
-                  <a
-                    href={settings.androidPrimaryApp.url}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="w-full flex items-center justify-between gap-2 px-3.5 py-2.5 bg-[#181E1A] hover:bg-[#C2411D] text-[#F4F1EA] text-xs font-medium transition-colors rounded-lg"
-                  >
-                    <span>{settings.androidPrimaryApp.name || "GPS Map Video Camera"}</span>
-                    <ExternalLink className="w-3.5 h-3.5 shrink-0" />
-                  </a>
-                ) : null}
-                {settings.androidBackupApp.url ? (
-                  <a
-                    href={settings.androidBackupApp.url}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="w-full flex items-center justify-between gap-2 px-3 py-2 border border-[#E2DDD3] bg-[#F4F1EA] hover:border-[#181E1A] text-xs text-[#181E1A] transition-colors rounded-lg"
-                  >
-                    <span>Backup: {settings.androidBackupApp.name || "Timestamp Camera"}</span>
-                    <ArrowUpRight className="w-3.5 h-3.5 shrink-0" />
-                  </a>
-                ) : null}
+                <a
+                  href={androidPrimaryApp.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="w-full flex items-center justify-between gap-2 px-3.5 py-2.5 bg-[#181E1A] hover:bg-[#C2411D] text-[#F4F1EA] text-xs font-medium transition-colors rounded-lg"
+                >
+                  <span>{androidPrimaryApp.name}</span>
+                  <ExternalLink className="w-3.5 h-3.5 shrink-0" />
+                </a>
+                <a
+                  href={androidBackupApp.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="w-full flex items-center justify-between gap-2 px-3 py-2 border border-[#E2DDD3] bg-[#F4F1EA] hover:border-[#181E1A] text-xs text-[#181E1A] transition-colors rounded-lg"
+                >
+                  <span>
+                    {androidBackupApp.name.toLowerCase().startsWith("backup:")
+                      ? androidBackupApp.name
+                      : `Backup: ${androidBackupApp.name}`}
+                  </span>
+                  <ArrowUpRight className="w-3.5 h-3.5 shrink-0" />
+                </a>
               </div>
 
               {/* iOS */}
@@ -196,30 +239,28 @@ export function ParticipateSection({
                   </span>
                   <span className="text-[10px] text-[#181E1A]/60 font-medium">Video Stamp</span>
                 </div>
-                {settings.iosPrimaryApp.url ? (
-                  <a
-                    href={settings.iosPrimaryApp.url}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="w-full flex items-center justify-between gap-2 px-3.5 py-2.5 bg-[#181E1A] hover:bg-[#C2411D] text-[#F4F1EA] text-xs font-medium transition-colors rounded-lg"
-                  >
-                    <span>{settings.iosPrimaryApp.name || "GPS Map Video Camera: Geotag"}</span>
-                    <ExternalLink className="w-3.5 h-3.5 shrink-0" />
-                  </a>
-                ) : null}
-                {settings.iosBackupApp.url ? (
-                  <a
-                    href={settings.iosBackupApp.url}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="w-full flex items-center justify-between gap-2 px-3 py-2 border border-[#E2DDD3] bg-[#F4F1EA] hover:border-[#181E1A] text-xs text-[#181E1A] transition-colors rounded-lg"
-                  >
-                    <span>
-                      Backup: {settings.iosBackupApp.name || "Timestamp Camera Basic"}
-                    </span>
-                    <ArrowUpRight className="w-3.5 h-3.5 shrink-0" />
-                  </a>
-                ) : null}
+                <a
+                  href={iosPrimaryApp.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="w-full flex items-center justify-between gap-2 px-3.5 py-2.5 bg-[#181E1A] hover:bg-[#C2411D] text-[#F4F1EA] text-xs font-medium transition-colors rounded-lg"
+                >
+                  <span>{iosPrimaryApp.name}</span>
+                  <ExternalLink className="w-3.5 h-3.5 shrink-0" />
+                </a>
+                <a
+                  href={iosBackupApp.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="w-full flex items-center justify-between gap-2 px-3 py-2 border border-[#E2DDD3] bg-[#F4F1EA] hover:border-[#181E1A] text-xs text-[#181E1A] transition-colors rounded-lg"
+                >
+                  <span>
+                    {iosBackupApp.name.toLowerCase().startsWith("backup:")
+                      ? iosBackupApp.name
+                      : `Backup: ${iosBackupApp.name}`}
+                  </span>
+                  <ArrowUpRight className="w-3.5 h-3.5 shrink-0" />
+                </a>
               </div>
             </div>
 
@@ -308,16 +349,28 @@ export function ParticipateSection({
                   </p>
                 </div>
 
+                {/* Mobile: direct WhatsApp app launch */}
                 <a
                   href={whatsappUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="w-full py-3.5 bg-[#1C4532] hover:bg-[#143324] text-[#F4F1EA] text-xs font-medium inline-flex items-center justify-center gap-2.5 transition-colors rounded-lg shadow-xs"
+                  className="md:hidden w-full py-3.5 bg-[#1C4532] hover:bg-[#143324] text-[#F4F1EA] text-xs font-medium inline-flex items-center justify-center gap-2.5 transition-colors rounded-lg shadow-xs"
                 >
                   <MessageCircle className="w-4 h-4 shrink-0" />
                   <span>{t.participate.sendWhatsappBtn}</span>
                   <ArrowRight className="w-3.5 h-3.5 shrink-0" />
                 </a>
+
+                {/* Desktop / PC: open dynamic QR Code modal with WhatsApp Web fallback */}
+                <button
+                  type="button"
+                  onClick={() => setQrModalOpen(true)}
+                  className="hidden md:inline-flex w-full py-3.5 bg-[#1C4532] hover:bg-[#143324] text-[#F4F1EA] text-xs font-medium items-center justify-center gap-2.5 transition-colors rounded-lg shadow-xs cursor-pointer"
+                >
+                  <MessageCircle className="w-4 h-4 shrink-0" />
+                  <span>{t.participate.sendWhatsappBtn}</span>
+                  <ArrowRight className="w-3.5 h-3.5 shrink-0" />
+                </button>
 
                 <p className="text-[11.5px] text-[#181E1A]/70 leading-relaxed">
                   {t.participate.consentText}
@@ -325,7 +378,7 @@ export function ParticipateSection({
               </div>
 
               {/* Desktop-Only Dynamic QR Code */}
-              <div className="hidden lg:flex lg:col-span-4 border-l border-[#E2DDD3] pl-6 flex-col items-center text-center space-y-2.5">
+              <div className="hidden md:flex lg:col-span-4 lg:border-l border-t lg:border-t-0 border-[#E2DDD3] pt-5 lg:pt-0 lg:pl-6 flex-col items-center text-center space-y-2.5">
                 <div className="p-2.5 bg-white border border-[#E2DDD3] rounded-lg shadow-xs">
                   <QRCodeSVG
                     value={whatsappUrl}
@@ -338,6 +391,20 @@ export function ParticipateSection({
                 <div className="text-[10.5px] text-[#181E1A]/80 leading-snug font-medium">
                   {t.participate.qrPrompt}
                 </div>
+                {formattedWhatsappPhone && (
+                  <div className="text-[11px] font-semibold text-[#181E1A]">
+                    {formattedWhatsappPhone}
+                  </div>
+                )}
+                <a
+                  href={whatsappUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1 text-[11px] font-medium text-[#1C4532] hover:underline"
+                >
+                  <span>{t.participate.openWhatsappWeb}</span>
+                  <ExternalLink className="w-3 h-3" />
+                </a>
               </div>
             </div>
           </div>
@@ -361,6 +428,15 @@ export function ParticipateSection({
           onClose={() => setActiveDemoVideo(null)}
         />
       )}
+
+      {/* WhatsApp Desktop QR Code Modal */}
+      <WhatsAppQrModal
+        isOpen={qrModalOpen}
+        onClose={() => setQrModalOpen(false)}
+        whatsappUrl={whatsappUrl}
+        formattedPhone={formattedWhatsappPhone}
+        templateMessage={settings.whatsappTemplate}
+      />
 
       {/* Toast Notification */}
       <Toast message={toastMessage} onClose={() => setToastMessage(null)} />

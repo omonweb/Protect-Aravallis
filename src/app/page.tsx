@@ -2,7 +2,6 @@ import { getCampaignPageData } from "@/lib/cms/client";
 import { MockModeBanner } from "@/components/ui/MockModeBanner";
 import { Navbar } from "@/components/layout/Navbar";
 import { HeroSection } from "@/components/sections/HeroSection";
-import { CoalitionSection } from "@/components/sections/CoalitionSection";
 import { CharterSection } from "@/components/sections/CharterSection";
 import { HpcAppealsSection } from "@/components/sections/HpcAppealsSection";
 import { VoicesGallerySection } from "@/components/sections/VoicesGallerySection";
@@ -47,9 +46,6 @@ export default async function HomePage() {
           demoVideos={data.demoVideos}
           samplePosters={data.samplePosters}
         />
-
-        {/* Coalition */}
-        <CoalitionSection settings={data.siteSettings} ngos={data.partnerNgos} />
       </main>
 
       {/* Contacts & Channels Footer */}

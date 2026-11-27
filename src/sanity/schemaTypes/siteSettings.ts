@@ -362,6 +362,10 @@ export const siteSettings = defineType({
       title: "Android Primary App",
       type: "object",
       group: "participate",
+      initialValue: {
+        name: "GPS Map Video Camera",
+        url: "https://play.google.com/store/apps/details?id=com.gpsmapcamera.gpsmapvideocamera",
+      },
       fields: [
         defineField({ name: "name", title: "App Name", type: "string" }),
         defineField({ name: "url", title: "Store URL", type: "url" }),
@@ -372,6 +376,10 @@ export const siteSettings = defineType({
       title: "Android Backup App",
       type: "object",
       group: "participate",
+      initialValue: {
+        name: "Timestamp Camera",
+        url: "https://play.google.com/store/apps/details?id=com.jeyluta.timestampcamerafree",
+      },
       fields: [
         defineField({ name: "name", title: "App Name", type: "string" }),
         defineField({ name: "url", title: "Store URL", type: "url" }),
@@ -382,6 +390,10 @@ export const siteSettings = defineType({
       title: "iOS Primary App",
       type: "object",
       group: "participate",
+      initialValue: {
+        name: "GPS Map Video Camera: Geotag",
+        url: "https://apps.apple.com/in/app/gps-map-video-camera-geotag/id1625067048",
+      },
       fields: [
         defineField({ name: "name", title: "App Name", type: "string" }),
         defineField({ name: "url", title: "Store URL", type: "url" }),
@@ -392,6 +404,10 @@ export const siteSettings = defineType({
       title: "iOS Backup App",
       type: "object",
       group: "participate",
+      initialValue: {
+        name: "Timestamp Camera Basic",
+        url: "https://apps.apple.com/in/app/timestamp-camera-basic/id840110184",
+      },
       fields: [
         defineField({ name: "name", title: "App Name", type: "string" }),
         defineField({ name: "url", title: "Store URL", type: "url" }),

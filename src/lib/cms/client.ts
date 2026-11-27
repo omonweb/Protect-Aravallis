@@ -98,6 +98,10 @@ function mergeSiteSettings(rawSettings: Partial<SiteSettings> | null | undefined
     participateHeading: pickString(rawSettings?.participateHeading, MOCK_SITE_SETTINGS.participateHeading),
     participateSubheading: pickString(rawSettings?.participateSubheading, MOCK_SITE_SETTINGS.participateSubheading),
     gpsLockNotice: pickString(rawSettings?.gpsLockNotice, MOCK_SITE_SETTINGS.gpsLockNotice),
+    whatsappNumber:
+      pickString(rawSettings?.whatsappNumber) ||
+      pickString(process.env.NEXT_PUBLIC_WHATSAPP_NUMBER) ||
+      MOCK_SITE_SETTINGS.whatsappNumber,
     footerEyebrow: pickString(rawSettings?.footerEyebrow, MOCK_SITE_SETTINGS.footerEyebrow),
     hpcAppealDraftBody:
       rawSettings && (rawSettings.hpcAppealDraftBody == null || rawSettings.hpcAppealDraftBody === "null")

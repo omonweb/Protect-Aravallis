@@ -98,7 +98,7 @@ export const MOCK_SITE_SETTINGS: SiteSettings = {
     "Hi, sharing my geotagged 10-second Protect the Aravalli video. Name: ___, City: ___",
   androidPrimaryApp: {
     name: "GPS Map Video Camera",
-    url: "https://play.google.com/store/apps/details?id=com.gpsmapvideocamera.geotagging",
+    url: "https://play.google.com/store/apps/details?id=com.gpsmapcamera.gpsmapvideocamera",
   },
   androidBackupApp: {
     name: "Timestamp Camera",
@@ -106,11 +106,11 @@ export const MOCK_SITE_SETTINGS: SiteSettings = {
   },
   iosPrimaryApp: {
     name: "GPS Map Video Camera: Geotag",
-    url: "https://apps.apple.com/app/gps-map-video-camera-geotag/id1527718042",
+    url: "https://apps.apple.com/in/app/gps-map-video-camera-geotag/id1625067048",
   },
   iosBackupApp: {
     name: "Timestamp Camera Basic",
-    url: "https://apps.apple.com/app/timestamp-camera-basic/id1250239617",
+    url: "https://apps.apple.com/in/app/timestamp-camera-basic/id840110184",
   },
   footerEyebrow: "05 / CONTACTS & CHANNELS",
   aboutText:
