@@ -59,21 +59,21 @@ export function Navbar({ settings }: NavbarProps = {}) {
   return (
     <>
       <header className="sticky top-0 z-40 w-full bg-[#F4F1EA] border-b border-[#E2DDD3]">
-        <div className="max-w-[1440px] mx-auto px-4 sm:px-8 lg:px-12 h-15 flex items-center justify-between gap-3">
+        <div className="max-w-[1440px] mx-auto px-4 sm:px-8 lg:px-8 xl:px-12 h-15 flex items-center justify-between gap-3">
           {/* Masthead */}
           <button
             onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
-            className="flex items-center gap-2 sm:gap-2.5 text-left min-w-0 focus:outline-none cursor-pointer"
+            className="flex items-center gap-2 sm:gap-2.5 text-left shrink-0 focus:outline-none cursor-pointer"
             aria-label={`${t.brand.title} — Scroll to top`}
           >
             <TopographicHairlineMark />
-            <span className="font-display font-bold tracking-tight text-[#181E1A] truncate text-base sm:text-lg md:text-xl lg:text-2xl">
+            <span className="font-display font-bold tracking-tight text-[#181E1A] whitespace-nowrap text-[15px] sm:text-lg lg:text-xl xl:text-2xl">
               {t.brand.title}
             </span>
           </button>
 
           {/* Desktop Anchor Navigation */}
-          <nav className="hidden md:flex items-center gap-6 lg:gap-8" aria-label="Primary sections">
+          <nav className="hidden lg:flex items-center lg:gap-4 xl:gap-6" aria-label="Primary sections">
             {navLinks.map((link) => (
               <button
                 key={link.id}
@@ -86,38 +86,27 @@ export function Navbar({ settings }: NavbarProps = {}) {
           </nav>
 
           {/* Desktop Dual CTAs & Language Switcher */}
-          <div className="hidden md:flex items-center gap-2.5 shrink-0">
+          <div className="hidden lg:flex items-center gap-2 xl:gap-2.5 shrink-0">
             <LanguageToggle />
             <button
               onClick={() => scrollToSection("appeals")}
-              className="px-4 py-2 bg-[#C2411D] hover:bg-[#A63515] text-[#F4F1EA] text-xs font-medium inline-flex items-center gap-1.5 transition-colors rounded-lg whitespace-nowrap shadow-xs cursor-pointer"
+              className="lg:px-3 xl:px-4 py-2 bg-[#C2411D] hover:bg-[#A63515] text-[#F4F1EA] text-xs font-medium inline-flex items-center gap-1.5 transition-colors rounded-lg whitespace-nowrap shrink-0 shadow-xs cursor-pointer"
             >
               <Mail className="w-3.5 h-3.5 shrink-0" />
               <span>{isHindi ? t.nav.sendAppeal : (settings?.navbarAppealCtaLabel || t.nav.sendAppeal)}</span>
             </button>
             <button
               onClick={() => scrollToSection("participate")}
-              className="px-4 py-2 bg-[#1C4532] hover:bg-[#143324] text-[#F4F1EA] text-xs font-medium inline-flex items-center gap-1.5 transition-colors rounded-lg whitespace-nowrap shadow-xs cursor-pointer"
+              className="lg:px-3 xl:px-4 py-2 bg-[#1C4532] hover:bg-[#143324] text-[#F4F1EA] text-xs font-medium inline-flex items-center gap-1.5 transition-colors rounded-lg whitespace-nowrap shrink-0 shadow-xs cursor-pointer"
             >
               <MessageCircle className="w-3.5 h-3.5 shrink-0" />
               <span>{isHindi ? t.nav.sendClip : (settings?.navbarClipCtaLabel || t.nav.sendClip)}</span>
             </button>
           </div>
 
-          {/* Mobile Actions: Compact CTAs (hidden < sm) + Hamburger */}
-          <div className="flex md:hidden items-center gap-2 shrink-0">
-            <button
-              onClick={() => scrollToSection("appeals")}
-              className="hidden sm:inline-flex px-2.5 py-1.5 bg-[#C2411D] hover:bg-[#A63515] text-[#F4F1EA] text-[11px] font-medium rounded-md whitespace-nowrap cursor-pointer"
-            >
-              {isHindi ? "अपील" : "Appeal"}
-            </button>
-            <button
-              onClick={() => scrollToSection("participate")}
-              className="hidden sm:inline-flex px-2.5 py-1.5 bg-[#1C4532] hover:bg-[#143324] text-[#F4F1EA] text-[11px] font-medium rounded-md whitespace-nowrap cursor-pointer"
-            >
-              {isHindi ? "10 से. वीडियो" : "10s Clip"}
-            </button>
+          {/* Mobile & Tablet Actions: Language Switcher + Hamburger */}
+          <div className="flex lg:hidden items-center gap-2 shrink-0">
+            <LanguageToggle />
             <button
               onClick={() => setMobileMenuOpen((open) => !open)}
               className="w-9 h-9 border border-[#E2DDD3] bg-white/60 text-[#181E1A] flex items-center justify-center rounded-lg shrink-0 cursor-pointer"
@@ -130,10 +119,10 @@ export function Navbar({ settings }: NavbarProps = {}) {
         </div>
       </header>
 
-      {/* Accessible Full-Screen Warm Dark Mobile Drawer */}
+      {/* Accessible Full-Screen Warm Dark Mobile & Tablet Drawer */}
       {mobileMenuOpen && (
         <div
-          className="fixed inset-0 z-50 bg-[#181E1A] text-[#F4F1EA] flex flex-col justify-between p-6 md:hidden"
+          className="fixed inset-0 z-50 bg-[#181E1A] text-[#F4F1EA] flex flex-col justify-between p-6 lg:hidden"
           role="dialog"
           aria-modal="true"
           aria-label={t.nav.menuLabel}
