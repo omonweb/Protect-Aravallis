@@ -120,6 +120,7 @@ export interface TranslationDictionary {
     whatsappNumberLabel: string;
     consentText: string;
     qrPrompt: string;
+    whatsappUpdatingSoon: string;
   };
   coalition: {
     heading: string;
@@ -289,6 +290,7 @@ export const TRANSLATIONS: Record<Language, TranslationDictionary> = {
       consentText:
         "Include your Name & City. By sending a clip, you consent to it being featured publicly in this archive.",
       qrPrompt: "On a laptop? Scan to open WhatsApp on your phone",
+      whatsappUpdatingSoon: "WhatsApp clip submission number will be updated soon.",
     },
     coalition: {
       heading: "Associated NGOs & Organisations",
@@ -457,6 +459,7 @@ export const TRANSLATIONS: Record<Language, TranslationDictionary> = {
       consentText:
         "अपना नाम और शहर अवश्य लिखें। वीडियो भेजकर आप इसे इस सार्वजनिक संग्रह में प्रदर्शित करने की सहमति देते हैं।",
       qrPrompt: "लैपटॉप पर हैं? फोन से स्कैन कर व्हाट्सएप खोलें",
+      whatsappUpdatingSoon: "व्हाट्सएप क्लिप भेजने का नंबर जल्द ही अपडेट किया जाएगा।",
     },
     coalition: {
       heading: "सहयोगी नागरिक संगठन व संस्थाएं",

@@ -57,7 +57,7 @@ export const MOCK_SITE_SETTINGS: SiteSettings = {
     "Send your email to the High-Powered Committee and keep us in CC so your appeal joins the public record.",
   appealsSnapshotsHeading: "Published Appeal Snapshots",
   appealsSnapshotsSubheading: "Select any letter to inspect & zoom.",
-  hpcToEmail: "hpc-aravalli@nic.in",
+  hpcToEmail: "mshpcaravalli@gmail.com",
   hpcCcEmail: "appeals@savearavalli.org",
   hpcAppealSubject:
     "Citizen Representation: Reject the 100-Metre Cutoff & Protect the Entire Aravalli Range",
@@ -93,7 +93,7 @@ export const MOCK_SITE_SETTINGS: SiteSettings = {
     "Three steps from phone to public record. Video submissions are accepted strictly via WhatsApp to keep verification fast and lightweight.",
   gpsLockNotice:
     "Allow Location/GPS access when prompted and wait 3 seconds for your city and coordinates to appear on screen before pressing Record.",
-  whatsappNumber: "919800000000",
+  whatsappNumber: "",
   whatsappTemplate:
     "Hi, sharing my geotagged 10-second Protect the Aravalli video. Name: ___, City: ___",
   androidPrimaryApp: {

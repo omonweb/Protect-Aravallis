@@ -11,7 +11,7 @@ import {
 } from "lucide-react";
 import { QRCodeSVG } from "qrcode.react";
 import { DemoVideoItem, SamplePosterItem, SiteSettings } from "@/lib/cms/types";
-import { buildWhatsAppUrl, formatWhatsAppNumber } from "@/lib/cms/validators";
+import { buildWhatsAppUrl } from "@/lib/cms/validators";
 import { ProtestPosterGraphic } from "../posters/ProtestPosterGraphic";
 import { PosterPreviewModal } from "../posters/PosterPreviewModal";
 import { VideoPreviewCard } from "../video/VideoPreviewCard";
@@ -80,19 +80,20 @@ export function ParticipateSection({
   const { language, isHindi } = useLanguage();
   const t = getTranslations(language);
 
-  const whatsappPhone =
+  const whatsappPhoneDigits = (
     settings.whatsappNumber?.trim() ||
     process.env.NEXT_PUBLIC_WHATSAPP_NUMBER?.trim() ||
-    "919800000000";
+    ""
+  ).replace(/\D/g, "");
 
-  const formattedWhatsappPhone = useMemo(
-    () => formatWhatsAppNumber(whatsappPhone),
-    [whatsappPhone]
-  );
+  const hasWhatsappNumber = whatsappPhoneDigits.length >= 10;
 
   const whatsappUrl = useMemo(
-    () => buildWhatsAppUrl(whatsappPhone, settings.whatsappTemplate),
-    [whatsappPhone, settings.whatsappTemplate]
+    () =>
+      hasWhatsappNumber
+        ? buildWhatsAppUrl(whatsappPhoneDigits, settings.whatsappTemplate)
+        : "",
+    [hasWhatsappNumber, whatsappPhoneDigits, settings.whatsappTemplate]
   );
 
   const androidPrimaryApp = {
@@ -314,7 +315,7 @@ export function ParticipateSection({
 
           <div className="lg:col-span-8">
             <div className="bg-[#EAE5DA] border border-[#E2DDD3] rounded-xl p-5 sm:p-6 grid grid-cols-1 lg:grid-cols-12 gap-6 items-center shadow-xs">
-              <div className="lg:col-span-8 space-y-4">
+              <div className={hasWhatsappNumber ? "lg:col-span-8 space-y-4" : "lg:col-span-12 space-y-4"}>
                 {/* Pre-filled Message Box */}
                 <div className="bg-[#F4F1EA] border border-[#E2DDD3] p-3.5 space-y-2 rounded-lg">
                   <div className="flex items-center justify-between gap-2">
@@ -349,28 +350,36 @@ export function ParticipateSection({
                   </p>
                 </div>
 
-                {/* Mobile: direct WhatsApp app launch */}
-                <a
-                  href={whatsappUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="md:hidden w-full py-3.5 bg-[#1C4532] hover:bg-[#143324] text-[#F4F1EA] text-xs font-medium inline-flex items-center justify-center gap-2.5 transition-colors rounded-lg shadow-xs"
-                >
-                  <MessageCircle className="w-4 h-4 shrink-0" />
-                  <span>{t.participate.sendWhatsappBtn}</span>
-                  <ArrowRight className="w-3.5 h-3.5 shrink-0" />
-                </a>
+                {hasWhatsappNumber ? (
+                  <>
+                    {/* Mobile: direct WhatsApp app launch */}
+                    <a
+                      href={whatsappUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="md:hidden w-full py-3.5 bg-[#1C4532] hover:bg-[#143324] text-[#F4F1EA] text-xs font-medium inline-flex items-center justify-center gap-2.5 transition-colors rounded-lg shadow-xs"
+                    >
+                      <MessageCircle className="w-4 h-4 shrink-0" />
+                      <span>{t.participate.sendWhatsappBtn}</span>
+                      <ArrowRight className="w-3.5 h-3.5 shrink-0" />
+                    </a>
 
-                {/* Desktop / PC: open dynamic QR Code modal with WhatsApp Web fallback */}
-                <button
-                  type="button"
-                  onClick={() => setQrModalOpen(true)}
-                  className="hidden md:inline-flex w-full py-3.5 bg-[#1C4532] hover:bg-[#143324] text-[#F4F1EA] text-xs font-medium items-center justify-center gap-2.5 transition-colors rounded-lg shadow-xs cursor-pointer"
-                >
-                  <MessageCircle className="w-4 h-4 shrink-0" />
-                  <span>{t.participate.sendWhatsappBtn}</span>
-                  <ArrowRight className="w-3.5 h-3.5 shrink-0" />
-                </button>
+                    {/* Desktop / PC: open dynamic QR Code modal with WhatsApp Web fallback */}
+                    <button
+                      type="button"
+                      onClick={() => setQrModalOpen(true)}
+                      className="hidden md:inline-flex w-full py-3.5 bg-[#1C4532] hover:bg-[#143324] text-[#F4F1EA] text-xs font-medium items-center justify-center gap-2.5 transition-colors rounded-lg shadow-xs cursor-pointer"
+                    >
+                      <MessageCircle className="w-4 h-4 shrink-0" />
+                      <span>{t.participate.sendWhatsappBtn}</span>
+                      <ArrowRight className="w-3.5 h-3.5 shrink-0" />
+                    </button>
+                  </>
+                ) : (
+                  <div className="w-full py-3.5 px-4 bg-[#F4F1EA] border border-[#E2DDD3] text-[#181E1A]/80 text-xs font-medium rounded-lg text-center">
+                    {t.participate.whatsappUpdatingSoon}
+                  </div>
+                )}
 
                 <p className="text-[11.5px] text-[#181E1A]/70 leading-relaxed">
                   {t.participate.consentText}
@@ -378,34 +387,31 @@ export function ParticipateSection({
               </div>
 
               {/* Desktop-Only Dynamic QR Code */}
-              <div className="hidden md:flex lg:col-span-4 lg:border-l border-t lg:border-t-0 border-[#E2DDD3] pt-5 lg:pt-0 lg:pl-6 flex-col items-center text-center space-y-2.5">
-                <div className="p-2.5 bg-white border border-[#E2DDD3] rounded-lg shadow-xs">
-                  <QRCodeSVG
-                    value={whatsappUrl}
-                    size={126}
-                    bgColor="#FFFFFF"
-                    fgColor="#181E1A"
-                    level="M"
-                  />
-                </div>
-                <div className="text-[10.5px] text-[#181E1A]/80 leading-snug font-medium">
-                  {t.participate.qrPrompt}
-                </div>
-                {formattedWhatsappPhone && (
-                  <div className="text-[11px] font-semibold text-[#181E1A]">
-                    {formattedWhatsappPhone}
+              {hasWhatsappNumber && (
+                <div className="hidden md:flex lg:col-span-4 lg:border-l border-t lg:border-t-0 border-[#E2DDD3] pt-5 lg:pt-0 lg:pl-6 flex-col items-center text-center space-y-2.5">
+                  <div className="p-2.5 bg-white border border-[#E2DDD3] rounded-lg shadow-xs">
+                    <QRCodeSVG
+                      value={whatsappUrl}
+                      size={126}
+                      bgColor="#FFFFFF"
+                      fgColor="#181E1A"
+                      level="M"
+                    />
                   </div>
-                )}
-                <a
-                  href={whatsappUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1 text-[11px] font-medium text-[#1C4532] hover:underline"
-                >
-                  <span>{t.participate.openWhatsappWeb}</span>
-                  <ExternalLink className="w-3 h-3" />
-                </a>
-              </div>
+                  <div className="text-[10.5px] text-[#181E1A]/80 leading-snug font-medium">
+                    {t.participate.qrPrompt}
+                  </div>
+                  <a
+                    href={whatsappUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1 text-[11px] font-medium text-[#1C4532] hover:underline"
+                  >
+                    <span>{t.participate.openWhatsappWeb}</span>
+                    <ExternalLink className="w-3 h-3" />
+                  </a>
+                </div>
+              )}
             </div>
           </div>
         </div>
@@ -430,13 +436,14 @@ export function ParticipateSection({
       )}
 
       {/* WhatsApp Desktop QR Code Modal */}
-      <WhatsAppQrModal
-        isOpen={qrModalOpen}
-        onClose={() => setQrModalOpen(false)}
-        whatsappUrl={whatsappUrl}
-        formattedPhone={formattedWhatsappPhone}
-        templateMessage={settings.whatsappTemplate}
-      />
+      {hasWhatsappNumber && (
+        <WhatsAppQrModal
+          isOpen={qrModalOpen}
+          onClose={() => setQrModalOpen(false)}
+          whatsappUrl={whatsappUrl}
+          templateMessage={settings.whatsappTemplate}
+        />
+      )}
 
       {/* Toast Notification */}
       <Toast message={toastMessage} onClose={() => setToastMessage(null)} />

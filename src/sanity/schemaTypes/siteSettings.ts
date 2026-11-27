@@ -229,7 +229,7 @@ export const siteSettings = defineType({
       title: "HPC To Email",
       type: "string",
       group: "appeals",
-      initialValue: "hpc-aravalli@nic.in",
+      initialValue: "mshpcaravalli@gmail.com",
       validation: (Rule) => Rule.required().email(),
     }),
     defineField({
@@ -346,7 +346,7 @@ export const siteSettings = defineType({
       title: "WhatsApp Number (Digits only, with country code)",
       type: "string",
       group: "participate",
-      initialValue: "919800000000",
+      initialValue: "",
     }),
     defineField({
       name: "whatsappTemplate",

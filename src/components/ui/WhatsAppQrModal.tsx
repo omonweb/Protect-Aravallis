@@ -10,7 +10,6 @@ interface WhatsAppQrModalProps {
   isOpen: boolean;
   onClose: () => void;
   whatsappUrl: string;
-  formattedPhone: string;
   templateMessage: string;
 }
 
@@ -18,7 +17,6 @@ export function WhatsAppQrModal({
   isOpen,
   onClose,
   whatsappUrl,
-  formattedPhone,
   templateMessage,
 }: WhatsAppQrModalProps) {
   const { language } = useLanguage();
@@ -93,17 +91,6 @@ export function WhatsAppQrModal({
               level="M"
             />
           </div>
-
-          {formattedPhone && (
-            <div className="w-full bg-[#EAE5DA]/75 border border-[#E2DDD3] rounded-lg px-4 py-2.5">
-              <div className="text-[10px] font-semibold uppercase tracking-wide text-[#181E1A]/60">
-                {t.participate.whatsappNumberLabel}
-              </div>
-              <div className="text-sm font-bold text-[#181E1A] tracking-tight mt-0.5">
-                {formattedPhone}
-              </div>
-            </div>
-          )}
 
           {templateMessage && (
             <p className="text-[11px] text-[#181E1A]/70 leading-relaxed border-t border-[#E2DDD3] pt-3 w-full">
