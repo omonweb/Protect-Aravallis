@@ -1,15 +1,18 @@
 import type { MetadataRoute } from "next";
 
 export default function robots(): MetadataRoute.Robots {
-  const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000";
   return {
     rules: [
       {
         userAgent: "*",
         allow: "/",
-        disallow: ["/studio/", "/api/"],
+        disallow: ["/studio", "/api/"],
+      },
+      {
+        userAgent: "bingbot",
+        allow: "/",
       },
     ],
-    sitemap: `${siteUrl}/sitemap.xml`,
+    sitemap: "https://www.28nov26aravallibiospherereserve.org/sitemap.xml",
   };
 }

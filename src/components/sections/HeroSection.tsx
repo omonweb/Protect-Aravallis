@@ -32,25 +32,27 @@ export function HeroSection({ settings }: HeroSectionProps) {
 
   const headlineRaw = isHindi
     ? (settings.heroHeadlineHi?.trim() || t.hero.defaultHeadline)
-    : (settings.heroHeadline || t.hero.defaultHeadline);
+    : (settings.heroHeadline?.trim() || t.hero.defaultHeadline);
 
   const subheadline = isHindi
     ? (settings.heroSubheadlineHi?.trim() || t.hero.defaultSubheadline)
-    : (settings.heroSubheadline || t.hero.defaultSubheadline);
+    : (settings.heroSubheadline?.trim() || t.hero.defaultSubheadline);
 
   const appealCta = isHindi
     ? t.hero.appealCta
-    : (settings.heroAppealCtaLabel || t.hero.appealCta);
+    : (settings.heroAppealCtaLabel?.trim() || t.hero.appealCta);
 
   const clipCta = isHindi
     ? t.hero.clipCta
-    : (settings.heroClipCtaLabel || t.hero.clipCta);
+    : (settings.heroClipCtaLabel?.trim() || t.hero.clipCta);
 
   const voicesCta = isHindi
     ? t.hero.voicesCta
-    : (settings.heroVoicesCtaLabel || t.hero.voicesCta);
+    : (settings.heroVoicesCtaLabel?.trim() || t.hero.voicesCta);
 
-  const facts = isHindi && t.hero.facts ? t.hero.facts : settings.facts;
+  const facts = isHindi
+    ? t.hero.facts
+    : (settings.facts && settings.facts.length > 0 ? settings.facts : t.hero.facts);
 
   const scrollToSection = (id: string) => {
     const el = document.getElementById(id);

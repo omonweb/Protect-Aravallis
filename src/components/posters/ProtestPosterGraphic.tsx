@@ -74,13 +74,13 @@ export function ProtestPosterGraphic({
           />
         </svg>
         <div
-          className={`pt-2 border-t flex items-center justify-between font-label opacity-80 ${
+          className={`pt-2 border-t flex items-center justify-between gap-2 font-label opacity-80 ${
             large ? "text-[10px]" : "text-[8px]"
           }`}
           style={{ borderColor: `${poster.fg}28` }}
         >
           <span>{poster.footer}</span>
-          <span>692 KM</span>
+          <span className="text-right">ARAVALLI BIOSPHERE RESERVE</span>
         </div>
       </div>
     </div>

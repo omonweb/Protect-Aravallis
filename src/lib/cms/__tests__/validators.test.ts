@@ -1,8 +1,11 @@
 import { describe, it, expect } from "vitest";
 import {
   buildAppealUrls,
+  buildGmailComposeUrl,
   buildWhatsAppUrl,
   formatWhatsAppNumber,
+  GMAIL_CLIPBOARD_PLACEHOLDER,
+  GMAIL_MAX_ENCODED_BODY_LENGTH,
   validateVideoAsset,
   filterAndPaginateVideos,
   paginateItems,
@@ -95,6 +98,55 @@ Concerned Citizen`;
         expect(mailtoUrl).toContain("body=");
         expect(mailtoUrl).not.toContain("body=null");
       }
+    });
+
+    it("uses clipboard placeholder in Gmail URL and keeps URL well under 1000 chars for ~11,000-character appeal bodies while preserving full mailto body", () => {
+      const longAppealBody =
+        "Respected Chairperson and Members of the High-Powered Committee,\n\n" +
+        "We demand complete ecological protection of the Aravalli Biosphere Reserve across all four states. ".repeat(115) +
+        "\n\nSincerely,\nConcerned Citizen";
+
+      expect(longAppealBody.length).toBeGreaterThan(10500);
+
+      const { gmailUrl, mailtoUrl } = buildAppealUrls({
+        toEmail: "mshpcaravalli@gmail.com",
+        ccEmail: "appeals@savearavalli.org",
+        subject: "Citizen Representation: Reject the 100-Metre Cutoff & Protect the Entire Aravalli Range",
+        body: longAppealBody,
+      });
+
+      const parsedGmail = new URL(gmailUrl);
+      expect(parsedGmail.searchParams.get("view")).toBe("cm");
+      expect(parsedGmail.searchParams.get("fs")).toBe("1");
+      expect(parsedGmail.searchParams.get("to")).toBe("mshpcaravalli@gmail.com");
+      expect(parsedGmail.searchParams.get("cc")).toBe("appeals@savearavalli.org");
+      expect(parsedGmail.searchParams.get("body")).toBe(GMAIL_CLIPBOARD_PLACEHOLDER);
+      expect(gmailUrl.length).toBeLessThan(1000);
+
+      // Mobile mailto link must still carry the full body untouched
+      expect(mailtoUrl).toContain("body=" + encodeURIComponent(longAppealBody));
+    });
+
+    it("switches from direct body to placeholder exactly at the 1500 URL-encoded character threshold", () => {
+      const justUnder = "a".repeat(GMAIL_MAX_ENCODED_BODY_LENGTH - 1);
+      const atLimit = "a".repeat(GMAIL_MAX_ENCODED_BODY_LENGTH);
+
+      const shortGmailUrl = buildGmailComposeUrl({
+        toEmail: "hpc@gov.in",
+        ccEmail: "appeals@savearavalli.org",
+        subject: "Appeal",
+        body: justUnder,
+      });
+      expect(new URL(shortGmailUrl).searchParams.get("body")).toBe(justUnder);
+
+      const longGmailUrl = buildGmailComposeUrl({
+        toEmail: "hpc@gov.in",
+        ccEmail: "appeals@savearavalli.org",
+        subject: "Appeal",
+        body: atLimit,
+      });
+      expect(new URL(longGmailUrl).searchParams.get("body")).toBe(GMAIL_CLIPBOARD_PLACEHOLDER);
+      expect(longGmailUrl.length).toBeLessThan(1000);
     });
   });
 

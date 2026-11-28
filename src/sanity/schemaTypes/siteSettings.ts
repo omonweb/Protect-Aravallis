@@ -54,7 +54,7 @@ export const siteSettings = defineType({
       rows: 3,
       group: "hero",
       initialValue:
-        "Lakhs of low hills shield our water, forests, and communities from desertification—yet face destruction from mining and real estate. Urge the High-Powered Committee to protect the entire range.",
+        "Spanning over 64 districts across Delhi, Haryana, Rajasthan, Gujarat, and outliers in UP & MP, the Aravallis are our lifeline—yet face devastation from mining, real estate, and undemocratic governance. Stand with citizens and civic organisations demanding non-negotiable protection.",
     }),
     defineField({
       name: "heroSubheadlineHi",
@@ -111,15 +111,15 @@ export const siteSettings = defineType({
       initialValue: [
         {
           label: "No Height Cutoff",
-          detail: "Protect all hills and hillocks below 100m",
-        },
-        {
-          label: "99.5% No-Go for Mining",
-          detail: "Safeguard drinking water catchments and public health",
+          detail: "Protect all hills & deemed forests, including low hills below 30m and 100m",
         },
         {
           label: "No Real Estate",
-          detail: "Prohibit commercial and residential construction across the range",
+          detail: "Prohibit construction and enforce the 0.5% NCZ limit range-wide",
+        },
+        {
+          label: "No-Go Zones & PESA",
+          detail: "Protect catchments, wildlife corridors, and Gram Sabha consent",
         },
       ],
       of: [
@@ -177,7 +177,7 @@ export const siteSettings = defineType({
       title: "Hero Voices Secondary CTA Label",
       type: "string",
       group: "navigation",
-      initialValue: "Explore Citizen Voices",
+      initialValue: "Watch Citizen Voices",
     }),
 
     // ------------------------------------------------------------------------
@@ -303,7 +303,7 @@ export const siteSettings = defineType({
       rows: 2,
       group: "voices",
       initialValue:
-        "Select any vertical clip to open the player. Real citizen dispatches from across the 692-km range.",
+        "Select any vertical clip to open the player. Real citizen dispatches from across the Aravalli Biosphere Reserve.",
     }),
 
     // ------------------------------------------------------------------------
@@ -321,7 +321,7 @@ export const siteSettings = defineType({
       title: "Participate Section Heading",
       type: "string",
       group: "participate",
-      initialValue: "ADD YOUR 10-SECOND GEOTAGGED VOICE",
+      initialValue: "Add Your 10-Second Geotagged Voice",
     }),
     defineField({
       name: "participateSubheading",
@@ -330,7 +330,7 @@ export const siteSettings = defineType({
       rows: 2,
       group: "participate",
       initialValue:
-        "Three steps from phone to public record. Video submissions are accepted strictly via WhatsApp to keep verification fast and lightweight.",
+        "Three steps from phone to public record. We urge you to send your submissions through whatsapp just with a single click.",
     }),
     defineField({
       name: "gpsLockNotice",
@@ -355,7 +355,7 @@ export const siteSettings = defineType({
       rows: 3,
       group: "participate",
       initialValue:
-        "Hi, sharing my geotagged 10-second Save Aravalli video. Name: ___, City: ___",
+        "Hi, sharing my geotagged 10-second Protect the Aravallis video. Name: ___, City: ___",
     }),
     defineField({
       name: "androidPrimaryApp",
@@ -430,6 +430,8 @@ export const siteSettings = defineType({
       type: "text",
       rows: 4,
       group: "footer",
+      initialValue:
+        "Protect the Aravallis is an independent citizen documentation archive created ahead of the Supreme Court High-Powered Committee report. We archive formal citizen appeals to the HPC and publish geotagged 10-second recordings from residents across Gujarat, Rajasthan, Haryana, and Delhi to register public support for protecting the Aravalli Biosphere Reserve.",
     }),
     defineField({
       name: "aboutTextHi",

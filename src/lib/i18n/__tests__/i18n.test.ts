@@ -10,12 +10,15 @@ import { MOCK_SITE_SETTINGS } from "@/lib/cms/mockData";
 describe("i18n & Translations Unit Tests", () => {
   it("provides complete English translation dictionary", () => {
     const en = getTranslations("en");
-    expect(en.brand.title).toBe("Protect the Aravalli");
+    expect(en.brand.title).toBe("Protect the Aravallis");
+    expect(en.brand.subtitle).toBe("Aravalli Biosphere Reserve");
     expect(en.nav.sendAppeal).toBe("Send Appeal");
     expect(en.nav.sendClip).toBe("Send 10s Clip");
     expect(en.nav.demands).toBe("Demands");
-    expect(en.appeals.openGmail).toBe("Open Pre-Filled in Gmail");
-    expect(en.appeals.openDefaultEmail).toBe("Open Default Email App");
+    expect(en.appeals.openGmail).toBe("Copy Appeal & Open Gmail");
+    expect(en.appeals.openDefaultEmail).toBe("Open Pre-Filled in Mail App");
+    expect(en.appeals.copyFullDraft).toBe("Copy Full Appeal Text");
+    expect(en.appeals.copiedToClipboard).toBe("Copied to Clipboard");
     expect(en.hero.facts.length).toBe(3);
     expect(en.charter.heading).toBe("Protect the Aravallis");
   });
@@ -26,8 +29,8 @@ describe("i18n & Translations Unit Tests", () => {
     expect(hi.nav.sendAppeal).toBe("अपील भेजें");
     expect(hi.nav.sendClip).toBe("10 से. वीडियो");
     expect(hi.nav.demands).toBe("हमारी मांगें");
-    expect(hi.appeals.openGmail).toBe("जीमेल में तैयार ड्राफ्ट खोलें");
-    expect(hi.appeals.openDefaultEmail).toBe("ईमेल ऐप में खोलें");
+    expect(hi.appeals.openGmail).toBe("अपील कॉपी करें व जीमेल खोलें");
+    expect(hi.appeals.openDefaultEmail).toBe("मेल ऐप में तैयार ड्राफ्ट खोलें");
     expect(hi.hero.facts.length).toBe(3);
     expect(hi.charter.heading).toBe("अरावली का संरक्षण");
   });
@@ -105,5 +108,27 @@ describe("i18n & Translations Unit Tests", () => {
     expect(hi.voices.noClipsDesc).toBeTruthy();
     expect(hi.appeals.noPublishedNote).toBeTruthy();
     expect(hi.coalition.emptyNote).toBeTruthy();
+  });
+
+  it("keeps MOCK_SITE_SETTINGS synced with English translations and updates Hindi participate/footer copy", () => {
+    const en = getTranslations("en");
+    const hi = getTranslations("hi");
+
+    expect(MOCK_SITE_SETTINGS.heroHeadline).toBe(en.hero.defaultHeadline);
+    expect(MOCK_SITE_SETTINGS.heroSubheadline).toBe(en.hero.defaultSubheadline);
+    expect(MOCK_SITE_SETTINGS.heroVoicesCtaLabel).toBe(en.hero.voicesCta);
+    expect(MOCK_SITE_SETTINGS.facts).toEqual(en.hero.facts);
+    expect(MOCK_SITE_SETTINGS.participateHeading).toBe(en.participate.heading);
+    expect(MOCK_SITE_SETTINGS.participateSubheading).toBe(en.participate.subheading);
+    expect(MOCK_SITE_SETTINGS.voicesSubheading).toBe(en.voices.subheading);
+    expect(MOCK_SITE_SETTINGS.aboutText).toBe(en.footer.aboutText);
+    expect(MOCK_SITE_SETTINGS.aboutTextHi).toBe(hi.footer.aboutText);
+    expect(MOCK_SITE_SETTINGS.whatsappTemplate).toBe(en.participate.defaultWhatsappTemplate);
+
+    expect(en.footer.subline).toBe("For the Citizens.");
+    expect(hi.footer.subline).toBe("नागरिकों के लिए।");
+    expect(hi.footer.subline).not.toContain("Next.js");
+    expect(hi.participate.subheading).not.toContain("केवल व्हाट्सएप");
+    expect(hi.participate.step3Desc).not.toContain("ईमेल अटैचमेंट");
   });
 });

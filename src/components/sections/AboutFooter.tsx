@@ -33,8 +33,8 @@ export function AboutFooter({ settings }: AboutFooterProps) {
   };
 
   const aboutText = isHindi
-    ? (settings.aboutTextHi?.trim() || settings.aboutText)
-    : settings.aboutText;
+    ? (settings.aboutTextHi?.trim() || t.footer.aboutText)
+    : (settings.aboutText?.trim() || t.footer.aboutText);
 
   const quickLinks = [
     { label: t.nav.demands, id: "charter" },

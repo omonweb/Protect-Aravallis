@@ -67,11 +67,14 @@ export interface TranslationDictionary {
     gmailToast: (to: string, cc: string) => string;
     emailToast: (to: string, cc: string) => string;
     prefillDesc: string;
+    gmailCopiedBanner: string;
+    desktopHelperNote: string;
     senderNoteTitle: string;
     senderNoteDesc: string;
     previewDraft: string;
     hideDraft: string;
     copyFullDraft: string;
+    copiedToClipboard: string;
     draftCopiedToast: string;
     subjectLabel: string;
     consentNote: string;
@@ -112,7 +115,9 @@ export interface TranslationDictionary {
     step3Title: string;
     step3Desc: string;
     whatsappPreLabel: string;
+    defaultWhatsappTemplate: string;
     copyMessage: string;
+    messageCopiedToast: string;
     sendWhatsappBtn: string;
     openWhatsappWeb: string;
     qrModalTitle: string;
@@ -129,6 +134,7 @@ export interface TranslationDictionary {
   };
   footer: {
     aboutHeading: string;
+    aboutText: string;
     quickLinksHeading: string;
     contactsHeading: string;
     hpcEmailLabel: string;
@@ -153,8 +159,8 @@ export interface TranslationDictionary {
 export const TRANSLATIONS: Record<Language, TranslationDictionary> = {
   en: {
     brand: {
-      title: "Protect the Aravalli",
-      subtitle: "692 km Living Shield",
+      title: "Protect the Aravallis",
+      subtitle: "Aravalli Biosphere Reserve",
     },
     nav: {
       demands: "Demands",
@@ -217,21 +223,26 @@ export const TRANSLATIONS: Record<Language, TranslationDictionary> = {
       copied: "Copied",
       toCopiedToast: (email: string) => `Copied HPC email: ${email}`,
       ccCopiedToast: (email: string) => `Copied Save Aravalli CC email: ${email}`,
-      openGmail: "Open Pre-Filled in Gmail",
-      openDefaultEmail: "Open Default Email App",
+      openGmail: "Copy Appeal & Open Gmail",
+      openDefaultEmail: "Open Pre-Filled in Mail App",
       gmailToast: (to: string, cc: string) =>
-        `Pre-filled in Gmail: To (${to}), CC (${cc}) & Draft ready.`,
+        `Appeal copied to clipboard & Gmail opened: To (${to}), CC (${cc}).`,
       emailToast: (to: string, cc: string) =>
-        `Pre-filled in Default Email App: To (${to}), CC (${cc}) & Draft ready.`,
+        `Pre-filled in Mail App: To (${to}), CC (${cc}) & Draft ready.`,
       prefillDesc:
-        "Both buttons automatically pre-fill To, CC, Subject, and the appeal draft — just add your name and hit Send.",
+        "Tapping above automatically pre-fills To, CC, Subject, and the appeal draft — just add your name and hit Send.",
+      gmailCopiedBanner:
+        "Full appeal copied to your clipboard. In the Gmail tab that just opened, click the message area, press Ctrl+V (or Cmd+V on Mac) to paste, and hit Send.",
+      desktopHelperNote:
+        "To prevent Gmail from blocking long drafts, clicking above copies the full text automatically—just paste it into the email.",
       senderNoteTitle: "Sender account note:",
       senderNoteDesc:
         "Gmail uses whichever Google account is currently active in your browser as the sender (From). If you wish to send from another address, you can switch accounts directly within Gmail before sending.",
       previewDraft: "Preview Draft Letter",
       hideDraft: "Hide Draft Letter",
-      copyFullDraft: "Copy Full Draft",
-      draftCopiedToast: "Draft letter copied to clipboard",
+      copyFullDraft: "Copy Full Appeal Text",
+      copiedToClipboard: "Copied to Clipboard",
+      draftCopiedToast: "Full appeal text copied to clipboard",
       subjectLabel: "Subject:",
       consentNote:
         "By keeping appeals@savearavalli.org in CC, you consent to a redacted snapshot of your appeal (personal email & phone removed) being published below.",
@@ -248,7 +259,7 @@ export const TRANSLATIONS: Record<Language, TranslationDictionary> = {
     voices: {
       heading: "Geotagged Public Voices",
       subheading:
-        "Select any vertical clip to open the player. Real citizen dispatches from across the 692-km range.",
+        "Select any vertical clip to open the player. Real citizen dispatches from across the Aravalli Biosphere Reserve.",
       verifiedBadge: (count: number) => `Verified Citizen Clips · ${count} Regions`,
       allRegion: "All",
       showMore: (remaining: number) => `Show More (${remaining} Remaining)`,
@@ -260,13 +271,13 @@ export const TRANSLATIONS: Record<Language, TranslationDictionary> = {
     participate: {
       heading: "Add Your 10-Second Geotagged Voice",
       subheading:
-        "Three steps from phone to public record. Video submissions are accepted strictly via WhatsApp to keep verification fast and lightweight.",
-      step1Tag: "Step 01",
+        "Three steps from phone to public record. We urge you to send your submissions through whatsapp just with a single click.",
+      step1Tag: "Step 1",
       step1Title: "Sample Posters",
       step1Desc:
         "Download and print a poster or hold it up on your phone/tablet while recording your clip.",
       postersComingSoon: "Sample posters coming soon.",
-      step2Tag: "Step 02",
+      step2Tag: "Step 2",
       step2Title: "Record a 10s Geotagged Video",
       step2Desc:
         "Use a free timestamp camera app so your coordinates and city are stamped directly on the video.",
@@ -275,12 +286,15 @@ export const TRANSLATIONS: Record<Language, TranslationDictionary> = {
         "Allow Location/GPS access when prompted and wait 3 seconds for your city and coordinates to appear on screen before pressing Record.",
       demoHeader: "Watch how it's done (10s demo videos)",
       tapToPlayDemo: "Tap to play",
-      step3Tag: "Step 03",
+      step3Tag: "Step 3",
       step3Title: "Send via WhatsApp",
       step3Desc:
-        "WhatsApp submission only for 10-second clips — no email attachments required. Approved recordings are published to the Citizen Voices archive.",
+        "WhatsApp submission for your 10 second clips to show your support. We will verify your recordings and publish them to the Citizen Voices archive.",
       whatsappPreLabel: "Pre-filled WhatsApp message",
+      defaultWhatsappTemplate:
+        "Hi, sharing my geotagged 10-second Protect the Aravallis video. Name: ___, City: ___",
       copyMessage: "Copy Message",
+      messageCopiedToast: "Pre-filled WhatsApp message copied to clipboard.",
       sendWhatsappBtn: "Send 10s Clip on WhatsApp",
       openWhatsappWeb: "Open WhatsApp Web",
       qrModalTitle: "Scan to Send 10s Clip on WhatsApp",
@@ -298,15 +312,17 @@ export const TRANSLATIONS: Record<Language, TranslationDictionary> = {
       emptyNote: "Endorsing organisations list updating soon.",
     },
     footer: {
-      aboutHeading: "Protect the Aravalli",
+      aboutHeading: "Protect the Aravallis",
+      aboutText:
+        "Protect the Aravallis is an independent citizen documentation archive created ahead of the Supreme Court High-Powered Committee report. We archive formal citizen appeals to the HPC and publish geotagged 10-second recordings from residents across Gujarat, Rajasthan, Haryana, and Delhi to register public support for protecting the Aravalli Biosphere Reserve.",
       quickLinksHeading: "Campaign Sections",
       contactsHeading: "HPC & Appeals Contact",
       hpcEmailLabel: "High-Powered Committee (HPC)",
       appealsDeskLabel: "Appeals CC Desk",
       sendAppealCta: "Send Appeal to the HPC",
       whatsappDeskLabel: "WhatsApp Campaign Desk",
-      copyright: "© 2026 Protect the Aravalli Citizen Archive · Non-commercial public initiative",
-      subline: "Next.js · Sanity CMS · Geotagged citizen record",
+      copyright: "© 2026 Protect the Aravallis Citizen Archive · Non-commercial initiative",
+      subline: "For the Citizens.",
     },
     modals: {
       appealInspect: (name: string) => `Inspecting redacted HPC appeal letter by ${name}`,
@@ -322,7 +338,7 @@ export const TRANSLATIONS: Record<Language, TranslationDictionary> = {
   hi: {
     brand: {
       title: "अरावली बचाओ",
-      subtitle: "692 किमी जीवित सुरक्षा कवच",
+      subtitle: "अरावली बायोस्फीयर रिजर्व",
     },
     nav: {
       demands: "हमारी मांगें",
@@ -385,21 +401,26 @@ export const TRANSLATIONS: Record<Language, TranslationDictionary> = {
       copied: "कॉपी हो गया",
       toCopiedToast: (email: string) => `HPC ईमेल कॉपी हुआ: ${email}`,
       ccCopiedToast: (email: string) => `अरावली बचाओ CC ईमेल कॉपी हुआ: ${email}`,
-      openGmail: "जीमेल में तैयार ड्राफ्ट खोलें",
-      openDefaultEmail: "ईमेल ऐप में खोलें",
+      openGmail: "अपील कॉपी करें व जीमेल खोलें",
+      openDefaultEmail: "मेल ऐप में तैयार ड्राफ्ट खोलें",
       gmailToast: (to: string, cc: string) =>
-        `जीमेल में तैयार: To (${to}), CC (${cc}) और अपील ड्राफ्ट तैयार है।`,
+        `अपील क्लिपबोर्ड पर कॉपी हो गई व जीमेल खुला: To (${to}), CC (${cc})।`,
       emailToast: (to: string, cc: string) =>
-        `ईमेल ऐप में तैयार: To (${to}), CC (${cc}) और अपील ड्राफ्ट तैयार है।`,
+        `मेल ऐप में तैयार: To (${to}), CC (${cc}) और अपील ड्राफ्ट तैयार है।`,
       prefillDesc:
-        "दोनों बटन स्वचालित रूप से To, CC, Subject और अपील ड्राफ्ट भर देते हैं — बस अपना नाम जोड़ें और भेज दें।",
+        "ऊपर टैप करने से आपके मेल ऐप में To, CC, Subject और अपील ड्राफ्ट स्वतः भर जाता है — बस अपना नाम जोड़ें और भेजें।",
+      gmailCopiedBanner:
+        "पूरी अपील आपके क्लिपबोर्ड पर कॉपी हो गई है। अभी खुले जीमेल टैब में संदेश क्षेत्र पर क्लिक करें, पेस्ट करने के लिए Ctrl+V (या Mac पर Cmd+V) दबाएं, और Send पर क्लिक करें।",
+      desktopHelperNote:
+        "जीमेल को लंबे ड्राफ्ट ब्लॉक करने से रोकने के लिए, ऊपर क्लिक करने से पूरा टेक्स्ट स्वतः कॉपी हो जाता है—बस इसे ईमेल में पेस्ट करें।",
       senderNoteTitle: "भेजने वाले खाते की जानकारी:",
       senderNoteDesc:
         "जीमेल आपके ब्राउज़र में सक्रिय गूगल खाते को प्रेषक (From) के रूप में उपयोग करता है। यदि आप किसी अन्य पते से भेजना चाहते हैं, तो भेजने से पहले जीमेल में खाता बदल सकते हैं।",
       previewDraft: "ड्राफ्ट पत्र देखें",
       hideDraft: "ड्राफ्ट पत्र छिपाएं",
-      copyFullDraft: "पूरा ड्राफ्ट कॉपी करें",
-      draftCopiedToast: "ड्राफ्ट पत्र क्लिपबोर्ड पर कॉपी हो गया",
+      copyFullDraft: "पूरा अपील टेक्स्ट कॉपी करें",
+      copiedToClipboard: "क्लिपबोर्ड पर कॉपी हो गया",
+      draftCopiedToast: "पूरा अपील टेक्स्ट क्लिपबोर्ड पर कॉपी हो गया",
       subjectLabel: "विषय:",
       consentNote:
         "appeals@savearavalli.org को CC में रखकर, आप अपनी अपील का संपादित स्नैपशॉट (व्यक्तिगत फोन व ईमेल हटाकर) नीचे प्रकाशित करने की सहमति देते हैं।",
@@ -416,7 +437,7 @@ export const TRANSLATIONS: Record<Language, TranslationDictionary> = {
     voices: {
       heading: "जियोटैग्ड नागरिक आवाजें",
       subheading:
-        "वीडियो देखने के लिए क्लिक करें। 692 किमी लंबी अरावली पर्वतमाला के धरातल से सीधी नागरिक आवाजें।",
+        "वीडियो देखने के लिए क्लिक करें। अरावली बायोस्फीयर रिजर्व के धरातल से सीधी नागरिक आवाजें।",
       verifiedBadge: (count: number) => `सत्यापित नागरिक वीडियो · ${count} क्षेत्र`,
       allRegion: "सभी",
       showMore: (remaining: number) => `और वीडियो देखें (${remaining} शेष)`,
@@ -429,13 +450,13 @@ export const TRANSLATIONS: Record<Language, TranslationDictionary> = {
     participate: {
       heading: "अपनी 10-सेकंड की जियोटैग्ड आवाज जोड़ें",
       subheading:
-        "मोबाइल से सार्वजनिक रिकॉर्ड तक तीन आसान कदम। सत्यापन को त्वरित व पारदर्शी रखने के लिए वीडियो केवल व्हाट्सएप के माध्यम से स्वीकार किए जाते हैं।",
-      step1Tag: "चरण 01",
+        "मोबाइल से सार्वजनिक रिकॉर्ड तक तीन आसान कदम। हमारा आपसे आग्रह है कि बस एक क्लिक से अपनी प्रविष्टियाँ व्हाट्सएप के माध्यम से भेजें।",
+      step1Tag: "चरण 1",
       step1Title: "अभियान पोस्टर",
       step1Desc:
         "पोस्टर डाउनलोड कर प्रिंट करें या वीडियो रिकॉर्ड करते समय इसे फोन/टैबलेट पर प्रदर्शित करें।",
       postersComingSoon: "अभियान पोस्टर जल्द ही उपलब्ध होंगे।",
-      step2Tag: "चरण 02",
+      step2Tag: "चरण 2",
       step2Title: "10 से. जियोटैग्ड वीडियो बनाएं",
       step2Desc:
         "मुफ्त टाइमस्टैम्प कैमरा ऐप का उपयोग करें ताकि आपके निर्देशांक (coordinates) और शहर का नाम वीडियो पर दर्ज हो सके।",
@@ -444,12 +465,15 @@ export const TRANSLATIONS: Record<Language, TranslationDictionary> = {
         "स्थान/GPS अनुमति दें और रिकॉर्डिंग शुरू करने से पहले स्क्रीन पर अपने शहर व निर्देशांक आने तक 3 सेकंड प्रतीक्षा करें।",
       demoHeader: "देखें कि इसे कैसे रिकॉर्ड करें (10 से. डेमो वीडियो)",
       tapToPlayDemo: "चलाने के लिए टैप करें",
-      step3Tag: "चरण 03",
+      step3Tag: "चरण 3",
       step3Title: "व्हाट्सएप पर भेजें",
       step3Desc:
-        "10-सेकंड के वीडियो केवल व्हाट्सएप पर भेजें — किसी ईमेल अटैचमेंट की आवश्यकता नहीं। स्वीकृत वीडियो नागरिक संग्रह में प्रकाशित किए जाते हैं।",
+        "अपना समर्थन दिखाने के लिए अपने 10-सेकंड के वीडियो व्हाट्सएप के माध्यम से भेजें। हम आपकी रिकॉर्डिंग को सत्यापित करेंगे और उन्हें नागरिक आवाजें संग्रह में प्रकाशित करेंगे।",
       whatsappPreLabel: "तैयार व्हाट्सएप संदेश",
+      defaultWhatsappTemplate:
+        "Hi, sharing my geotagged 10-second Protect the Aravallis video. Name: ___, City: ___",
       copyMessage: "संदेश कॉपी करें",
+      messageCopiedToast: "तैयार व्हाट्सएप संदेश क्लिपबोर्ड पर कॉपी हो गया।",
       sendWhatsappBtn: "व्हाट्सएप पर 10 से. वीडियो भेजें",
       openWhatsappWeb: "व्हाट्सएप वेब खोलें",
       qrModalTitle: "व्हाट्सएप पर 10 से. वीडियो भेजने के लिए स्कैन करें",
@@ -467,15 +491,17 @@ export const TRANSLATIONS: Record<Language, TranslationDictionary> = {
       emptyNote: "समर्थन करने वाले संगठनों की सूची शीघ्र ही अपडेट की जा रही है।",
     },
     footer: {
-      aboutHeading: "प्रोटेक्ट द अरावली",
+      aboutHeading: "प्रोटेक्ट द अरावलीज़",
+      aboutText:
+        "प्रोटेक्ट द अरावलीज़ सुप्रीम कोर्ट की उच्चाधिकार प्राप्त समिति (HPC) की रिपोर्ट से पहले तैयार किया गया एक स्वतंत्र नागरिक दस्तावेजीकरण संग्रह है। हम HPC को भेजी गई औपचारिक नागरिक अपीलों को संग्रहित करते हैं और गुजरात, राजस्थान, हरियाणा तथा दिल्ली-एनसीआर के निवासियों की जियोटैग्ड 10-सेकंड की रिकॉर्डिंग्स प्रकाशित करते हैं।",
       quickLinksHeading: "अभियान अनुभाग",
       contactsHeading: "HPC व अपील संपर्क",
       hpcEmailLabel: "उच्चाधिकार प्राप्त समिति (HPC)",
       appealsDeskLabel: "अपील सीसी डेस्क",
       sendAppealCta: "HPC को नागरिक अपील भेजें",
       whatsappDeskLabel: "व्हाट्सएप अभियान डेस्क",
-      copyright: "© 2026 प्रोटेक्ट द अरावली नागरिक अभिलेखागार · गैर-व्यावसायिक सार्वजनिक पहल",
-      subline: "Next.js · Sanity CMS · जियोटैग्ड नागरिक रिकॉर्ड",
+      copyright: "© 2026 प्रोटेक्ट द अरावलीज़ नागरिक अभिलेखागार · गैर-व्यावसायिक पहल",
+      subline: "नागरिकों के लिए।",
     },
     modals: {
       appealInspect: (name: string) => `${name} द्वारा भेजी गई संपादित अपील का निरीक्षण`,

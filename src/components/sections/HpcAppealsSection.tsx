@@ -1,14 +1,14 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import {
   ArrowUpRight,
   Check,
   ChevronDown,
   ChevronUp,
   Copy,
-  ExternalLink,
   Mail,
+  X,
 } from "lucide-react";
 import { CitizenAppealItem, SiteSettings } from "@/lib/cms/types";
 import { buildAppealUrls } from "@/lib/cms/validators";
@@ -41,15 +41,25 @@ export function HpcAppealsSection({
   // UI States
   const [draftPreviewOpen, setDraftPreviewOpen] = useState(false);
   const [copiedKey, setCopiedKey] = useState<string | null>(null);
+  const [gmailBannerVisible, setGmailBannerVisible] = useState(false);
   const [visibleCount, setVisibleCount] = useState<number>(10);
   const [activeAppealIndex, setActiveAppealIndex] = useState<number | null>(null);
   const [toastMessage, setToastMessage] = useState<string | null>(null);
+  const copyTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  useEffect(() => {
+    return () => {
+      if (copyTimerRef.current) {
+        clearTimeout(copyTimerRef.current);
+      }
+    };
+  }, []);
 
   const { language, isHindi } = useLanguage();
   const t = getTranslations(language);
 
-  const heading = isHindi ? t.appeals.heading : (settings.appealsHeading || t.appeals.heading);
-  const subheading = isHindi ? t.appeals.subheading : (settings.appealsSubheading || t.appeals.subheading);
+  const heading = isHindi ? t.appeals.heading : (settings.appealsHeading?.trim() || t.appeals.heading);
+  const subheading = isHindi ? t.appeals.subheading : (settings.appealsSubheading?.trim() || t.appeals.subheading);
 
   const draftBody =
     settings.hpcAppealDraftBody == null || settings.hpcAppealDraftBody === "null"
@@ -80,15 +90,31 @@ export function HpcAppealsSection({
     setVisibleCount((prev) => prev + 10);
   };
 
-  const copyToClipboard = (text: string, key: string, toast: string) => {
-    if (typeof navigator !== "undefined" && navigator.clipboard) {
+  const copyToClipboard = (
+    text: string,
+    key: string,
+    toast: string,
+    durationMs = 2000
+  ) => {
+    if (typeof navigator !== "undefined" && navigator.clipboard?.writeText) {
       navigator.clipboard.writeText(text).catch(() => {});
+    }
+    if (copyTimerRef.current) {
+      clearTimeout(copyTimerRef.current);
     }
     setCopiedKey(key);
     setToastMessage(toast);
-    setTimeout(() => {
+    copyTimerRef.current = setTimeout(() => {
       setCopiedKey((curr) => (curr === key ? null : curr));
-    }, 2000);
+    }, durationMs);
+  };
+
+  const handleDesktopGmailClick = () => {
+    if (typeof navigator !== "undefined" && navigator.clipboard?.writeText) {
+      navigator.clipboard.writeText(draftBody).catch(() => {});
+    }
+    window.open(gmailUrl, "_blank", "noopener,noreferrer");
+    setGmailBannerVisible(true);
   };
 
   return (
@@ -182,38 +208,94 @@ export function HpcAppealsSection({
             </div>
           </div>
 
-          {/* Middle Row: Dual One-Tap Pre-Filled Launchers */}
+          {/* Middle Row: Split Desktop Gmail / Mobile Mailto + Standalone Copy Fallback */}
           <div className="p-4 sm:p-6 space-y-3.5">
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
-              <a
-                href={gmailUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                onClick={() =>
-                  setToastMessage(t.appeals.gmailToast(settings.hpcToEmail, settings.hpcCcEmail))
-                }
-                className="w-full py-4 px-5 bg-[#C2411D] hover:bg-[#A63515] text-[#F4F1EA] font-medium text-xs sm:text-[13px] inline-flex items-center justify-center gap-2.5 transition-colors rounded-lg shadow-xs cursor-pointer"
+              {/* Desktop Primary: Copy Appeal & Open Gmail */}
+              <button
+                type="button"
+                onClick={handleDesktopGmailClick}
+                className="hidden md:inline-flex w-full py-4 px-5 bg-[#C2411D] hover:bg-[#A63515] text-[#F4F1EA] font-medium text-xs sm:text-[13px] items-center justify-center gap-2.5 transition-colors rounded-lg shadow-xs cursor-pointer"
               >
                 <Mail className="w-4 h-4 shrink-0" />
                 <span>{t.appeals.openGmail}</span>
-                <ExternalLink className="w-3.5 h-3.5 shrink-0" />
-              </a>
+                <Copy className="w-3.5 h-3.5 shrink-0 opacity-90" />
+              </button>
 
+              {/* Mobile & Tablet Primary: Open Pre-Filled in Mail App */}
               <a
                 href={mailtoUrl}
                 onClick={() =>
                   setToastMessage(t.appeals.emailToast(settings.hpcToEmail, settings.hpcCcEmail))
                 }
-                className="w-full py-4 px-5 bg-[#181E1A] hover:bg-[#2A2B28] text-[#F4F1EA] font-medium text-xs sm:text-[13px] inline-flex items-center justify-center gap-2.5 transition-colors rounded-lg shadow-xs cursor-pointer"
+                className="inline-flex md:hidden w-full py-4 px-5 bg-[#C2411D] hover:bg-[#A63515] text-[#F4F1EA] font-medium text-xs sm:text-[13px] items-center justify-center gap-2.5 transition-colors rounded-lg shadow-xs cursor-pointer"
               >
-                <ArrowUpRight className="w-4 h-4 shrink-0" />
+                <Mail className="w-4 h-4 shrink-0" />
                 <span>{t.appeals.openDefaultEmail}</span>
+                <ArrowUpRight className="w-3.5 h-3.5 shrink-0 opacity-90" />
               </a>
+
+              {/* Secondary Standalone Copy Fallback (All Devices) */}
+              <button
+                type="button"
+                onClick={() =>
+                  copyToClipboard(
+                    draftBody,
+                    "draft",
+                    t.appeals.draftCopiedToast,
+                    3000
+                  )
+                }
+                className={`inline-flex w-full py-4 px-5 border font-medium text-xs sm:text-[13px] items-center justify-center gap-2.5 transition-colors rounded-lg shadow-xs cursor-pointer ${
+                  copiedKey === "draft"
+                    ? "border-[#1C4532] bg-[#1C4532]/10 text-[#1C4532]"
+                    : "border-[#181E1A]/20 bg-[#F4F1EA] hover:border-[#181E1A] hover:bg-[#181E1A] hover:text-[#F4F1EA] text-[#181E1A]"
+                }`}
+              >
+                {copiedKey === "draft" ? (
+                  <>
+                    <Check className="w-4 h-4 shrink-0 text-[#1C4532]" />
+                    <span>{t.appeals.copiedToClipboard}</span>
+                  </>
+                ) : (
+                  <>
+                    <Copy className="w-4 h-4 shrink-0" />
+                    <span>{t.appeals.copyFullDraft}</span>
+                  </>
+                )}
+              </button>
             </div>
 
+            {/* Inline Confirmation Banner (Desktop Gmail Paste Guidance) */}
+            {gmailBannerVisible && (
+              <div
+                role="status"
+                aria-live="polite"
+                className="hidden md:flex items-start justify-between gap-3 rounded-lg border border-[#1C4532]/30 bg-[#1C4532]/10 px-4 py-3 text-xs sm:text-[13px] text-[#181E1A]"
+              >
+                <div className="flex items-start gap-2.5">
+                  <Check className="w-4 h-4 text-[#1C4532] shrink-0 mt-0.5" />
+                  <p className="font-medium leading-relaxed">
+                    {t.appeals.gmailCopiedBanner}
+                  </p>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => setGmailBannerVisible(false)}
+                  aria-label="Dismiss clipboard instructions"
+                  className="text-[#181E1A]/60 hover:text-[#181E1A] p-0.5 rounded transition-colors cursor-pointer shrink-0"
+                >
+                  <X className="w-3.5 h-3.5" />
+                </button>
+              </div>
+            )}
+
             <div className="space-y-1.5 text-xs sm:text-[13px] text-[#181E1A]/80 leading-relaxed">
-              <p>{t.appeals.prefillDesc}</p>
-              <p className="text-[11.5px] sm:text-xs text-[#181E1A]/65">
+              <p className="hidden md:block italic text-[#181E1A]/75">
+                {t.appeals.desktopHelperNote}
+              </p>
+              <p className="md:hidden">{t.appeals.prefillDesc}</p>
+              <p className="hidden md:block text-[11.5px] sm:text-xs text-[#181E1A]/65">
                 <span className="font-medium text-[#181E1A]">{t.appeals.senderNoteTitle}</span>{" "}
                 {t.appeals.senderNoteDesc}
               </p>
@@ -224,6 +306,7 @@ export function HpcAppealsSection({
           <div className="border-t border-[#E2DDD3] bg-[#EAE5DA]/55">
             <div className="px-4 sm:px-6 py-3 flex items-center justify-between gap-3 flex-wrap">
               <button
+                type="button"
                 onClick={() => setDraftPreviewOpen((open) => !open)}
                 aria-expanded={draftPreviewOpen}
                 className="inline-flex items-center gap-2 font-medium text-xs text-[#181E1A] hover:text-[#C2411D] transition-colors focus:outline-none cursor-pointer"
@@ -234,31 +317,6 @@ export function HpcAppealsSection({
                   <ChevronDown className="w-4 h-4 shrink-0" />
                 )}
                 <span>{draftPreviewOpen ? t.appeals.hideDraft : t.appeals.previewDraft}</span>
-              </button>
-
-              <button
-                onClick={() =>
-                  copyToClipboard(
-                    draftBody
-                      ? `Subject: ${settings.hpcAppealSubject}\n\n${draftBody}`
-                      : `Subject: ${settings.hpcAppealSubject}`,
-                    "draft",
-                    t.appeals.draftCopiedToast
-                  )
-                }
-                className="inline-flex items-center gap-1.5 px-3 py-1.5 border border-[#E2DDD3] bg-[#FFFFFF] hover:border-[#181E1A] hover:bg-[#181E1A] hover:text-[#F4F1EA] text-[#181E1A] text-xs font-medium transition-colors rounded-lg cursor-pointer"
-              >
-                {copiedKey === "draft" ? (
-                  <>
-                    <Check className="w-3 h-3 text-[#1C4532]" />
-                    <span>{t.appeals.copied}</span>
-                  </>
-                ) : (
-                  <>
-                    <Copy className="w-3 h-3" />
-                    <span>{t.appeals.copyFullDraft}</span>
-                  </>
-                )}
               </button>
             </div>
 
@@ -278,7 +336,7 @@ export function HpcAppealsSection({
 
           {/* Consent line */}
           <div className="px-4 sm:px-6 py-3 border-t border-[#E2DDD3] bg-[#F4F1EA]/70 text-[11.5px] text-[#181E1A]/70 leading-relaxed">
-            {isHindi ? t.appeals.consentNote : (settings.hpcConsentNote || t.appeals.consentNote)}
+            {isHindi ? t.appeals.consentNote : (settings.hpcConsentNote?.trim() || t.appeals.consentNote)}
           </div>
         </div>
 
@@ -288,10 +346,10 @@ export function HpcAppealsSection({
             <div className="flex items-center justify-between border-b border-[#E2DDD3] pb-2.5">
               <div>
                 <h3 className="text-xs font-semibold text-[#181E1A]">
-                  {isHindi ? t.appeals.snapshotsHeading : (settings.appealsSnapshotsHeading || t.appeals.snapshotsHeading)}
+                  {isHindi ? t.appeals.snapshotsHeading : (settings.appealsSnapshotsHeading?.trim() || t.appeals.snapshotsHeading)}
                 </h3>
                 <p className="text-xs text-[#181E1A]/65 mt-0.5">
-                  {isHindi ? t.appeals.snapshotsSubheading : (settings.appealsSnapshotsSubheading || t.appeals.snapshotsSubheading)} {t.appeals.showingCount(visibleAppeals.length, appealsList.length)}
+                  {isHindi ? t.appeals.snapshotsSubheading : (settings.appealsSnapshotsSubheading?.trim() || t.appeals.snapshotsSubheading)} {t.appeals.showingCount(visibleAppeals.length, appealsList.length)}
                 </p>
               </div>
             </div>

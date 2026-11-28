@@ -88,12 +88,15 @@ export function ParticipateSection({
 
   const hasWhatsappNumber = whatsappPhoneDigits.length >= 10;
 
+  const whatsappTemplate =
+    settings.whatsappTemplate?.trim() || t.participate.defaultWhatsappTemplate;
+
   const whatsappUrl = useMemo(
     () =>
       hasWhatsappNumber
-        ? buildWhatsAppUrl(whatsappPhoneDigits, settings.whatsappTemplate)
+        ? buildWhatsAppUrl(whatsappPhoneDigits, whatsappTemplate)
         : "",
-    [hasWhatsappNumber, whatsappPhoneDigits, settings.whatsappTemplate]
+    [hasWhatsappNumber, whatsappPhoneDigits, whatsappTemplate]
   );
 
   const androidPrimaryApp = {
@@ -130,10 +133,10 @@ export function ParticipateSection({
         {/* Section Header */}
         <div className="border-b border-[#E2DDD3] pb-6 space-y-2">
           <h2 className="font-display font-semibold tracking-tight text-[#181E1A] leading-tight text-3xl sm:text-4xl lg:text-[46px]">
-            {isHindi ? t.participate.heading : (settings.participateHeading || t.participate.heading)}
+            {isHindi ? t.participate.heading : (settings.participateHeading?.trim() || t.participate.heading)}
           </h2>
           <p className="text-sm text-[#181E1A]/75 max-w-2xl">
-            {isHindi ? t.participate.subheading : (settings.participateSubheading || t.participate.subheading)}
+            {isHindi ? t.participate.subheading : (settings.participateSubheading?.trim() || t.participate.subheading)}
           </p>
         </div>
 
@@ -270,7 +273,7 @@ export function ParticipateSection({
               <span className="font-semibold text-xs text-[#C2411D] mr-2">
                 {t.participate.gpsLockLabel}
               </span>
-              {isHindi ? t.participate.gpsLockNotice : (settings.gpsLockNotice || t.participate.gpsLockNotice)}
+              {isHindi ? t.participate.gpsLockNotice : (settings.gpsLockNotice?.trim() || t.participate.gpsLockNotice)}
             </div>
 
             {/* Playable 9:16 Demo Videos */}
@@ -325,9 +328,9 @@ export function ParticipateSection({
                     <button
                       onClick={() =>
                         copyToClipboard(
-                          settings.whatsappTemplate,
+                          whatsappTemplate,
                           "whatsapp",
-                          "Pre-filled WhatsApp message copied to clipboard."
+                          t.participate.messageCopiedToast
                         )
                       }
                       className="inline-flex items-center gap-1 text-[11px] font-medium text-[#181E1A] hover:text-[#C2411D] transition-colors cursor-pointer"
@@ -346,7 +349,7 @@ export function ParticipateSection({
                     </button>
                   </div>
                   <p className="text-xs font-medium text-[#181E1A] leading-relaxed">
-                    “{settings.whatsappTemplate}”
+                    “{whatsappTemplate}”
                   </p>
                 </div>
 
@@ -422,7 +425,7 @@ export function ParticipateSection({
         poster={activePoster}
         onClose={() => setActivePoster(null)}
         onDownloadNotice={(format, label) =>
-          setToastMessage(`Downloading ${format}: ${label}`)
+          setToastMessage(t.modals.downloadNotice(format, label))
         }
       />
 
@@ -441,7 +444,7 @@ export function ParticipateSection({
           isOpen={qrModalOpen}
           onClose={() => setQrModalOpen(false)}
           whatsappUrl={whatsappUrl}
-          templateMessage={settings.whatsappTemplate}
+          templateMessage={whatsappTemplate}
         />
       )}
 

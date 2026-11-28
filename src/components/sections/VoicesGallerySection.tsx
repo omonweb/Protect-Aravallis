@@ -84,10 +84,10 @@ export function VoicesGallerySection({
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
             <div>
               <h2 className="font-display font-semibold tracking-tight text-[#181E1A] text-3xl sm:text-4xl lg:text-[46px] leading-tight">
-                {isHindi ? t.voices.heading : (settings?.voicesHeading || t.voices.heading)}
+                {isHindi ? t.voices.heading : (settings?.voicesHeading?.trim() || t.voices.heading)}
               </h2>
               <p className="text-xs sm:text-sm text-[#181E1A]/70 mt-2 max-w-2xl">
-                {isHindi ? t.voices.subheading : (settings?.voicesSubheading || t.voices.subheading)}
+                {isHindi ? t.voices.subheading : (settings?.voicesSubheading?.trim() || t.voices.subheading)}
               </p>
             </div>
             {regions.length > 0 && (

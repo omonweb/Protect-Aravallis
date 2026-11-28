@@ -24,19 +24,19 @@ const notoSansDevanagari = Noto_Sans_Devanagari({
   display: "swap",
 });
 
-const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000";
+const siteUrl =
+  process.env.NEXT_PUBLIC_SITE_URL ||
+  "https://www.28nov26aravallibiospherereserve.org";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
-  title: {
-    default: "Protect the Aravalli — Safeguard Every Ridge & Foothill",
-    template: "%s | Protect the Aravalli",
-  },
+  title: "Protect the Aravallis",
   description:
-    "Citizen campaign to protect the entire 692 km Aravalli Range from an arbitrary 100-metre local-relief cutoff. Send your appeal to the Supreme Court High-Powered Committee before November 30, 2026.",
+    "Protect the Aravallis — citizen campaign to safeguard the Aravalli Biosphere Reserve from an arbitrary 100-metre local-relief cutoff. Send your appeal to the Supreme Court High-Powered Committee before November 30, 2026.",
   keywords: [
     "Aravalli",
-    "Protect the Aravalli",
+    "Aravalli Biosphere Reserve",
+    "Protect the Aravallis",
     "Save Aravalli",
     "HPC",
     "High-Powered Committee",
@@ -47,30 +47,30 @@ export const metadata: Metadata = {
     "Gujarat",
     "citizen appeal",
   ],
-  authors: [{ name: "Protect the Aravalli Coalition" }],
-  creator: "Protect the Aravalli Coalition",
+  authors: [{ name: "Protect the Aravallis Coalition" }],
+  creator: "Protect the Aravallis Coalition",
   openGraph: {
     type: "website",
     locale: "en_IN",
     url: siteUrl,
-    siteName: "Protect the Aravalli",
-    title: "Protect the Aravalli — Safeguard Every Ridge & Foothill",
+    siteName: "Protect the Aravallis",
+    title: "Protect the Aravallis",
     description:
-      "Send a citizen appeal to the Supreme Court High-Powered Committee before November 30, 2026. Reject the 100-metre Aravalli cutoff.",
+      "Protect the Aravallis — send a citizen appeal to the Supreme Court High-Powered Committee before November 30, 2026 to safeguard the Aravalli Biosphere Reserve and reject the 100-metre cutoff.",
     images: [
       {
         url: "/og-image.jpg",
         width: 1200,
         height: 630,
-        alt: "Protect the Aravalli — 692 km Living Shield",
+        alt: "Protect the Aravallis — Aravalli Biosphere Reserve",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Protect the Aravalli — Safeguard Every Ridge & Foothill",
+    title: "Protect the Aravallis",
     description:
-      "Send a citizen appeal to the HPC before Nov 30, 2026. Reject the 100-metre Aravalli cutoff.",
+      "Protect the Aravallis — send a citizen appeal to the HPC before Nov 30, 2026 to safeguard the Aravalli Biosphere Reserve and reject the 100-metre cutoff.",
     images: ["/og-image.jpg"],
   },
   robots: {

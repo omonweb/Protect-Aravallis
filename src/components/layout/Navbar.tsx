@@ -93,14 +93,14 @@ export function Navbar({ settings }: NavbarProps = {}) {
               className="lg:px-3 xl:px-4 py-2 bg-[#C2411D] hover:bg-[#A63515] text-[#F4F1EA] text-xs font-medium inline-flex items-center gap-1.5 transition-colors rounded-lg whitespace-nowrap shrink-0 shadow-xs cursor-pointer"
             >
               <Mail className="w-3.5 h-3.5 shrink-0" />
-              <span>{isHindi ? t.nav.sendAppeal : (settings?.navbarAppealCtaLabel || t.nav.sendAppeal)}</span>
+              <span>{isHindi ? t.nav.sendAppeal : (settings?.navbarAppealCtaLabel?.trim() || t.nav.sendAppeal)}</span>
             </button>
             <button
               onClick={() => scrollToSection("participate")}
               className="lg:px-3 xl:px-4 py-2 bg-[#1C4532] hover:bg-[#143324] text-[#F4F1EA] text-xs font-medium inline-flex items-center gap-1.5 transition-colors rounded-lg whitespace-nowrap shrink-0 shadow-xs cursor-pointer"
             >
               <MessageCircle className="w-3.5 h-3.5 shrink-0" />
-              <span>{isHindi ? t.nav.sendClip : (settings?.navbarClipCtaLabel || t.nav.sendClip)}</span>
+              <span>{isHindi ? t.nav.sendClip : (settings?.navbarClipCtaLabel?.trim() || t.nav.sendClip)}</span>
             </button>
           </div>
 
@@ -174,17 +174,17 @@ export function Navbar({ settings }: NavbarProps = {}) {
               className="w-full py-3.5 bg-[#C2411D] hover:bg-[#A63515] text-[#F4F1EA] text-xs font-medium inline-flex items-center justify-center gap-2 rounded-lg transition-colors cursor-pointer shadow-xs"
             >
               <Mail className="w-4 h-4" />
-              <span>{isHindi ? t.hero.appealCta : (settings?.heroAppealCtaLabel || t.hero.appealCta)}</span>
+              <span>{isHindi ? t.hero.appealCta : (settings?.heroAppealCtaLabel?.trim() || t.hero.appealCta)}</span>
             </button>
             <button
               onClick={() => scrollToSection("participate")}
               className="w-full py-3.5 bg-[#1C4532] hover:bg-[#143324] text-[#F4F1EA] text-xs font-medium inline-flex items-center justify-center gap-2 rounded-lg transition-colors cursor-pointer shadow-xs"
             >
               <MessageCircle className="w-4 h-4" />
-              <span>{isHindi ? t.hero.clipCta : (settings?.heroClipCtaLabel || t.hero.clipCta)}</span>
+              <span>{isHindi ? t.hero.clipCta : (settings?.heroClipCtaLabel?.trim() || t.hero.clipCta)}</span>
             </button>
             <p className="text-[11px] text-[#EAE5DA]/60 text-center pt-1 font-normal">
-              {isHindi ? t.nav.deadlineNote : (settings?.reportDeadlineNote || t.nav.deadlineNote)}
+              {isHindi ? t.nav.deadlineNote : (settings?.reportDeadlineNote?.trim() || t.nav.deadlineNote)}
             </p>
           </div>
         </div>

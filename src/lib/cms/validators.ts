@@ -1,8 +1,37 @@
+export const GMAIL_MAX_ENCODED_BODY_LENGTH = 1500;
+export const GMAIL_CLIPBOARD_PLACEHOLDER =
+  "[Appeal copied to clipboard — press Ctrl+V (Windows) or Cmd+V (Mac) here to paste, then click Send]";
+
 export interface AppealUrlParams {
   toEmail: string;
   ccEmail: string;
   subject: string;
   body?: string | null;
+}
+
+/**
+ * Builds the Gmail web compose URL, replacing long bodies with a clipboard paste prompt
+ * so Google's URL length limit never triggers a 400 Bad Request.
+ */
+export function buildGmailComposeUrl(params: AppealUrlParams): string {
+  const { toEmail, ccEmail, subject, body } = params;
+  const safeBody = body == null || body === "null" ? "" : body;
+  const encodedBodyLength = encodeURIComponent(safeBody).length;
+  const gmailBody =
+    encodedBodyLength < GMAIL_MAX_ENCODED_BODY_LENGTH
+      ? safeBody
+      : GMAIL_CLIPBOARD_PLACEHOLDER;
+
+  const searchParams = new URLSearchParams({
+    view: "cm",
+    fs: "1",
+    to: toEmail || "",
+    cc: ccEmail || "",
+    su: subject || "",
+    body: gmailBody,
+  });
+
+  return `https://mail.google.com/mail/?${searchParams.toString()}`;
 }
 
 export function buildAppealUrls(params: AppealUrlParams): {
@@ -12,16 +41,7 @@ export function buildAppealUrls(params: AppealUrlParams): {
   const { toEmail, ccEmail, subject, body } = params;
   const safeBody = body == null || body === "null" ? "" : body;
 
-  const searchParams = new URLSearchParams({
-    view: "cm",
-    fs: "1",
-    to: toEmail || "",
-    cc: ccEmail || "",
-    su: subject || "",
-    body: safeBody,
-  });
-
-  const gmailUrl = `https://mail.google.com/mail/?${searchParams.toString()}`;
+  const gmailUrl = buildGmailComposeUrl(params);
   const mailtoUrl = `mailto:${encodeURIComponent(toEmail || "")}?cc=${encodeURIComponent(
     ccEmail || ""
   )}&subject=${encodeURIComponent(subject || "")}&body=${encodeURIComponent(safeBody)}`;

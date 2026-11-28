@@ -16,7 +16,7 @@ export function CoalitionSection({ ngos, settings }: CoalitionSectionProps) {
 
   const heading = isHindi
     ? t.coalition.heading
-    : (settings?.coalitionHeading || t.coalition.heading);
+    : (settings?.coalitionHeading?.trim() || t.coalition.heading);
 
   return (
     <section id="coalition" className="w-full bg-[#EAE5DA] border-b border-[#E2DDD3] overflow-hidden">

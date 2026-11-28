@@ -26,7 +26,7 @@ export const MOCK_HERO_FACTS: HeroFact[] = [
 ];
 
 export const MOCK_SITE_SETTINGS: SiteSettings = {
-  campaignTitle: "PROTECT THE ARAVALLI",
+  campaignTitle: "PROTECT THE ARAVALLIS",
   eyebrow: "PUBLIC CITIZEN ARCHIVE · SUPREME COURT ARAVALLI MATTER",
   heroHeadline: "Protect the Aravallis for future generations.",
   heroHeadlineHi: "अरावली को आने वाली पीढ़ियों के लिए सुरक्षित रखें।",
@@ -48,7 +48,7 @@ export const MOCK_SITE_SETTINGS: SiteSettings = {
   navbarClipCtaLabel: "Send 10s Clip",
   heroAppealCtaLabel: "Send Appeal to the HPC",
   heroClipCtaLabel: "Send 10s Geotagged Clip",
-  heroVoicesCtaLabel: "Explore Citizen Voices",
+  heroVoicesCtaLabel: "Watch Citizen Voices",
   coalitionEyebrow: "01 / COALITION",
   coalitionHeading: "Associated NGOs & Organisations",
   appealsEyebrow: "02 / CITIZEN'S APPEAL TO THE HPC",
@@ -86,16 +86,16 @@ export const MOCK_SITE_SETTINGS: SiteSettings = {
   voicesEyebrow: "03 / CITIZEN VOICES",
   voicesHeading: "Geotagged Public Voices",
   voicesSubheading:
-    "Select any vertical clip to open the player. Real citizen dispatches from across the 692-km range.",
+    "Select any vertical clip to open the player. Real citizen dispatches from across the Aravalli Biosphere Reserve.",
   participateEyebrow: "04 / PARTICIPATE",
-  participateHeading: "ADD YOUR 10-SECOND GEOTAGGED VOICE",
+  participateHeading: "Add Your 10-Second Geotagged Voice",
   participateSubheading:
-    "Three steps from phone to public record. Video submissions are accepted strictly via WhatsApp to keep verification fast and lightweight.",
+    "Three steps from phone to public record. We urge you to send your submissions through whatsapp just with a single click.",
   gpsLockNotice:
     "Allow Location/GPS access when prompted and wait 3 seconds for your city and coordinates to appear on screen before pressing Record.",
   whatsappNumber: "",
   whatsappTemplate:
-    "Hi, sharing my geotagged 10-second Protect the Aravalli video. Name: ___, City: ___",
+    "Hi, sharing my geotagged 10-second Protect the Aravallis video. Name: ___, City: ___",
   androidPrimaryApp: {
     name: "GPS Map Video Camera",
     url: "https://play.google.com/store/apps/details?id=com.gpsmapcamera.gpsmapvideocamera",
@@ -114,9 +114,9 @@ export const MOCK_SITE_SETTINGS: SiteSettings = {
   },
   footerEyebrow: "05 / CONTACTS & CHANNELS",
   aboutText:
-    "Protect the Aravalli is an independent citizen documentation archive created ahead of the Supreme Court High-Powered Committee report. We archive formal citizen appeals to the HPC and publish geotagged 10-second recordings from residents across Gujarat, Rajasthan, Haryana, and Delhi to register public support for protecting the entire 692 km range.",
+    "Protect the Aravallis is an independent citizen documentation archive created ahead of the Supreme Court High-Powered Committee report. We archive formal citizen appeals to the HPC and publish geotagged 10-second recordings from residents across Gujarat, Rajasthan, Haryana, and Delhi to register public support for protecting the Aravalli Biosphere Reserve.",
   aboutTextHi:
-    "प्रोटेक्ट द अरावली सुप्रीम कोर्ट की उच्चाधिकार प्राप्त समिति (HPC) की रिपोर्ट से पहले तैयार किया गया एक स्वतंत्र नागरिक दस्तावेजीकरण संग्रह है। हम HPC को भेजी गई औपचारिक नागरिक अपीलों को संग्रहित करते हैं और गुजरात, राजस्थान, हरियाणा तथा दिल्ली-एनसीआर के निवासियों की जियोटैग्ड 10-सेकंड की रिकॉर्डिंग्स प्रकाशित करते हैं।",
+    "प्रोटेक्ट द अरावलीज़ सुप्रीम कोर्ट की उच्चाधिकार प्राप्त समिति (HPC) की रिपोर्ट से पहले तैयार किया गया एक स्वतंत्र नागरिक दस्तावेजीकरण संग्रह है। हम HPC को भेजी गई औपचारिक नागरिक अपीलों को संग्रहित करते हैं और गुजरात, राजस्थान, हरियाणा तथा दिल्ली-एनसीआर के निवासियों की जियोटैग्ड 10-सेकंड की रिकॉर्डिंग्स प्रकाशित करते हैं।",
   appealsDeskEmail: "appeals@savearavalli.org",
   whatsappDisplayLabel: "+91 98XXX XXXXX",
   instagramHandle: "@savearavalli",
@@ -225,7 +225,7 @@ export const MOCK_CITIZEN_APPEALS: CitizenAppealItem[] = [
       "Where the Aravalli chain begins in northern Gujarat, gentle forested slopes shield Banaskantha and Sabarkantha from desiccating summer winds. Measuring ecology with a 100-metre ruler threatens rural water security across our district...",
     paragraphs: [
       "To the Chairperson and Members of the High-Powered Committee,",
-      "Writing from Palanpur in northern Gujarat, I appeal to the Committee to recognize the full 692-kilometre continuity of the Aravalli Range from its southern origin in Gujarat to Delhi.",
+      "Writing from Palanpur in northern Gujarat, I appeal to the Committee to recognize the unbroken continuity of the Aravalli Biosphere Reserve from its southern origin in Gujarat to Delhi.",
       "Across Banaskantha and Sabarkantha, tribal and farming communities depend on low wooded foothills for monsoon recharge, grazing resilience, and micro-climate protection against advancing aridity. These ridges are geologically Aravalli regardless of whether they measure 40 metres or 140 metres.",
       "We request the Committee to uphold comprehensive statutory protection across all four range states so no foothill belt is carved out for extraction.",
     ],
@@ -418,7 +418,7 @@ export const MOCK_CITIZEN_VIDEOS: CitizenVideoItem[] = [
     coordinates: "24.1724° N, 72.4346° E",
     recordedAt: "16 NOV 2026 · 09:20 IST",
     duration: 10,
-    posterTag: "692 KM LIVING SHIELD",
+    posterTag: "ARAVALLI BIOSPHERE RESERVE",
     videoSource: { provider: "sanity", url: "/mock/sample-clip.mp4" },
     fallbackTone: ["#2E3B32", "#141915"],
     quote: "North Gujarat’s farms rely on these ancient hills to block hot summer desert winds.",
@@ -496,7 +496,7 @@ export const MOCK_CITIZEN_VIDEOS: CitizenVideoItem[] = [
     coordinates: "28.2484° N, 77.0650° E",
     recordedAt: "16 NOV 2026 · 11:30 IST",
     duration: 10,
-    posterTag: "692 KM LIVING SHIELD",
+    posterTag: "ARAVALLI BIOSPHERE RESERVE",
     videoSource: { provider: "sanity", url: "/mock/sample-clip.mp4" },
     fallbackTone: ["#2E3932", "#131815"],
     quote: "Sohna’s foothills are the first barrier keeping southern Haryana’s water table alive.",
@@ -586,7 +586,7 @@ export const MOCK_CITIZEN_VIDEOS: CitizenVideoItem[] = [
     coordinates: "24.3310° N, 72.8525° E",
     recordedAt: "13 NOV 2026 · 09:15 IST",
     duration: 10,
-    posterTag: "692 KM LIVING SHIELD",
+    posterTag: "ARAVALLI BIOSPHERE RESERVE",
     videoSource: { provider: "sanity", url: "/mock/sample-clip.mp4" },
     fallbackTone: ["#32373B", "#141618"],
     quote: "The Aravallis begin right here in northern Gujarat. Keep the entire chain intact.",
@@ -622,7 +622,7 @@ export const MOCK_DEMO_VIDEOS: DemoVideoItem[] = [
     demoIndex: "DEMO 03",
     title: "Checking the GPS Stamp",
     framingTip: "Confirm coordinates appear before pressing Record",
-    posterTag: "692 KM OF LIVING SHIELD / #SAVEARAVALLI",
+    posterTag: "ARAVALLI BIOSPHERE RESERVE / #SAVEARAVALLI",
     duration: 10,
     videoSource: { provider: "sanity", url: "/mock/sample-clip.mp4" },
     fallbackTone: ["#3A2D24", "#16120F"],
@@ -666,8 +666,8 @@ export const MOCK_SAMPLE_POSTERS: SamplePosterItem[] = [
   {
     id: "poster-3",
     refCode: "REF 03 / A4",
-    title: "692 KM OF LIVING SHIELD / #SAVEARAVALLI",
-    line1: "692 KM OF LIVING SHIELD",
+    title: "ARAVALLI BIOSPHERE RESERVE / #SAVEARAVALLI",
+    line1: "ARAVALLI BIOSPHERE RESERVE",
     line2: "#SAVEARAVALLI",
     kicker: "GUJARAT · RAJASTHAN · HARYANA · DELHI",
     footer: "CITIZEN PUBLIC RECORD",
