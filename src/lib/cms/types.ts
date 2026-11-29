@@ -59,9 +59,7 @@ export interface SiteSettings {
   whatsappNumber: string;
   whatsappTemplate: string;
   androidPrimaryApp: StoreApp;
-  androidBackupApp: StoreApp;
   iosPrimaryApp: StoreApp;
-  iosBackupApp: StoreApp;
   footerEyebrow?: string;
   aboutText: string;
   aboutTextHi?: string;

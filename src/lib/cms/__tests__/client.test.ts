@@ -115,16 +115,10 @@ describe("CMS client getCampaignPageData Unit Tests", () => {
 
     expect(data.siteSettings.whatsappNumber).toBe("919111222333");
     expect(data.siteSettings.androidPrimaryApp.url).toBe(
-      "https://play.google.com/store/apps/details?id=com.gpsmapcamera.gpsmapvideocamera"
-    );
-    expect(data.siteSettings.androidBackupApp.url).toBe(
-      "https://play.google.com/store/apps/details?id=com.jeyluta.timestampcamerafree"
+      "https://play.google.com/store/apps/details?id=com.gpsmapcamerastamplite.gpsmaplocationstamponphotos&hl=en_IN"
     );
     expect(data.siteSettings.iosPrimaryApp.url).toBe(
-      "https://apps.apple.com/in/app/gps-map-video-camera-geotag/id1625067048"
-    );
-    expect(data.siteSettings.iosBackupApp.url).toBe(
-      "https://apps.apple.com/in/app/timestamp-camera-basic/id840110184"
+      "https://apps.apple.com/in/app/gps-map-camera-2026-geotag/id6475278760"
     );
   });
 

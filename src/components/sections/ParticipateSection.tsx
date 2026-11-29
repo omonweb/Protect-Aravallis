@@ -23,20 +23,12 @@ import { getTranslations } from "@/lib/i18n/translations";
 
 const DEFAULT_GPS_APPS = {
   androidPrimary: {
-    name: "GPS Map Video Camera",
-    url: "https://play.google.com/store/apps/details?id=com.gpsmapcamera.gpsmapvideocamera",
-  },
-  androidBackup: {
-    name: "Timestamp Camera",
-    url: "https://play.google.com/store/apps/details?id=com.jeyluta.timestampcamerafree",
+    name: "GPS Map Camera Lite: Geo Stamp",
+    url: "https://play.google.com/store/apps/details?id=com.gpsmapcamerastamplite.gpsmaplocationstamponphotos&hl=en_IN",
   },
   iosPrimary: {
-    name: "GPS Map Video Camera: Geotag",
-    url: "https://apps.apple.com/in/app/gps-map-video-camera-geotag/id1625067048",
-  },
-  iosBackup: {
-    name: "Timestamp Camera Basic",
-    url: "https://apps.apple.com/in/app/timestamp-camera-basic/id840110184",
+    name: "GPS Map Camera 2026: Geotag",
+    url: "https://apps.apple.com/in/app/gps-map-camera-2026-geotag/id6475278760",
   },
 } as const;
 
@@ -103,17 +95,9 @@ export function ParticipateSection({
     name: settings.androidPrimaryApp?.name?.trim() || DEFAULT_GPS_APPS.androidPrimary.name,
     url: settings.androidPrimaryApp?.url?.trim() || DEFAULT_GPS_APPS.androidPrimary.url,
   };
-  const androidBackupApp = {
-    name: settings.androidBackupApp?.name?.trim() || DEFAULT_GPS_APPS.androidBackup.name,
-    url: settings.androidBackupApp?.url?.trim() || DEFAULT_GPS_APPS.androidBackup.url,
-  };
   const iosPrimaryApp = {
     name: settings.iosPrimaryApp?.name?.trim() || DEFAULT_GPS_APPS.iosPrimary.name,
     url: settings.iosPrimaryApp?.url?.trim() || DEFAULT_GPS_APPS.iosPrimary.url,
-  };
-  const iosBackupApp = {
-    name: settings.iosBackupApp?.name?.trim() || DEFAULT_GPS_APPS.iosBackup.name,
-    url: settings.iosBackupApp?.url?.trim() || DEFAULT_GPS_APPS.iosBackup.url,
   };
 
   const copyToClipboard = (text: string, key: string, toast: string) => {
@@ -207,9 +191,11 @@ export function ParticipateSection({
               <div className="bg-[#EAE5DA] border border-[#E2DDD3] p-4 space-y-3 rounded-xl shadow-xs">
                 <div className="flex items-center justify-between border-b border-[#E2DDD3] pb-2">
                   <span className="text-xs font-semibold text-[#181E1A]">
-                    Android / Play Store
+                    {t.participate.androidCardTitle}
                   </span>
-                  <span className="text-[10px] text-[#181E1A]/60 font-medium">Video Stamp</span>
+                  <span className="text-[10px] text-[#181E1A]/60 font-medium">
+                    {t.participate.videoStampBadge}
+                  </span>
                 </div>
                 <a
                   href={androidPrimaryApp.url}
@@ -217,31 +203,23 @@ export function ParticipateSection({
                   rel="noopener noreferrer"
                   className="w-full flex items-center justify-between gap-2 px-3.5 py-2.5 bg-[#181E1A] hover:bg-[#C2411D] text-[#F4F1EA] text-xs font-medium transition-colors rounded-lg"
                 >
-                  <span>{androidPrimaryApp.name}</span>
+                  <span>{t.participate.openGooglePlay}</span>
                   <ExternalLink className="w-3.5 h-3.5 shrink-0" />
                 </a>
-                <a
-                  href={androidBackupApp.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="w-full flex items-center justify-between gap-2 px-3 py-2 border border-[#E2DDD3] bg-[#F4F1EA] hover:border-[#181E1A] text-xs text-[#181E1A] transition-colors rounded-lg"
-                >
-                  <span>
-                    {androidBackupApp.name.toLowerCase().startsWith("backup:")
-                      ? androidBackupApp.name
-                      : `Backup: ${androidBackupApp.name}`}
-                  </span>
-                  <ArrowUpRight className="w-3.5 h-3.5 shrink-0" />
-                </a>
+                <p className="text-[11.5px] text-[#181E1A]/75 leading-relaxed bg-[#F4F1EA] border border-[#E2DDD3] rounded-lg px-3 py-2">
+                  {t.participate.androidSearchFallback}
+                </p>
               </div>
 
               {/* iOS */}
               <div className="bg-[#EAE5DA] border border-[#E2DDD3] p-4 space-y-3 rounded-xl shadow-xs">
                 <div className="flex items-center justify-between border-b border-[#E2DDD3] pb-2">
                   <span className="text-xs font-semibold text-[#181E1A]">
-                    iOS / App Store
+                    {t.participate.iosCardTitle}
                   </span>
-                  <span className="text-[10px] text-[#181E1A]/60 font-medium">Video Stamp</span>
+                  <span className="text-[10px] text-[#181E1A]/60 font-medium">
+                    {t.participate.videoStampBadge}
+                  </span>
                 </div>
                 <a
                   href={iosPrimaryApp.url}
@@ -249,22 +227,12 @@ export function ParticipateSection({
                   rel="noopener noreferrer"
                   className="w-full flex items-center justify-between gap-2 px-3.5 py-2.5 bg-[#181E1A] hover:bg-[#C2411D] text-[#F4F1EA] text-xs font-medium transition-colors rounded-lg"
                 >
-                  <span>{iosPrimaryApp.name}</span>
+                  <span>{t.participate.openAppStore}</span>
                   <ExternalLink className="w-3.5 h-3.5 shrink-0" />
                 </a>
-                <a
-                  href={iosBackupApp.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="w-full flex items-center justify-between gap-2 px-3 py-2 border border-[#E2DDD3] bg-[#F4F1EA] hover:border-[#181E1A] text-xs text-[#181E1A] transition-colors rounded-lg"
-                >
-                  <span>
-                    {iosBackupApp.name.toLowerCase().startsWith("backup:")
-                      ? iosBackupApp.name
-                      : `Backup: ${iosBackupApp.name}`}
-                  </span>
-                  <ArrowUpRight className="w-3.5 h-3.5 shrink-0" />
-                </a>
+                <p className="text-[11.5px] text-[#181E1A]/75 leading-relaxed bg-[#F4F1EA] border border-[#E2DDD3] rounded-lg px-3 py-2">
+                  {t.participate.iosSearchFallback}
+                </p>
               </div>
             </div>
 

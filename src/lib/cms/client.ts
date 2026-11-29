@@ -115,17 +115,9 @@ function mergeSiteSettings(rawSettings: Partial<SiteSettings> | null | undefined
       name: pickString(rawSettings?.androidPrimaryApp?.name, MOCK_SITE_SETTINGS.androidPrimaryApp.name),
       url: pickString(rawSettings?.androidPrimaryApp?.url, MOCK_SITE_SETTINGS.androidPrimaryApp.url),
     },
-    androidBackupApp: {
-      name: pickString(rawSettings?.androidBackupApp?.name, MOCK_SITE_SETTINGS.androidBackupApp.name),
-      url: pickString(rawSettings?.androidBackupApp?.url, MOCK_SITE_SETTINGS.androidBackupApp.url),
-    },
     iosPrimaryApp: {
       name: pickString(rawSettings?.iosPrimaryApp?.name, MOCK_SITE_SETTINGS.iosPrimaryApp.name),
       url: pickString(rawSettings?.iosPrimaryApp?.url, MOCK_SITE_SETTINGS.iosPrimaryApp.url),
-    },
-    iosBackupApp: {
-      name: pickString(rawSettings?.iosBackupApp?.name, MOCK_SITE_SETTINGS.iosBackupApp.name),
-      url: pickString(rawSettings?.iosBackupApp?.url, MOCK_SITE_SETTINGS.iosBackupApp.url),
     },
   };
 }

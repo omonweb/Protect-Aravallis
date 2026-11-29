@@ -131,4 +131,23 @@ describe("i18n & Translations Unit Tests", () => {
     expect(hi.participate.subheading).not.toContain("केवल व्हाट्सएप");
     expect(hi.participate.step3Desc).not.toContain("ईमेल अटैचमेंट");
   });
+
+  it("provides Step 2 single store labels and search-by-name fallbacks in English and Hindi", () => {
+    const en = getTranslations("en");
+    const hi = getTranslations("hi");
+
+    expect(en.participate.openGooglePlay).toBe("Open on Google Play");
+    expect(en.participate.openAppStore).toBe("Open on App Store");
+    expect(en.participate.androidSearchFallback).toContain("GPS Map Camera Lite: Geo Stamp");
+    expect(en.participate.androidSearchFallback).toContain("GPS Map Camera Lite");
+    expect(en.participate.iosSearchFallback).toContain("GPS Map Camera 2026: Geotag");
+    expect(en.participate.iosSearchFallback).toContain("GPS Map Camera");
+
+    expect(hi.participate.openGooglePlay).toBeTruthy();
+    expect(hi.participate.openAppStore).toBeTruthy();
+    expect(hi.participate.androidSearchFallback).toContain("GPS Map Camera Lite: Geo Stamp");
+    expect(hi.participate.androidSearchFallback).toContain("GPS Map Camera Lite");
+    expect(hi.participate.iosSearchFallback).toContain("GPS Map Camera 2026: Geotag");
+    expect(hi.participate.iosSearchFallback).toContain("GPS Map Camera");
+  });
 });

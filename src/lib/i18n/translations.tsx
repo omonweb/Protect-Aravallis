@@ -107,6 +107,13 @@ export interface TranslationDictionary {
     step2Tag: string;
     step2Title: string;
     step2Desc: string;
+    androidCardTitle: string;
+    iosCardTitle: string;
+    videoStampBadge: string;
+    openGooglePlay: string;
+    openAppStore: string;
+    androidSearchFallback: string;
+    iosSearchFallback: string;
     gpsLockLabel: string;
     gpsLockNotice: string;
     demoHeader: string;
@@ -281,6 +288,15 @@ export const TRANSLATIONS: Record<Language, TranslationDictionary> = {
       step2Title: "Record a 10s Geotagged Video",
       step2Desc:
         "Use a free timestamp camera app so your coordinates and city are stamped directly on the video.",
+      androidCardTitle: "Android / Play Store",
+      iosCardTitle: "iOS / App Store",
+      videoStampBadge: "Video Stamp",
+      openGooglePlay: "Open on Google Play",
+      openAppStore: "Open on App Store",
+      androidSearchFallback:
+        'If the link does not open, search Google Play for "GPS Map Camera Lite: Geo Stamp" (or "GPS Map Camera Lite").',
+      iosSearchFallback:
+        'If the link does not open, search the App Store for "GPS Map Camera 2026: Geotag" (or "GPS Map Camera").',
       gpsLockLabel: "GPS Lock:",
       gpsLockNotice:
         "Allow Location/GPS access when prompted and wait 3 seconds for your city and coordinates to appear on screen before pressing Record.",
@@ -460,6 +476,15 @@ export const TRANSLATIONS: Record<Language, TranslationDictionary> = {
       step2Title: "10 से. जियोटैग्ड वीडियो बनाएं",
       step2Desc:
         "मुफ्त टाइमस्टैम्प कैमरा ऐप का उपयोग करें ताकि आपके निर्देशांक (coordinates) और शहर का नाम वीडियो पर दर्ज हो सके।",
+      androidCardTitle: "Android / Play Store",
+      iosCardTitle: "iOS / App Store",
+      videoStampBadge: "वीडियो स्टैम्प",
+      openGooglePlay: "Google Play पर खोलें",
+      openAppStore: "App Store पर खोलें",
+      androidSearchFallback:
+        'यदि लिंक न खुले, तो Google Play पर "GPS Map Camera Lite: Geo Stamp" (या "GPS Map Camera Lite") खोजें।',
+      iosSearchFallback:
+        'यदि लिंक न खुले, तो App Store पर "GPS Map Camera 2026: Geotag" (या "GPS Map Camera") खोजें।',
       gpsLockLabel: "जीपीएस लॉक:",
       gpsLockNotice:
         "स्थान/GPS अनुमति दें और रिकॉर्डिंग शुरू करने से पहले स्क्रीन पर अपने शहर व निर्देशांक आने तक 3 सेकंड प्रतीक्षा करें।",

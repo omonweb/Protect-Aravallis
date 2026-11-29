@@ -97,20 +97,12 @@ export const MOCK_SITE_SETTINGS: SiteSettings = {
   whatsappTemplate:
     "Hi, sharing my geotagged 10-second Protect the Aravallis video. Name: ___, City: ___",
   androidPrimaryApp: {
-    name: "GPS Map Video Camera",
-    url: "https://play.google.com/store/apps/details?id=com.gpsmapcamera.gpsmapvideocamera",
-  },
-  androidBackupApp: {
-    name: "Timestamp Camera",
-    url: "https://play.google.com/store/apps/details?id=com.jeyluta.timestampcamerafree",
+    name: "GPS Map Camera Lite: Geo Stamp",
+    url: "https://play.google.com/store/apps/details?id=com.gpsmapcamerastamplite.gpsmaplocationstamponphotos&hl=en_IN",
   },
   iosPrimaryApp: {
-    name: "GPS Map Video Camera: Geotag",
-    url: "https://apps.apple.com/in/app/gps-map-video-camera-geotag/id1625067048",
-  },
-  iosBackupApp: {
-    name: "Timestamp Camera Basic",
-    url: "https://apps.apple.com/in/app/timestamp-camera-basic/id840110184",
+    name: "GPS Map Camera 2026: Geotag",
+    url: "https://apps.apple.com/in/app/gps-map-camera-2026-geotag/id6475278760",
   },
   footerEyebrow: "05 / CONTACTS & CHANNELS",
   aboutText:
