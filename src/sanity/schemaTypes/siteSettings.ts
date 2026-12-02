@@ -22,7 +22,7 @@ export const siteSettings = defineType({
       title: "Campaign Title",
       type: "string",
       group: "hero",
-      initialValue: "SAVE ARAVALLI",
+      initialValue: "PROTECT THE ARAVALLIS",
       validation: (Rule) => Rule.required(),
     }),
     defineField({
@@ -54,7 +54,7 @@ export const siteSettings = defineType({
       rows: 3,
       group: "hero",
       initialValue:
-        "Spanning over 64 districts across Delhi, Haryana, Rajasthan, Gujarat, and outliers in UP & MP, the Aravallis are our lifeline—yet face devastation from mining, real estate, and undemocratic governance. Stand with citizens and civic organisations demanding non-negotiable protection.",
+        "Spanning over 64 districts across Delhi, Haryana, Rajasthan, and Gujarat—with outliers in UP and MP—the Aravallis shelter 15–20 forest types, shield northern India from desertification, and recharge vital aquifers and rivers. Stand with citizens and civic organisations urging the SC-appointed High-Powered Committee to adopt 12 non-negotiable protections.",
     }),
     defineField({
       name: "heroSubheadlineHi",
@@ -110,16 +110,16 @@ export const siteSettings = defineType({
       group: "hero",
       initialValue: [
         {
-          label: "No Height Cutoff",
-          detail: "Protect all hills & deemed forests, including low hills below 30m and 100m",
+          label: "64+ Districts · Lakhs of Low Hills",
+          detail: "Across Delhi, Haryana, Rajasthan, Gujarat, UP & MP—including lakhs of hills under 30m and thousands under 100m",
         },
         {
-          label: "No Real Estate",
-          detail: "Prohibit construction and enforce the 0.5% NCZ limit range-wide",
+          label: "Mining 5–10x Beyond Leases",
+          detail: "Haphazard mining, unchecked real estate, and exclusionary 40% canopy cutoffs threaten aquifers, lakes & health",
         },
         {
-          label: "No-Go Zones & PESA",
-          detail: "Protect catchments, wildlife corridors, and Gram Sabha consent",
+          label: "12 Non-Negotiable Protections",
+          detail: "No height cutoff, No-Go zones, 0.5% NCZ cap, cumulative EIA, PESA consent & 70% DMFT for impacted villages",
         },
       ],
       of: [
@@ -203,26 +203,26 @@ export const siteSettings = defineType({
     // ------------------------------------------------------------------------
     defineField({
       name: "appealsEyebrow",
-      title: "Appeals Section Eyebrow",
+      title: "Appeals & Letters Section Eyebrow",
       type: "string",
       group: "appeals",
-      initialValue: "02 / CITIZEN'S APPEAL TO THE HPC",
+      initialValue: "02 / APPEALS & LETTERS",
     }),
     defineField({
       name: "appealsHeading",
-      title: "Appeals Section Heading",
+      title: "Appeals & Letters Section Heading",
       type: "string",
       group: "appeals",
-      initialValue: "Citizen's Appeal to the HPC",
+      initialValue: "Appeals & Letters",
     }),
     defineField({
       name: "appealsSubheading",
-      title: "Appeals Section Subheading",
+      title: "Appeals & Letters Section Subheading",
       type: "text",
       rows: 2,
       group: "appeals",
       initialValue:
-        "Send your email to the High-Powered Committee and keep us in CC so your appeal joins the public record.",
+        "Send your appeal to the SC-appointed High-Powered Committee (HPC), or read and download published official letters and citizen appeals.",
     }),
     defineField({
       name: "hpcToEmail",
@@ -246,7 +246,7 @@ export const siteSettings = defineType({
       type: "string",
       group: "appeals",
       initialValue:
-        "Citizen Representation: Reject the 100-Metre Cutoff & Protect the Entire Aravalli Range",
+        "Citizen Representation: Protect the Aravallis — 12 Non-Negotiable Requirements for the HPC",
     }),
     defineField({
       name: "hpcAppealDraftBody",
@@ -266,17 +266,17 @@ export const siteSettings = defineType({
     }),
     defineField({
       name: "appealsSnapshotsHeading",
-      title: "Appeal Snapshots Heading",
+      title: "Citizen Appeals Subsection Heading",
       type: "string",
       group: "appeals",
-      initialValue: "Published Appeal Snapshots",
+      initialValue: "Citizen Appeals",
     }),
     defineField({
       name: "appealsSnapshotsSubheading",
-      title: "Appeal Snapshots Subheading",
+      title: "Citizen Appeals Subsection Subheading",
       type: "string",
       group: "appeals",
-      initialValue: "Select any letter to inspect & zoom.",
+      initialValue: "Citizen submissions to the HPC.",
     }),
 
     // ------------------------------------------------------------------------
@@ -403,7 +403,7 @@ export const siteSettings = defineType({
       rows: 4,
       group: "footer",
       initialValue:
-        "Protect the Aravallis is an independent citizen documentation archive created ahead of the Supreme Court High-Powered Committee report. We archive formal citizen appeals to the HPC and publish geotagged 10-second recordings from residents across Gujarat, Rajasthan, Haryana, and Delhi to register public support for protecting the Aravalli Biosphere Reserve.",
+        "Protect the Aravallis is an independent citizen documentation archive created ahead of the SC-appointed High-Powered Committee (HPC) report for the Aravalli Hills. We publish official endorsed letters, archive formal citizen appeals to the HPC, and share geotagged 10-second recordings from residents across Delhi, Haryana, Rajasthan, Gujarat, and outliers in UP & MP to safeguard the Aravalli Biosphere Reserve.",
     }),
     defineField({
       name: "aboutTextHi",
@@ -436,7 +436,7 @@ export const siteSettings = defineType({
     }),
     defineField({
       name: "instagramUrl",
-      title: "Instagram URL",
+      title: "Instagram Profile URL",
       type: "url",
       group: "footer",
     }),
@@ -449,7 +449,7 @@ export const siteSettings = defineType({
     }),
     defineField({
       name: "xUrl",
-      title: "X (Twitter) URL",
+      title: "X (Twitter) Profile URL",
       type: "url",
       group: "footer",
     }),

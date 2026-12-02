@@ -10,8 +10,9 @@ import {
   Mail,
   X,
 } from "lucide-react";
-import { CitizenAppealItem, SiteSettings } from "@/lib/cms/types";
+import { CitizenAppealItem, OfficialLetterItem, SiteSettings } from "@/lib/cms/types";
 import { buildAppealUrls } from "@/lib/cms/validators";
+import { OfficialLetterCard } from "../appeals/OfficialLetterCard";
 import { AppealSnapshotCard } from "../appeals/AppealSnapshotCard";
 import { AppealLightboxModal } from "../appeals/AppealLightboxModal";
 import { Toast } from "../ui/Toast";
@@ -20,6 +21,7 @@ import { getTranslations } from "@/lib/i18n/translations";
 
 interface HpcAppealsSectionProps {
   settings: SiteSettings;
+  officialLetters?: OfficialLetterItem[];
   allAppeals: CitizenAppealItem[];
   featuredAppeals?: CitizenAppealItem[];
   appeals?: CitizenAppealItem[];
@@ -27,6 +29,7 @@ interface HpcAppealsSectionProps {
 
 export function HpcAppealsSection({
   settings,
+  officialLetters = [],
   allAppeals,
   featuredAppeals,
   appeals,
@@ -42,8 +45,11 @@ export function HpcAppealsSection({
   const [draftPreviewOpen, setDraftPreviewOpen] = useState(false);
   const [copiedKey, setCopiedKey] = useState<string | null>(null);
   const [gmailBannerVisible, setGmailBannerVisible] = useState(false);
-  const [visibleCount, setVisibleCount] = useState<number>(10);
-  const [activeAppealIndex, setActiveAppealIndex] = useState<number | null>(null);
+  const [visibleCount, setVisibleCount] = useState<number>(8);
+  const [previewState, setPreviewState] = useState<{
+    source: "letters" | "appeals";
+    index: number;
+  } | null>(null);
   const [toastMessage, setToastMessage] = useState<string | null>(null);
   const copyTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
@@ -58,8 +64,40 @@ export function HpcAppealsSection({
   const { language, isHindi } = useLanguage();
   const t = getTranslations(language);
 
-  const heading = isHindi ? t.appeals.heading : (settings.appealsHeading?.trim() || t.appeals.heading);
-  const subheading = isHindi ? t.appeals.subheading : (settings.appealsSubheading?.trim() || t.appeals.subheading);
+  const rawAppealsHeading = settings.appealsHeading?.trim();
+  const heading = isHindi
+    ? t.appeals.heading
+    : (!rawAppealsHeading || rawAppealsHeading === "Citizen's Appeal to the HPC"
+        ? t.appeals.heading
+        : rawAppealsHeading);
+
+  const rawAppealsSubheading = settings.appealsSubheading?.trim();
+  const subheading = isHindi
+    ? t.appeals.subheading
+    : (!rawAppealsSubheading ||
+      rawAppealsSubheading ===
+        "Send your email to the High-Powered Committee and keep us in CC so your appeal joins the public record."
+        ? t.appeals.subheading
+        : rawAppealsSubheading);
+
+  const rawSnapshotsHeading = settings.appealsSnapshotsHeading?.trim();
+  const citizenAppealsHeading = isHindi
+    ? t.appeals.snapshotsHeading
+    : (!rawSnapshotsHeading || rawSnapshotsHeading === "Published Appeal Snapshots"
+        ? t.appeals.snapshotsHeading
+        : rawSnapshotsHeading);
+
+  const rawSnapshotsSubheading = settings.appealsSnapshotsSubheading?.trim();
+  const citizenAppealsSubheading = isHindi
+    ? t.appeals.snapshotsSubheading
+    : (!rawSnapshotsSubheading ||
+      rawSnapshotsSubheading === "Select any letter to inspect & zoom." ||
+      rawSnapshotsSubheading ===
+        "Redacted citizen submissions to the HPC. View PDF, save a copy, or inspect snapshot." ||
+      rawSnapshotsSubheading ===
+        "Citizen submissions to the HPC. View PDF, save a copy, or preview cover."
+        ? t.appeals.snapshotsSubheading
+        : rawSnapshotsSubheading);
 
   const draftBody =
     settings.hpcAppealDraftBody == null || settings.hpcAppealDraftBody === "null"
@@ -87,7 +125,7 @@ export function HpcAppealsSection({
   const remainingCount = appealsList.length - visibleAppeals.length;
 
   const handleShowMore = () => {
-    setVisibleCount((prev) => prev + 10);
+    setVisibleCount((prev) => prev + 8);
   };
 
   const copyToClipboard = (
@@ -340,58 +378,118 @@ export function HpcAppealsSection({
           </div>
         </div>
 
-        {/* Unified Published Appeal Snapshots Grid */}
-        {appealsList.length > 0 ? (
-          <div className="space-y-6">
-            <div className="flex items-center justify-between border-b border-[#E2DDD3] pb-2.5">
-              <div>
-                <h3 className="text-xs font-semibold text-[#181E1A]">
-                  {isHindi ? t.appeals.snapshotsHeading : (settings.appealsSnapshotsHeading?.trim() || t.appeals.snapshotsHeading)}
-                </h3>
-                <p className="text-xs text-[#181E1A]/65 mt-0.5">
-                  {isHindi ? t.appeals.snapshotsSubheading : (settings.appealsSnapshotsSubheading?.trim() || t.appeals.snapshotsSubheading)} {t.appeals.showingCount(visibleAppeals.length, appealsList.length)}
-                </p>
-              </div>
-            </div>
-
-            <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4 sm:gap-5">
-              {visibleAppeals.map((appeal, idx) => (
-                <AppealSnapshotCard
-                  key={appeal.id}
-                  appeal={appeal}
-                  compact={false}
-                  onClick={() => setActiveAppealIndex(idx)}
-                />
-              ))}
-            </div>
-
-            {/* "Show More" Button */}
-            {hasMore && (
-              <div className="pt-2 flex justify-center">
-                <button
-                  onClick={handleShowMore}
-                  className="px-8 py-3 border border-[#E2DDD3] bg-white hover:bg-[#181E1A] hover:text-[#F4F1EA] text-[#181E1A] text-xs font-medium transition-colors rounded-lg shadow-xs cursor-pointer"
-                >
-                  {t.appeals.showMore(remainingCount)}
-                </button>
+        {/* Subsection 1: Official Letters (Matches Sample Posters Grid & Proportions) */}
+        <div
+          id="official-letters"
+          className="pb-10 border-b border-[#E2DDD3] grid grid-cols-1 lg:grid-cols-12 gap-8 items-start pt-2"
+        >
+          <div className="lg:col-span-4 space-y-2 lg:pr-4">
+            <h3 className="font-display font-semibold text-2xl sm:text-3xl tracking-tight text-[#181E1A]">
+              {t.appeals.officialLettersHeading}
+            </h3>
+            <p className="text-xs sm:text-[13px] text-[#181E1A]/65 leading-relaxed">
+              {t.appeals.officialLettersSubheading}
+            </p>
+            {officialLetters.length > 0 && (
+              <div className="text-xs font-medium text-[#181E1A]/65 pt-1">
+                {t.appeals.officialLettersCount(officialLetters.length)}
               </div>
             )}
           </div>
-        ) : (
-          <div className="border border-dashed border-[#E2DDD3] bg-[#EAE5DA]/45 rounded-xl px-5 py-6 text-center">
-            <p className="text-xs text-[#181E1A]/65 font-medium">
-              {t.appeals.noPublishedNote}
-            </p>
+
+          <div className="lg:col-span-8">
+            {officialLetters.length > 0 ? (
+              <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
+                {officialLetters.map((letter, idx) => (
+                  <OfficialLetterCard
+                    key={letter.id}
+                    letter={letter}
+                    onPreview={() => setPreviewState({ source: "letters", index: idx })}
+                    onDownloadNotice={(title) =>
+                      setToastMessage(t.modals.downloadNotice("PDF", title))
+                    }
+                  />
+                ))}
+              </div>
+            ) : (
+              <div className="border border-dashed border-[#E2DDD3] bg-[#EAE5DA]/45 rounded-xl px-5 py-6 text-center">
+                <p className="text-xs text-[#181E1A]/65 font-medium">
+                  {t.appeals.noOfficialLettersTitle}
+                </p>
+              </div>
+            )}
           </div>
-        )}
+        </div>
+
+        {/* Subsection 2: Citizen Appeals (Matches Sample Posters Grid & Proportions) */}
+        <div
+          id="citizen-appeals"
+          className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start pt-2"
+        >
+          <div className="lg:col-span-4 space-y-2 lg:pr-4">
+            <h3 className="font-display font-semibold text-2xl sm:text-3xl tracking-tight text-[#181E1A]">
+              {citizenAppealsHeading}
+            </h3>
+            <p className="text-xs sm:text-[13px] text-[#181E1A]/65 leading-relaxed">
+              {citizenAppealsSubheading}
+            </p>
+            {appealsList.length > 0 && (
+              <div className="text-xs font-medium text-[#181E1A]/65 pt-1">
+                {t.appeals.showingCount(visibleAppeals.length, appealsList.length)}
+              </div>
+            )}
+          </div>
+
+          <div className="lg:col-span-8 space-y-6">
+            {appealsList.length > 0 ? (
+              <>
+                <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
+                  {visibleAppeals.map((appeal, idx) => (
+                    <AppealSnapshotCard
+                      key={appeal.id}
+                      appeal={appeal}
+                      onClick={() => setPreviewState({ source: "appeals", index: idx })}
+                      onDownloadNotice={(title) =>
+                        setToastMessage(t.modals.downloadNotice("PDF", title))
+                      }
+                    />
+                  ))}
+                </div>
+
+                {/* "Show More" Button */}
+                {hasMore && (
+                  <div className="pt-2 flex justify-center">
+                    <button
+                      onClick={handleShowMore}
+                      className="px-8 py-3 border border-[#E2DDD3] bg-white hover:bg-[#181E1A] hover:text-[#F4F1EA] text-[#181E1A] text-xs font-medium transition-colors rounded-lg shadow-xs cursor-pointer"
+                    >
+                      {t.appeals.showMore(remainingCount)}
+                    </button>
+                  </div>
+                )}
+              </>
+            ) : (
+              <div className="border border-dashed border-[#E2DDD3] bg-[#EAE5DA]/45 rounded-xl px-5 py-6 text-center">
+                <p className="text-xs text-[#181E1A]/65 font-medium">
+                  {t.appeals.noPublishedNote}
+                </p>
+              </div>
+            )}
+          </div>
+        </div>
       </div>
 
-      {/* Appeal Lightbox Modal */}
+      {/* Document / Cover Preview Modal */}
       <AppealLightboxModal
-        appeals={appealsList}
-        activeIndex={activeAppealIndex}
-        onChangeIndex={(idx) => setActiveAppealIndex(idx)}
-        onClose={() => setActiveAppealIndex(null)}
+        items={previewState?.source === "letters" ? officialLetters : appealsList}
+        activeIndex={previewState ? previewState.index : null}
+        onChangeIndex={(idx) =>
+          setPreviewState((curr) => (curr ? { ...curr, index: idx } : null))
+        }
+        onClose={() => setPreviewState(null)}
+        onDownloadNotice={(title) =>
+          setToastMessage(t.modals.downloadNotice("PDF", title))
+        }
       />
 
       {/* Toast Notification */}

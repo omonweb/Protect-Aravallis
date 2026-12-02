@@ -24,12 +24,13 @@ export default async function HomePage() {
         {/* Hero Section */}
         <HeroSection settings={data.siteSettings} />
 
-        {/* Our Demands to the HPC / Citizens' Charter */}
+        {/* Charter: Protect the Aravallis */}
         <CharterSection />
 
-        {/* Citizen's Appeal to the HPC */}
+        {/* Appeals & Letters to the HPC */}
         <HpcAppealsSection
           settings={data.siteSettings}
+          officialLetters={data.officialLetters}
           allAppeals={data.allAppeals}
         />
 

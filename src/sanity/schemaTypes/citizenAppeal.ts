@@ -6,69 +6,54 @@ export const citizenAppeal = defineType({
   type: "document",
   fields: [
     defineField({
-      name: "snapshotImage",
-      title: "Appeal Snapshot Image",
+      name: "title",
+      title: "Title",
+      type: "string",
+      description: "Document or card title shown on the site.",
+      validation: (Rule) => Rule.required(),
+    }),
+    defineField({
+      name: "coverImage",
+      title: "Cover Image (Optional)",
       type: "image",
-      description:
-        "PRIVACY CHECK: Crop or blur the sender's personal email address, phone number, and home address before uploading.",
+      description: "Optional cover / preview image (PNG, JPG, or WebP).",
       options: {
         accept: "image/png,image/jpeg,image/webp",
         hotspot: true,
       },
+    }),
+    defineField({
+      name: "pdfFile",
+      title: "PDF Document",
+      type: "file",
+      description:
+        "PRIVACY CHECK: Review and redact personal contact details (email, phone number, home address) before publishing.",
+      options: {
+        accept: "application/pdf",
+      },
       validation: (Rule) => Rule.required(),
     }),
     defineField({
-      name: "refCode",
-      title: "Reference Code (e.g. APP-2026-0142)",
-      type: "string",
+      name: "displayOrder",
+      title: "Display Order",
+      type: "number",
+      initialValue: 0,
     }),
-    defineField({
-      name: "senderName",
-      title: "Sender Name",
-      type: "string",
-      validation: (Rule) => Rule.required(),
-    }),
-    defineField({
-      name: "city",
-      title: "City, State",
-      type: "string",
-      validation: (Rule) => Rule.required(),
-    }),
-    defineField({
-      name: "dateLabel",
-      title: "Date Label (e.g. 19 NOV 2026)",
-      type: "string",
-    }),
-    defineField({
-      name: "subject",
-      title: "Subject Line",
-      type: "string",
-    }),
-    defineField({
-      name: "excerpt",
-      title: "Excerpt / Short Snippet",
-      type: "text",
-      rows: 3,
-      validation: (Rule) => Rule.max(160),
-    }),
-    defineField({
-      name: "isFeatured",
-      title: "Feature in Top Carousel",
-      type: "boolean",
-      initialValue: false,
-    }),
-    defineField({
-      name: "publishedAt",
-      title: "Published At",
-      type: "datetime",
-      initialValue: () => new Date().toISOString(),
-    }),
+  ],
+  orderings: [
+    {
+      title: "Display Order",
+      name: "displayOrderAsc",
+      by: [
+        { field: "displayOrder", direction: "asc" },
+        { field: "_createdAt", direction: "desc" },
+      ],
+    },
   ],
   preview: {
     select: {
-      title: "senderName",
-      subtitle: "city",
-      media: "snapshotImage",
+      title: "title",
+      media: "coverImage",
     },
   },
 });

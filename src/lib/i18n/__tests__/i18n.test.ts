@@ -2,25 +2,33 @@ import { describe, it, expect } from "vitest";
 import {
   getTranslations,
   getCharterPreamble,
-  getCharterDemands,
+  getCharterItems,
   TRANSLATIONS,
 } from "../translations";
 import { MOCK_SITE_SETTINGS } from "@/lib/cms/mockData";
 
 describe("i18n & Translations Unit Tests", () => {
-  it("provides complete English translation dictionary", () => {
+  it("provides complete English translation dictionary with Charter and Appeals & Letters", () => {
     const en = getTranslations("en");
     expect(en.brand.title).toBe("Protect the Aravallis");
     expect(en.brand.subtitle).toBe("Aravalli Biosphere Reserve");
     expect(en.nav.sendAppeal).toBe("Send Appeal");
     expect(en.nav.sendClip).toBe("Send 10s Clip");
-    expect(en.nav.demands).toBe("Demands");
+    expect(en.nav.charter).toBe("Charter");
+    expect(en.nav.appeals).toBe("Appeals & Letters");
+    expect(en.appeals.heading).toBe("Appeals & Letters");
+    expect(en.appeals.officialLettersHeading).toBe("Official Letters");
+    expect(en.appeals.officialLettersSubheading).toBe("Official submissions to the HPC.");
+    expect(en.appeals.snapshotsHeading).toBe("Citizen Appeals");
+    expect(en.appeals.snapshotsSubheading).toBe("Citizen submissions to the HPC.");
+    expect(en.appeals.viewPdf).toBe("View PDF");
+    expect(en.appeals.savePdf).toBe("Save PDF");
     expect(en.appeals.openGmail).toBe("Copy Appeal & Open Gmail");
     expect(en.appeals.openDefaultEmail).toBe("Open Pre-Filled in Mail App");
     expect(en.appeals.copyFullDraft).toBe("Copy Full Appeal Text");
     expect(en.appeals.copiedToClipboard).toBe("Copied to Clipboard");
     expect(en.hero.facts.length).toBe(3);
-    expect(en.charter.heading).toBe("Protect the Aravallis");
+    expect(en.charter.heading).toBe("Charter: Protect the Aravallis");
   });
 
   it("provides complete Hindi translation dictionary with valid Devanagari copy", () => {
@@ -28,11 +36,19 @@ describe("i18n & Translations Unit Tests", () => {
     expect(hi.brand.title).toBe("अरावली बचाओ");
     expect(hi.nav.sendAppeal).toBe("अपील भेजें");
     expect(hi.nav.sendClip).toBe("10 से. वीडियो");
-    expect(hi.nav.demands).toBe("हमारी मांगें");
+    expect(hi.nav.charter).toBe("चार्टर");
+    expect(hi.nav.appeals).toBe("अपीलें और पत्र");
+    expect(hi.appeals.heading).toBe("अपीलें और पत्र");
+    expect(hi.appeals.officialLettersHeading).toBe("आधिकारिक पत्र");
+    expect(hi.appeals.officialLettersSubheading).toBe("एचपीसी को आधिकारिक पत्र।");
+    expect(hi.appeals.snapshotsHeading).toBe("नागरिक अपीलें");
+    expect(hi.appeals.snapshotsSubheading).toBe("एचपीसी को नागरिक अपीलें।");
+    expect(hi.appeals.viewPdf).toBe("PDF देखें");
+    expect(hi.appeals.savePdf).toBe("PDF सहेजें");
     expect(hi.appeals.openGmail).toBe("अपील कॉपी करें व जीमेल खोलें");
     expect(hi.appeals.openDefaultEmail).toBe("मेल ऐप में तैयार ड्राफ्ट खोलें");
     expect(hi.hero.facts.length).toBe(3);
-    expect(hi.charter.heading).toBe("अरावली का संरक्षण");
+    expect(hi.charter.heading).toBe("चार्टर: अरावली का संरक्षण");
   });
 
   it("safely falls back to English when an unsupported language key is provided", () => {
@@ -49,30 +65,41 @@ describe("i18n & Translations Unit Tests", () => {
     expect(hiPreamble).toHaveLength(14);
   });
 
-  it("returns exactly 9 demands for both English and Hindi", () => {
-    const enDemands = getCharterDemands("en");
-    const hiDemands = getCharterDemands("hi");
+  it("returns all 12 non-negotiable Charter requirements for both English and Hindi", () => {
+    const enItems = getCharterItems("en");
+    const hiItems = getCharterItems("hi");
 
-    expect(enDemands).toHaveLength(9);
-    expect(hiDemands).toHaveLength(9);
+    expect(enItems).toHaveLength(12);
+    expect(hiItems).toHaveLength(12);
 
-    // Verify demand IDs match
-    for (let i = 0; i < 9; i++) {
-      expect(enDemands[i].id).toBe(i + 1);
-      expect(hiDemands[i].id).toBe(i + 1);
-      expect(enDemands[i].title).toBeTruthy();
-      expect(hiDemands[i].title).toBeTruthy();
+    for (let i = 0; i < 12; i++) {
+      expect(enItems[i].id).toBe(i + 1);
+      expect(hiItems[i].id).toBe(i + 1);
+      expect(enItems[i].title).toBeTruthy();
+      expect(hiItems[i].title).toBeTruthy();
     }
   });
 
-  it("preserves technical & legal terms in Hindi demands", () => {
-    const hiDemands = getCharterDemands("hi");
-    const demandTitles = hiDemands.map((d) => d.title);
+  it("preserves key legal, ecological & technical terms across the 12 Charter items in both languages", () => {
+    const enItems = getCharterItems("en");
+    const hiItems = getCharterItems("hi");
 
-    // Demand 7 contains PESA
-    expect(demandTitles[6]).toContain("PESA");
-    // Demand 8 contains DMFT / District Mining Fund Trust
-    expect(demandTitles[7]).toContain("DMFT");
+    const enTitles = enItems.map((d) => d.title);
+    const hiTitles = hiItems.map((d) => d.title);
+
+    expect(enTitles[6]).toContain("Cumulative Environmental Impact Assessment");
+    expect(enTitles[7]).toContain("Wildlife, cattle & livestock passages");
+    expect(enTitles[8]).toContain("PESA");
+    expect(enTitles[9]).toContain("Agriculture");
+    expect(enTitles[10]).toContain("DMFT");
+    expect(enTitles[11]).toContain("Labour");
+
+    expect(hiTitles[6]).toContain("Cumulative EIA");
+    expect(hiTitles[7]).toContain("वन्यजीव");
+    expect(hiTitles[8]).toContain("PESA");
+    expect(hiTitles[9]).toContain("कृषि");
+    expect(hiTitles[10]).toContain("DMFT");
+    expect(hiTitles[11]).toContain("Social Audit");
   });
 
   it("CMS Hindi fields fallback correctly to English when absent", () => {
@@ -81,7 +108,6 @@ describe("i18n & Translations Unit Tests", () => {
     expect(settings.heroSubheadlineHi).toBeTruthy();
     expect(settings.aboutTextHi).toBeTruthy();
 
-    // Verify empty string or undefined fallbacks
     const emptyHeadlineHi = "";
     const resolvedHeadline = emptyHeadlineHi || settings.heroHeadline;
     expect(resolvedHeadline).toBe(settings.heroHeadline);
@@ -99,6 +125,7 @@ describe("i18n & Translations Unit Tests", () => {
     expect(en.voices.noClipsDesc).toBe(
       "No citizen clips published yet. Be the first to share a 10-second geotagged clip."
     );
+    expect(en.appeals.noOfficialLettersTitle).toBe("No Official Letters Published Yet");
     expect(en.appeals.noPublishedNote).toBe(
       "Submitted citizen appeals will appear here once published."
     );
@@ -106,18 +133,24 @@ describe("i18n & Translations Unit Tests", () => {
 
     expect(hi.participate.postersComingSoon).toBeTruthy();
     expect(hi.voices.noClipsDesc).toBeTruthy();
+    expect(hi.appeals.noOfficialLettersTitle).toBeTruthy();
     expect(hi.appeals.noPublishedNote).toBeTruthy();
     expect(hi.coalition.emptyNote).toBeTruthy();
   });
 
-  it("keeps MOCK_SITE_SETTINGS synced with English translations and updates Hindi participate/footer copy", () => {
+  it("keeps MOCK_SITE_SETTINGS synced with English & Hindi translations", () => {
     const en = getTranslations("en");
     const hi = getTranslations("hi");
 
     expect(MOCK_SITE_SETTINGS.heroHeadline).toBe(en.hero.defaultHeadline);
     expect(MOCK_SITE_SETTINGS.heroSubheadline).toBe(en.hero.defaultSubheadline);
+    expect(MOCK_SITE_SETTINGS.heroSubheadlineHi).toBe(hi.hero.defaultSubheadline);
     expect(MOCK_SITE_SETTINGS.heroVoicesCtaLabel).toBe(en.hero.voicesCta);
     expect(MOCK_SITE_SETTINGS.facts).toEqual(en.hero.facts);
+    expect(MOCK_SITE_SETTINGS.appealsHeading).toBe(en.appeals.heading);
+    expect(MOCK_SITE_SETTINGS.appealsSubheading).toBe(en.appeals.subheading);
+    expect(MOCK_SITE_SETTINGS.appealsSnapshotsHeading).toBe(en.appeals.snapshotsHeading);
+    expect(MOCK_SITE_SETTINGS.appealsSnapshotsSubheading).toBe(en.appeals.snapshotsSubheading);
     expect(MOCK_SITE_SETTINGS.participateHeading).toBe(en.participate.heading);
     expect(MOCK_SITE_SETTINGS.participateSubheading).toBe(en.participate.subheading);
     expect(MOCK_SITE_SETTINGS.voicesSubheading).toBe(en.voices.subheading);
@@ -128,8 +161,6 @@ describe("i18n & Translations Unit Tests", () => {
     expect(en.footer.subline).toBe("For the Citizens.");
     expect(hi.footer.subline).toBe("नागरिकों के लिए।");
     expect(hi.footer.subline).not.toContain("Next.js");
-    expect(hi.participate.subheading).not.toContain("केवल व्हाट्सएप");
-    expect(hi.participate.step3Desc).not.toContain("ईमेल अटैचमेंट");
   });
 
   it("provides Step 2 single store labels and search-by-name fallbacks in English and Hindi", () => {

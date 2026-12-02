@@ -155,7 +155,7 @@ export function ParticipateSection({
                         {poster.refCode}
                       </span>
                       <span className="text-[11px] text-[#C2411D] group-hover:underline inline-flex items-center gap-0.5 font-medium">
-                        View / Save
+                        {t.participate.viewSavePoster}
                         <ArrowUpRight className="w-3 h-3" />
                       </span>
                     </div>

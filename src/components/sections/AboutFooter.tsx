@@ -3,10 +3,43 @@
 import { useState } from "react";
 import { ArrowUpRight, Copy, Mail } from "lucide-react";
 import { SiteSettings } from "@/lib/cms/types";
+import { formatSocialHandleLabel, isValidHttpUrl } from "@/lib/cms/validators";
 import { TopographicHairlineMark } from "../ui/TopographicHairlineMark";
 import { Toast } from "../ui/Toast";
 import { useLanguage } from "@/lib/i18n/LanguageContext";
 import { getTranslations } from "@/lib/i18n/translations";
+
+function InstagramIcon({ className = "w-4 h-4" }: { className?: string }) {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.75"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      className={className}
+      aria-hidden="true"
+    >
+      <rect x="2" y="2" width="20" height="20" rx="5" ry="5" />
+      <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
+      <line x1="17.5" y1="6.5" x2="17.51" y2="6.5" />
+    </svg>
+  );
+}
+
+function XIcon({ className = "w-4 h-4" }: { className?: string }) {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      fill="currentColor"
+      className={className}
+      aria-hidden="true"
+    >
+      <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
+    </svg>
+  );
+}
 
 interface AboutFooterProps {
   settings: SiteSettings;
@@ -37,11 +70,25 @@ export function AboutFooter({ settings }: AboutFooterProps) {
     : (settings.aboutText?.trim() || t.footer.aboutText);
 
   const quickLinks = [
-    { label: t.nav.demands, id: "charter" },
+    { label: t.nav.charter, id: "charter" },
     { label: t.nav.appeals, id: "appeals" },
     { label: t.nav.voices, id: "voices" },
     { label: t.nav.participate, id: "participate" },
   ];
+
+  const hasInstagram = isValidHttpUrl(settings.instagramUrl);
+  const hasX = isValidHttpUrl(settings.xUrl);
+  const hasSocialLinks = hasInstagram || hasX;
+  const instagramLabel = formatSocialHandleLabel(
+    settings.instagramHandle,
+    settings.instagramUrl,
+    "Instagram"
+  );
+  const xLabel = formatSocialHandleLabel(
+    settings.xHandle,
+    settings.xUrl,
+    "X"
+  );
 
   const emailContacts = [
     {
@@ -69,6 +116,39 @@ export function AboutFooter({ settings }: AboutFooterProps) {
             <p className="text-sm text-[#EAE5DA]/80 leading-relaxed max-w-lg">
               {aboutText}
             </p>
+            {hasSocialLinks && (
+              <div className="pt-1 flex flex-wrap items-center gap-2.5">
+                <span className="text-[11px] font-medium text-[#EAE5DA]/60">
+                  {t.footer.socialHeading}:
+                </span>
+                <div className="flex flex-wrap items-center gap-2">
+                  {hasInstagram && (
+                    <a
+                      href={settings.instagramUrl.trim()}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label={t.footer.instagramAria}
+                      className="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg border border-white/15 bg-white/[0.04] hover:border-[#C2411D] hover:bg-[#C2411D] text-xs font-medium text-[#EAE5DA] hover:text-[#F4F1EA] transition-colors"
+                    >
+                      <InstagramIcon className="w-3.5 h-3.5 shrink-0" />
+                      <span>{instagramLabel}</span>
+                    </a>
+                  )}
+                  {hasX && (
+                    <a
+                      href={settings.xUrl.trim()}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label={t.footer.xAria}
+                      className="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg border border-white/15 bg-white/[0.04] hover:border-[#C2411D] hover:bg-[#C2411D] text-xs font-medium text-[#EAE5DA] hover:text-[#F4F1EA] transition-colors"
+                    >
+                      <XIcon className="w-3.5 h-3.5 shrink-0" />
+                      <span>{xLabel}</span>
+                    </a>
+                  )}
+                </div>
+              </div>
+            )}
           </div>
 
           {/* Middle Column: Quick Section Anchors */}

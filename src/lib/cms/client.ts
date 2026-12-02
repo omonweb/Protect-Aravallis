@@ -3,6 +3,7 @@ import {
   citizenAppealsQuery,
   citizenVideosQuery,
   demoVideosQuery,
+  officialLettersQuery,
   partnerNgosQuery,
   regionsQuery,
   samplePostersQuery,
@@ -13,7 +14,9 @@ import {
   CitizenAppealItem,
   CitizenVideoItem,
   DemoVideoItem,
+  OfficialLetterItem,
   PartnerNgo,
+  PdfDocumentItem,
   RegionItem,
   SamplePosterItem,
   SiteSettings,
@@ -119,6 +122,18 @@ function mergeSiteSettings(rawSettings: Partial<SiteSettings> | null | undefined
       name: pickString(rawSettings?.iosPrimaryApp?.name, MOCK_SITE_SETTINGS.iosPrimaryApp.name),
       url: pickString(rawSettings?.iosPrimaryApp?.url, MOCK_SITE_SETTINGS.iosPrimaryApp.url),
     },
+    instagramHandle: rawSettings
+      ? (pickString(rawSettings.instagramHandle, "") ?? "")
+      : MOCK_SITE_SETTINGS.instagramHandle,
+    instagramUrl: rawSettings
+      ? (pickString(rawSettings.instagramUrl, "") ?? "")
+      : MOCK_SITE_SETTINGS.instagramUrl,
+    xHandle: rawSettings
+      ? (pickString(rawSettings.xHandle, "") ?? "")
+      : MOCK_SITE_SETTINGS.xHandle,
+    xUrl: rawSettings
+      ? (pickString(rawSettings.xUrl, "") ?? "")
+      : MOCK_SITE_SETTINGS.xUrl,
   };
 }
 
@@ -128,7 +143,7 @@ function createEmptyLiveData(siteSettings: SiteSettings = MOCK_SITE_SETTINGS): C
     siteSettings,
     partnerNgos: [],
     regions: [],
-    featuredAppeals: [],
+    officialLetters: [],
     allAppeals: [],
     citizenVideos: [],
     featuredVideos: [],
@@ -136,6 +151,33 @@ function createEmptyLiveData(siteSettings: SiteSettings = MOCK_SITE_SETTINGS): C
     demoVideos: [],
     samplePosters: [],
   };
+}
+
+interface RawPdfDocument {
+  id?: string;
+  title?: string;
+  coverImageUrl?: string;
+  pdfUrl?: string;
+  pdfFileName?: string;
+  displayOrder?: number;
+}
+
+function mapPdfDocuments(
+  rawItems: RawPdfDocument[] | null | undefined,
+  fallbackPrefix: string,
+  fallbackTitle: string
+): PdfDocumentItem[] {
+  if (!Array.isArray(rawItems)) return [];
+  return rawItems
+    .filter((item) => Boolean(item && (item.pdfUrl || item.coverImageUrl)))
+    .map((item, idx) => ({
+      id: item.id || `${fallbackPrefix}-${idx}`,
+      title: item.title?.trim() || fallbackTitle,
+      coverImageUrl: item.coverImageUrl || undefined,
+      pdfUrl: item.pdfUrl || "",
+      pdfFileName: item.pdfFileName || undefined,
+      displayOrder: item.displayOrder,
+    }));
 }
 
 export async function getCampaignPageData(): Promise<CampaignPageData> {
@@ -152,6 +194,7 @@ export async function getCampaignPageData(): Promise<CampaignPageData> {
       rawSettings,
       rawNgos,
       rawRegions,
+      rawLetters,
       rawAppeals,
       rawVideos,
       rawDemos,
@@ -164,20 +207,8 @@ export async function getCampaignPageData(): Promise<CampaignPageData> {
       ),
       sanityClient.fetch<PartnerNgo[]>(partnerNgosQuery, {}, fetchOptions),
       sanityClient.fetch<RegionItem[]>(regionsQuery, {}, fetchOptions),
-      sanityClient.fetch<
-        Array<{
-          id: string;
-          refCode?: string;
-          senderName: string;
-          city: string;
-          dateLabel?: string;
-          subject?: string;
-          excerpt?: string;
-          isFeatured?: boolean;
-          publishedAt?: string;
-          snapshotImageUrl: string;
-        }>
-      >(citizenAppealsQuery, {}, fetchOptions),
+      sanityClient.fetch<RawPdfDocument[]>(officialLettersQuery, {}, fetchOptions),
+      sanityClient.fetch<RawPdfDocument[]>(citizenAppealsQuery, {}, fetchOptions),
       sanityClient.fetch<
         Array<{
           id: string;
@@ -225,54 +256,18 @@ export async function getCampaignPageData(): Promise<CampaignPageData> {
 
     const regions: RegionItem[] = Array.isArray(rawRegions) ? rawRegions : [];
 
-    // Transform Appeals (never fall back to mock collections)
-    const allAppeals: CitizenAppealItem[] = Array.isArray(rawAppeals)
-      ? rawAppeals.map((item, idx) => ({
-          id: item.id || `appeal-${idx}`,
-          refCode: item.refCode || `APP-2026-${String(100 + idx).padStart(4, "0")}`,
-          senderName: item.senderName,
-          role: "Citizen Contributor",
-          city: item.city,
-          dateLabel:
-            item.dateLabel ||
-            (item.publishedAt
-              ? new Date(item.publishedAt)
-                  .toLocaleDateString("en-GB", {
-                    day: "2-digit",
-                    month: "short",
-                    year: "numeric",
-                  })
-                  .toUpperCase()
-              : "NOV 2026"),
-          shortDate:
-            item.dateLabel?.split(" · ")[0] ||
-            (item.publishedAt
-              ? new Date(item.publishedAt)
-                  .toLocaleDateString("en-GB", {
-                    day: "2-digit",
-                    month: "short",
-                    year: "numeric",
-                  })
-                  .toUpperCase()
-              : "NOV 2026"),
-          subject:
-            item.subject ||
-            "Citizen Representation: Reject the 100-Metre Cutoff & Protect the Entire Aravalli Range",
-          excerpt: item.excerpt || "",
-          snippet: item.excerpt || "",
-          paragraphs: [
-            "Respected Chairperson and Members of the High-Powered Committee,",
-            item.excerpt ||
-              "I am submitting this appeal to formally oppose defining the Aravalli Range using an arbitrary 100-metre local-relief cutoff.",
-            "I respectfully urge the Committee to recommend complete geological and ecological protection of the entire range in its November 30, 2026 report.",
-          ],
-          snapshotImageUrl: item.snapshotImageUrl,
-          isFeatured: Boolean(item.isFeatured),
-          publishedAt: item.publishedAt,
-        }))
-      : [];
+    // Transform Official Letters & Citizen Appeals (simplified 3-field schema)
+    const officialLetters: OfficialLetterItem[] = mapPdfDocuments(
+      rawLetters,
+      "letter",
+      "Official Letter"
+    );
 
-    const featuredAppeals = allAppeals.filter((a) => a.isFeatured);
+    const allAppeals: CitizenAppealItem[] = mapPdfDocuments(
+      rawAppeals,
+      "appeal",
+      "Citizen Appeal"
+    );
 
     // Transform Videos - Preserve newest-first order from GROQ
     const citizenVideos: CitizenVideoItem[] = Array.isArray(rawVideos)
@@ -342,8 +337,7 @@ export async function getCampaignPageData(): Promise<CampaignPageData> {
       siteSettings,
       partnerNgos,
       regions,
-      featuredAppeals:
-        featuredAppeals.length > 0 ? featuredAppeals : allAppeals.slice(0, 6),
+      officialLetters,
       allAppeals,
       citizenVideos,
       featuredVideos:

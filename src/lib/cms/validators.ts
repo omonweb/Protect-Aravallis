@@ -1,6 +1,6 @@
 export const GMAIL_MAX_ENCODED_BODY_LENGTH = 1500;
 export const GMAIL_CLIPBOARD_PLACEHOLDER =
-  "[Appeal copied to clipboard — press Ctrl+V (Windows) or Cmd+V (Mac) here to paste, then click Send]";
+  "[press Ctrl+V on your keyboard to paste the FULL DRAFT, Add your Name, City and State at the end then click Send]";
 
 export interface AppealUrlParams {
   toEmail: string;
@@ -120,4 +120,91 @@ export function paginateItems<T>(
   const hasMore = sliced.length < total;
 
   return { items: sliced, total, hasMore };
+}
+
+/**
+ * Resolves a PDF download URL, appending Sanity CDN's `?dl=` parameter when hosted on
+ * `cdn.sanity.io` so desktop and mobile browsers force a file download cleanly.
+ */
+export function buildPdfDownloadUrl(pdfUrl?: string | null, filename?: string): string {
+  const trimmed = typeof pdfUrl === "string" ? pdfUrl.trim() : "";
+  if (!trimmed) return "";
+
+  try {
+    const parsed = new URL(trimmed);
+    if (parsed.hostname.endsWith("sanity.io")) {
+      parsed.searchParams.set("dl", filename ? filename.trim() : "");
+      return parsed.toString();
+    }
+    return trimmed;
+  } catch {
+    return trimmed;
+  }
+}
+
+/**
+ * Validates that a URL is non-empty and uses http(s) protocol.
+ */
+export function isValidHttpUrl(url?: string | null): boolean {
+  const trimmed = typeof url === "string" ? url.trim() : "";
+  if (!trimmed) return false;
+
+  try {
+    const parsed = new URL(trimmed);
+    return parsed.protocol === "http:" || parsed.protocol === "https:";
+  } catch {
+    return false;
+  }
+}
+
+const RESERVED_SOCIAL_SEGMENTS = new Set([
+  "p",
+  "reel",
+  "reels",
+  "stories",
+  "explore",
+  "intent",
+  "i",
+  "share",
+  "home",
+  "search",
+]);
+
+/**
+ * Formats a social handle for display next to its icon, normalizing a leading `@`
+ * or extracting the profile handle from the URL when the handle field is blank.
+ */
+export function formatSocialHandleLabel(
+  handle?: string | null,
+  url?: string | null,
+  fallbackLabel = ""
+): string {
+  const trimmedHandle = typeof handle === "string" ? handle.trim() : "";
+  if (trimmedHandle) {
+    const stripped = trimmedHandle.replace(/^@+/, "").trim();
+    if (stripped) {
+      return `@${stripped}`;
+    }
+  }
+
+  const trimmedUrl = typeof url === "string" ? url.trim() : "";
+  if (trimmedUrl) {
+    try {
+      const parsed = new URL(trimmedUrl);
+      const segments = parsed.pathname
+        .split("/")
+        .map((s) => s.trim())
+        .filter(Boolean);
+      if (segments.length === 1) {
+        const slug = segments[0].replace(/^@+/, "");
+        if (slug && !RESERVED_SOCIAL_SEGMENTS.has(slug.toLowerCase())) {
+          return `@${slug}`;
+        }
+      }
+    } catch {
+      // Ignore malformed URLs and fall back cleanly
+    }
+  }
+
+  return fallbackLabel;
 }

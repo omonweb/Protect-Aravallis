@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import { Download, FileText, X } from "lucide-react";
 import { SamplePosterItem } from "@/lib/cms/types";
+import { buildPdfDownloadUrl } from "@/lib/cms/validators";
 import { ProtestPosterGraphic } from "./ProtestPosterGraphic";
 import { useLanguage } from "@/lib/i18n/LanguageContext";
 import { getTranslations } from "@/lib/i18n/translations";
@@ -112,7 +113,10 @@ export function PosterPreviewModal({
           </p>
           <div className="grid grid-cols-2 gap-2.5">
             <a
-              href={poster.pdfUrl}
+              href={buildPdfDownloadUrl(
+                poster.pdfUrl,
+                `${poster.refCode.replace(/\s+/g, "_")}.pdf`
+              )}
               download={`${poster.refCode.replace(/\s+/g, "_")}.pdf`}
               target="_blank"
               rel="noopener noreferrer"

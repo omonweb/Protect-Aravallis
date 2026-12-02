@@ -32,7 +32,7 @@ export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: "Protect the Aravallis",
   description:
-    "Protect the Aravallis — citizen campaign to safeguard the Aravalli Biosphere Reserve from an arbitrary 100-metre local-relief cutoff. Send your appeal to the Supreme Court High-Powered Committee before November 30, 2026.",
+    "Protect the Aravallis — citizen campaign and archive safeguarding the Aravalli Biosphere Reserve across 64+ districts. Send your appeal to the SC-appointed High-Powered Committee before November 30, 2026.",
   keywords: [
     "Aravalli",
     "Aravalli Biosphere Reserve",
@@ -56,7 +56,7 @@ export const metadata: Metadata = {
     siteName: "Protect the Aravallis",
     title: "Protect the Aravallis",
     description:
-      "Protect the Aravallis — send a citizen appeal to the Supreme Court High-Powered Committee before November 30, 2026 to safeguard the Aravalli Biosphere Reserve and reject the 100-metre cutoff.",
+      "Protect the Aravallis — send a citizen appeal to the SC-appointed High-Powered Committee before November 30, 2026 to safeguard the Aravalli Biosphere Reserve with 12 non-negotiable protections.",
     images: [
       {
         url: "/og-image.jpg",
@@ -70,7 +70,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Protect the Aravallis",
     description:
-      "Protect the Aravallis — send a citizen appeal to the HPC before Nov 30, 2026 to safeguard the Aravalli Biosphere Reserve and reject the 100-metre cutoff.",
+      "Protect the Aravallis — send a citizen appeal to the SC-appointed HPC before Nov 30, 2026 to safeguard the Aravalli Biosphere Reserve with 12 non-negotiable protections.",
     images: ["/og-image.jpg"],
   },
   robots: {

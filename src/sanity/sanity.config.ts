@@ -28,6 +28,7 @@ export default defineConfig({
                   .documentId("siteSettings")
               ),
             S.documentTypeListItem("partnerNgo").title("Partner NGOs"),
+            S.documentTypeListItem("officialLetter").title("Official Letters"),
             S.documentTypeListItem("citizenAppeal").title("Citizen Appeals (HPC)"),
             S.documentTypeListItem("citizenVideo").title("Citizen Videos"),
             S.documentTypeListItem("demoVideo").title("Demo Videos"),

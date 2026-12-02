@@ -65,17 +65,22 @@ export const regionsQuery = `*[_type == "region"] | order(order asc, name asc){
   order
 }`;
 
-export const citizenAppealsQuery = `*[_type == "citizenAppeal" && (defined(snapshotImage.asset->url) || defined(image.asset->url) || defined(snapshotImageUrl) || defined(imageUrl))] | order(coalesce(submittedAt, _createdAt) desc){
+export const officialLettersQuery = `*[_type == "officialLetter" && defined(pdfFile.asset->url)] | order(coalesce(displayOrder, 0) asc, _createdAt desc){
   "id": _id,
-  refCode,
-  senderName,
-  city,
-  dateLabel,
-  subject,
-  excerpt,
-  isFeatured,
-  publishedAt,
-  "snapshotImageUrl": coalesce(snapshotImage.asset->url, image.asset->url, snapshotImageUrl, imageUrl)
+  title,
+  "coverImageUrl": coalesce(coverImage.asset->url, previewImage.asset->url),
+  "pdfUrl": pdfFile.asset->url,
+  "pdfFileName": pdfFile.asset->originalFilename,
+  displayOrder
+}`;
+
+export const citizenAppealsQuery = `*[_type == "citizenAppeal" && (defined(pdfFile.asset->url) || defined(coverImage.asset->url) || defined(snapshotImage.asset->url) || defined(image.asset->url) || defined(snapshotImageUrl) || defined(imageUrl))] | order(coalesce(displayOrder, 0) asc, _createdAt desc){
+  "id": _id,
+  "title": coalesce(title, subject, senderName),
+  "coverImageUrl": coalesce(coverImage.asset->url, snapshotImage.asset->url, image.asset->url, snapshotImageUrl, imageUrl),
+  "pdfUrl": pdfFile.asset->url,
+  "pdfFileName": pdfFile.asset->originalFilename,
+  displayOrder
 }`;
 
 export const citizenVideosQuery = `*[_type == "citizenVideo" && (defined(videoFile.asset->url) || defined(video.asset->url) || defined(videoUrl))] | order(coalesce(recordedAt, _createdAt) desc){

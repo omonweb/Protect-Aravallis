@@ -5,7 +5,7 @@ export interface PreamblePointItem {
   content: ReactNode;
 }
 
-export interface DemandItemData {
+export interface CharterItemData {
   id: number;
   title: string;
   body?: ReactNode;
@@ -21,7 +21,7 @@ export interface TranslationDictionary {
     subtitle: string;
   };
   nav: {
-    demands: string;
+    charter: string;
     appeals: string;
     voices: string;
     participate: string;
@@ -43,6 +43,7 @@ export interface TranslationDictionary {
     facts: Array<{ label: string; detail: string }>;
   };
   charter: {
+    eyebrow: string;
     heading: string;
     subheading: string;
     taglineStrip: string;
@@ -78,6 +79,14 @@ export interface TranslationDictionary {
     draftCopiedToast: string;
     subjectLabel: string;
     consentNote: string;
+    officialLettersHeading: string;
+    officialLettersSubheading: string;
+    officialLettersCount: (count: number) => string;
+    noOfficialLettersTitle: string;
+    viewPdf: string;
+    savePdf: string;
+    pdfDocumentLabel: string;
+    inspectSnapshot: string;
     snapshotsHeading: string;
     snapshotsSubheading: string;
     showingCount: (visible: number, total: number) => string;
@@ -104,6 +113,7 @@ export interface TranslationDictionary {
     step1Title: string;
     step1Desc: string;
     postersComingSoon: string;
+    viewSavePoster: string;
     step2Tag: string;
     step2Title: string;
     step2Desc: string;
@@ -148,6 +158,9 @@ export interface TranslationDictionary {
     appealsDeskLabel: string;
     sendAppealCta: string;
     whatsappDeskLabel: string;
+    socialHeading: string;
+    instagramAria: string;
+    xAria: string;
     copyright: string;
     subline: string;
   };
@@ -170,8 +183,8 @@ export const TRANSLATIONS: Record<Language, TranslationDictionary> = {
       subtitle: "Aravalli Biosphere Reserve",
     },
     nav: {
-      demands: "Demands",
-      appeals: "Appeals",
+      charter: "Charter",
+      appeals: "Appeals & Letters",
       voices: "Citizen Voices",
       participate: "Participate",
       coalition: "Coalition",
@@ -186,43 +199,47 @@ export const TRANSLATIONS: Record<Language, TranslationDictionary> = {
     hero: {
       defaultHeadline: "Protect the Aravallis for future generations.",
       defaultSubheadline:
-        "Spanning over 64 districts across Delhi, Haryana, Rajasthan, Gujarat, and outliers in UP & MP, the Aravallis are our lifeline—yet face devastation from mining, real estate, and undemocratic governance. Stand with citizens and civic organisations demanding non-negotiable protection.",
+        "Spanning over 64 districts across Delhi, Haryana, Rajasthan, and Gujarat—with outliers in UP and MP—the Aravallis shelter 15–20 forest types, shield northern India from desertification, and recharge vital aquifers and rivers. Stand with citizens and civic organisations urging the SC-appointed High-Powered Committee to adopt 12 non-negotiable protections.",
       appealCta: "Send Appeal to the HPC",
       clipCta: "Send 10s Geotagged Clip",
       voicesCta: "Watch Citizen Voices",
       facts: [
         {
-          label: "No Height Cutoff",
-          detail: "Protect all hills & deemed forests, including low hills below 30m and 100m",
+          label: "64+ Districts · Lakhs of Low Hills",
+          detail:
+            "Across Delhi, Haryana, Rajasthan, Gujarat, UP & MP—including lakhs of hills under 30m and thousands under 100m",
         },
         {
-          label: "No Real Estate",
-          detail: "Prohibit construction and enforce the 0.5% NCZ limit range-wide",
+          label: "Mining 5–10x Beyond Leases",
+          detail:
+            "Haphazard mining, unchecked real estate, and exclusionary 40% canopy cutoffs threaten aquifers, lakes & health",
         },
         {
-          label: "No-Go Zones & PESA",
-          detail: "Protect catchments, wildlife corridors, and Gram Sabha consent",
+          label: "12 Non-Negotiable Protections",
+          detail:
+            "No height cutoff, No-Go zones, 0.5% NCZ cap, cumulative EIA, PESA consent & 70% DMFT for impacted villages",
         },
       ],
     },
     charter: {
-      heading: "Protect the Aravallis",
+      eyebrow: "CITIZENS' CHARTER · 12 NON-NEGOTIABLE REQUIREMENTS",
+      heading: "Charter: Protect the Aravallis",
       subheading:
-        "Non-negotiable requirements for conserving and protecting them for future generations.",
+        "Non-negotiable requirements for conserving and protecting the Aravallis for future generations — addressed to the SC-appointed High-Powered Committee (HPC).",
       taglineStrip:
-        "अरावली है तो हम हैं · Aravalli hai to ham hai — We are because they are. We owe our existence to the Aravallis.",
+        "अरावली है तो हम हैं · Aravalli Hai to Ham Hai — We are because they are. We owe our existence to the Aravallis.",
       preambleLead: "Whereas the Aravallis:",
       showAllPoints: (total: number) => `Show all ${total} points`,
       showFewerPoints: "Show fewer points",
       petitionIntro:
-        "We, a group of concerned citizens and civic organisations, residents of the Aravalli states of Delhi, Haryana, Rajasthan, Gujarat, and also UP/MP, state the following non-negotiable requirements for protecting the Aravallis:",
+        "We, concerned citizens, communities, and civic organisations across Delhi, Haryana, Rajasthan, Gujarat, and outliers in UP and MP, place before the SC-Appointed High-Powered Committee for the Aravalli Hills the following 12 non-negotiable requirements:",
       closingSignoff:
-        "On behalf of concerned citizens and civic organisations, and residents of the Aravalli states of Delhi, Haryana, Rajasthan, Gujarat, and also UP/MP, protecting the Aravallis.",
+        "Submitted on behalf of concerned citizens, communities, and civic organisations across Delhi, Haryana, Rajasthan, Gujarat, and UP/MP standing together to protect the Aravalli landscape.",
     },
     appeals: {
-      heading: "Citizen's Appeal to the HPC",
+      heading: "Appeals & Letters",
       subheading:
-        "Send your email to the High-Powered Committee and keep us in CC so your appeal joins the public record.",
+        "Send your appeal to the SC-appointed High-Powered Committee (HPC), or read and download published official letters and citizen appeals.",
       toHpcLabel: "TO · HIGH-POWERED COMMITTEE (HPC)",
       ccAravalliLabel: "CC · SAVE ARAVALLI",
       keepInCc: "KEEP IN CC",
@@ -252,15 +269,24 @@ export const TRANSLATIONS: Record<Language, TranslationDictionary> = {
       draftCopiedToast: "Full appeal text copied to clipboard",
       subjectLabel: "Subject:",
       consentNote:
-        "By keeping appeals@savearavalli.org in CC, you consent to a redacted snapshot of your appeal (personal email & phone removed) being published below.",
-      snapshotsHeading: "Published Appeal Snapshots",
-      snapshotsSubheading: "Select any letter to inspect & zoom.",
+        "By keeping appeals@savearavalli.org in CC, you consent to a redacted copy of your appeal (personal email & phone removed) being published below.",
+      officialLettersHeading: "Official Letters",
+      officialLettersSubheading: "Official submissions to the HPC.",
+      officialLettersCount: (count: number) =>
+        `${count} official ${count === 1 ? "letter" : "letters"} published`,
+      noOfficialLettersTitle: "No Official Letters Published Yet",
+      viewPdf: "View PDF",
+      savePdf: "Save PDF",
+      pdfDocumentLabel: "PDF Document",
+      inspectSnapshot: "Inspect",
+      snapshotsHeading: "Citizen Appeals",
+      snapshotsSubheading: "Citizen submissions to the HPC.",
       showingCount: (visible: number, total: number) =>
-        `Showing ${visible} of ${total} redacted letters.`,
+        `Showing ${visible} of ${total} citizen appeals.`,
       showMore: (remaining: number) => `Show More (${remaining} Remaining)`,
-      noSnapshotsTitle: "No Appeal Snapshots Published Yet",
+      noSnapshotsTitle: "No Citizen Appeals Published Yet",
       noSnapshotsDesc:
-        "Send your appeal to the HPC with us in CC to have your snapshot published.",
+        "Send your appeal to the HPC with us in CC to have your redacted submission published.",
       noPublishedNote: "Submitted citizen appeals will appear here once published.",
     },
     voices: {
@@ -272,7 +298,8 @@ export const TRANSLATIONS: Record<Language, TranslationDictionary> = {
       showMore: (remaining: number) => `Show More (${remaining} Remaining)`,
       emptyTitle: "No Videos Found",
       emptyDesc: "No verified recordings published for this region yet.",
-      noClipsDesc: "No citizen clips published yet. Be the first to share a 10-second geotagged clip.",
+      noClipsDesc:
+        "No citizen clips published yet. Be the first to share a 10-second geotagged clip.",
       tapToPlay: "Tap to play",
     },
     participate: {
@@ -284,6 +311,7 @@ export const TRANSLATIONS: Record<Language, TranslationDictionary> = {
       step1Desc:
         "Download and print a poster or hold it up on your phone/tablet while recording your clip.",
       postersComingSoon: "Sample posters coming soon.",
+      viewSavePoster: "View / Save",
       step2Tag: "Step 2",
       step2Title: "Record a 10s Geotagged Video",
       step2Desc:
@@ -330,18 +358,21 @@ export const TRANSLATIONS: Record<Language, TranslationDictionary> = {
     footer: {
       aboutHeading: "Protect the Aravallis",
       aboutText:
-        "Protect the Aravallis is an independent citizen documentation archive created ahead of the Supreme Court High-Powered Committee report. We archive formal citizen appeals to the HPC and publish geotagged 10-second recordings from residents across Gujarat, Rajasthan, Haryana, and Delhi to register public support for protecting the Aravalli Biosphere Reserve.",
+        "Protect the Aravallis is an independent citizen documentation archive created ahead of the SC-appointed High-Powered Committee (HPC) report for the Aravalli Hills. We publish official endorsed letters, archive formal citizen appeals to the HPC, and share geotagged 10-second recordings from residents across Delhi, Haryana, Rajasthan, Gujarat, and outliers in UP & MP to safeguard the Aravalli Biosphere Reserve.",
       quickLinksHeading: "Campaign Sections",
       contactsHeading: "HPC & Appeals Contact",
       hpcEmailLabel: "High-Powered Committee (HPC)",
       appealsDeskLabel: "Appeals CC Desk",
       sendAppealCta: "Send Appeal to the HPC",
       whatsappDeskLabel: "WhatsApp Campaign Desk",
+      socialHeading: "Official Channels",
+      instagramAria: "Follow Protect the Aravallis on Instagram",
+      xAria: "Follow Protect the Aravallis on X",
       copyright: "© 2026 Protect the Aravallis Citizen Archive · Non-commercial initiative",
       subline: "For the Citizens.",
     },
     modals: {
-      appealInspect: (name: string) => `Inspecting redacted HPC appeal letter by ${name}`,
+      appealInspect: (title: string) => `Previewing ${title}`,
       resetZoom: "Reset (100%)",
       zoomIn: "Zoom (150%)",
       redactedLabel: "Redacted appeal snapshot",
@@ -357,8 +388,8 @@ export const TRANSLATIONS: Record<Language, TranslationDictionary> = {
       subtitle: "अरावली बायोस्फीयर रिजर्व",
     },
     nav: {
-      demands: "हमारी मांगें",
-      appeals: "नागरिक अपील",
+      charter: "चार्टर",
+      appeals: "अपीलें और पत्र",
       voices: "नागरिक आवाजें",
       participate: "सहयोग करें",
       coalition: "सहयोगी संगठन",
@@ -373,43 +404,47 @@ export const TRANSLATIONS: Record<Language, TranslationDictionary> = {
     hero: {
       defaultHeadline: "अरावली को आने वाली पीढ़ियों के लिए सुरक्षित रखें।",
       defaultSubheadline:
-        "दिल्ली, हरियाणा, राजस्थान, गुजरात और यूपी व एमपी के हिस्सों सहित 64 से अधिक जिलों में फैली अरावली हमारी जीवनरेखा है—फिर भी यह खनन, रियल एस्टेट और अलोकतांत्रिक शासन से तबाही का सामना कर रही है। इसके गैर-समझौता संरक्षण की मांग कर रहे नागरिकों व नागरिक संगठनों के साथ खड़े हों।",
+        "दिल्ली, हरियाणा, राजस्थान और गुजरात के 64 से अधिक जिलों (यूपी व एमपी के हिस्सों सहित) में फैली अरावली 15–20 वन प्रकारों का आश्रय है, उत्तर भारत को मरुस्थलीकरण से बचाती है और महत्वपूर्ण जलभृतों व नदियों को पुनर्भरित करती है। सुप्रीम कोर्ट द्वारा नियुक्त उच्चाधिकार प्राप्त समिति (HPC) से 12 गैर-समझौता सुरक्षा मानकों को अपनाने की मांग कर रहे नागरिकों व संगठनों के साथ जुड़ें।",
       appealCta: "HPC को नागरिक अपील भेजें",
       clipCta: "10 से. जियोटैग्ड वीडियो भेजें",
       voicesCta: "नागरिक आवाजें देखें",
       facts: [
         {
-          label: "ऊंचाई की कोई सीमा नहीं",
-          detail: "30 मीटर और 100 मीटर से कम की सभी पहाड़ियों व डीम्ड वनों का संरक्षण",
+          label: "64+ जिले · लाखों छोटी पहाड़ियाँ",
+          detail:
+            "दिल्ली, हरियाणा, राजस्थान, गुजरात, यूपी व एमपी में—30 मी. से कम की लाखों व 100 मी. से कम की हजारों पहाड़ियाँ",
         },
         {
-          label: "रियल एस्टेट निर्माण पर रोक",
-          detail: "निर्माण प्रतिबंधित करें और पूरी श्रृंखला में 0.5% NCZ सीमा लागू करें",
+          label: "पट्टे से 5–10 गुना अधिक खनन",
+          detail:
+            "अव्यवस्थित खनन, अनियंत्रित रियल एस्टेट और 40% कैनोपी जैसी बहिष्कारकारी सीमाओं से जल, झीलों व स्वास्थ्य पर संकट",
         },
         {
-          label: "नो-गो क्षेत्र व पेसा (PESA)",
-          detail: "जलग्रहण क्षेत्रों, वन्यजीव गलियारों और ग्राम सभा सहमति की रक्षा करें",
+          label: "12 गैर-समझौता सुरक्षा मानक",
+          detail:
+            "ऊंचाई सीमा नहीं, नो-गो क्षेत्र, 0.5% NCZ सीमा, संचयी EIA, पेसा सहमति व प्रभावित गांवों के लिए 70% DMFT",
         },
       ],
     },
     charter: {
-      heading: "अरावली का संरक्षण",
+      eyebrow: "नागरिक चार्टर · 12 गैर-समझौता आवश्यकताएं",
+      heading: "चार्टर: अरावली का संरक्षण",
       subheading:
-        "भविष्य की पीढ़ियों के लिए इनके संरक्षण व सुरक्षा की गैर-समझौता आवश्यकताएं।",
+        "भविष्य की पीढ़ियों के लिए अरावली के संरक्षण व सुरक्षा की गैर-समझौता आवश्यकताएं — सुप्रीम कोर्ट द्वारा नियुक्त उच्चाधिकार प्राप्त समिति (HPC) को संबोधित।",
       taglineStrip:
-        "अरावली है तो हम हैं · Aravalli hai to ham hai — हम हैं क्योंकि वे हैं। हमारा अस्तित्व अरावली की देन है।",
+        "अरावली है तो हम हैं · Aravalli Hai to Ham Hai — हम हैं क्योंकि वे हैं। हमारा अस्तित्व अरावली की देन है।",
       preambleLead: "चूँकि अरावली:",
       showAllPoints: (total: number) => `सभी ${total} बिंदु देखें`,
       showFewerPoints: "कम बिंदु दिखाएं",
       petitionIntro:
-        "हम, दिल्ली, हरियाणा, राजस्थान, गुजरात तथा यूपी/एमपी के अरावली राज्यों के चिंतित नागरिकों और नागरिक संगठनों का समूह, अरावली की रक्षा के लिए निम्नलिखित गैर-समझौता आवश्यकताएं प्रस्तुत करते हैं:",
+        "हम, दिल्ली, हरियाणा, राजस्थान, गुजरात तथा यूपी व एमपी के अरावली क्षेत्रों के चिंतित नागरिक, समुदाय और नागरिक संगठन, सुप्रीम कोर्ट द्वारा नियुक्त उच्चाधिकार प्राप्त समिति (HPC) के समक्ष निम्नलिखित 12 गैर-समझौता आवश्यकताएं प्रस्तुत करते हैं:",
       closingSignoff:
-        "अरावली की रक्षा में दिल्ली, हरियाणा, राजस्थान, गुजरात और यूपी/एमपी के अरावली राज्यों के चिंतित नागरिकों, नागरिक संगठनों और निवासियों की ओर से।",
+        "अरावली परिदृश्य की रक्षा में एकजुट दिल्ली, हरियाणा, राजस्थान, गुजरात और यूपी/एमपी के चिंतित नागरिकों, समुदायों और नागरिक संगठनों की ओर से प्रस्तुत।",
     },
     appeals: {
-      heading: "उच्चाधिकार प्राप्त समिति (HPC) को नागरिक अपील",
+      heading: "अपीलें और पत्र",
       subheading:
-        "उच्चाधिकार प्राप्त समिति को अपना ईमेल भेजें और हमें CC में रखें ताकि आपकी अपील सार्वजनिक रिकॉर्ड का हिस्सा बन सके।",
+        "सुप्रीम कोर्ट द्वारा नियुक्त उच्चाधिकार प्राप्त समिति (HPC) को अपनी अपील भेजें, या प्रकाशित आधिकारिक पत्र और नागरिक अपीलें पढ़ें व डाउनलोड करें।",
       toHpcLabel: "प्रति · उच्चाधिकार प्राप्त समिति (HPC)",
       ccAravalliLabel: "प्रतिलिपि (CC) · अरावली बचाओ",
       keepInCc: "CC में अवश्य रखें",
@@ -439,15 +474,23 @@ export const TRANSLATIONS: Record<Language, TranslationDictionary> = {
       draftCopiedToast: "पूरा अपील टेक्स्ट क्लिपबोर्ड पर कॉपी हो गया",
       subjectLabel: "विषय:",
       consentNote:
-        "appeals@savearavalli.org को CC में रखकर, आप अपनी अपील का संपादित स्नैपशॉट (व्यक्तिगत फोन व ईमेल हटाकर) नीचे प्रकाशित करने की सहमति देते हैं।",
-      snapshotsHeading: "दर्ज की गई नागरिक अपीलें",
-      snapshotsSubheading: "पत्र को बड़ा करके देखने के लिए क्लिक करें।",
+        "appeals@savearavalli.org को CC में रखकर, आप अपनी अपील की संपादित प्रति (व्यक्तिगत फोन व ईमेल हटाकर) नीचे प्रकाशित करने की सहमति देते हैं।",
+      officialLettersHeading: "आधिकारिक पत्र",
+      officialLettersSubheading: "एचपीसी को आधिकारिक पत्र।",
+      officialLettersCount: (count: number) => `${count} आधिकारिक पत्र प्रकाशित`,
+      noOfficialLettersTitle: "अभी तक कोई आधिकारिक पत्र प्रकाशित नहीं हुआ है",
+      viewPdf: "PDF देखें",
+      savePdf: "PDF सहेजें",
+      pdfDocumentLabel: "PDF दस्तावेज",
+      inspectSnapshot: "बड़ा करें",
+      snapshotsHeading: "नागरिक अपीलें",
+      snapshotsSubheading: "एचपीसी को नागरिक अपीलें।",
       showingCount: (visible: number, total: number) =>
-        `${total} में से ${visible} संपादित अपील पत्र दिखाए जा रहे हैं।`,
+        `${total} में से ${visible} नागरिक अपीलें दिखाई जा रही हैं।`,
       showMore: (remaining: number) => `और अपीलें देखें (${remaining} शेष)`,
-      noSnapshotsTitle: "अभी तक कोई अपील प्रकाशित नहीं हुई है",
+      noSnapshotsTitle: "अभी तक कोई नागरिक अपील प्रकाशित नहीं हुई है",
       noSnapshotsDesc:
-        "अपनी अपील HPC को हमें CC में रखकर भेजें ताकि आपका स्नैपशॉट प्रकाशित हो सके।",
+        "अपनी अपील HPC को हमें CC में रखकर भेजें ताकि आपकी संपादित अपील प्रकाशित हो सके।",
       noPublishedNote: "प्रस्तुत नागरिक अपीलें प्रकाशित होने के बाद यहाँ दिखाई देंगी।",
     },
     voices: {
@@ -472,6 +515,7 @@ export const TRANSLATIONS: Record<Language, TranslationDictionary> = {
       step1Desc:
         "पोस्टर डाउनलोड कर प्रिंट करें या वीडियो रिकॉर्ड करते समय इसे फोन/टैबलेट पर प्रदर्शित करें।",
       postersComingSoon: "अभियान पोस्टर जल्द ही उपलब्ध होंगे।",
+      viewSavePoster: "देखें / सहेजें",
       step2Tag: "चरण 2",
       step2Title: "10 से. जियोटैग्ड वीडियो बनाएं",
       step2Desc:
@@ -518,18 +562,21 @@ export const TRANSLATIONS: Record<Language, TranslationDictionary> = {
     footer: {
       aboutHeading: "प्रोटेक्ट द अरावलीज़",
       aboutText:
-        "प्रोटेक्ट द अरावलीज़ सुप्रीम कोर्ट की उच्चाधिकार प्राप्त समिति (HPC) की रिपोर्ट से पहले तैयार किया गया एक स्वतंत्र नागरिक दस्तावेजीकरण संग्रह है। हम HPC को भेजी गई औपचारिक नागरिक अपीलों को संग्रहित करते हैं और गुजरात, राजस्थान, हरियाणा तथा दिल्ली-एनसीआर के निवासियों की जियोटैग्ड 10-सेकंड की रिकॉर्डिंग्स प्रकाशित करते हैं।",
+        "प्रोटेक्ट द अरावलीज़ अरावली पहाड़ियों के लिए सुप्रीम कोर्ट द्वारा नियुक्त उच्चाधिकार प्राप्त समिति (HPC) की रिपोर्ट से पहले तैयार किया गया एक स्वतंत्र नागरिक दस्तावेजीकरण संग्रह है। हम आधिकारिक समर्थित पत्र और HPC को भेजी गई औपचारिक नागरिक अपीलें प्रकाशित करते हैं, तथा अरावली बायोस्फीयर रिजर्व के संरक्षण के लिए दिल्ली, हरियाणा, राजस्थान, गुजरात और यूपी व एमपी के निवासियों की जियोटैग्ड 10-सेकंड की रिकॉर्डिंग्स साझा करते हैं।",
       quickLinksHeading: "अभियान अनुभाग",
       contactsHeading: "HPC व अपील संपर्क",
       hpcEmailLabel: "उच्चाधिकार प्राप्त समिति (HPC)",
       appealsDeskLabel: "अपील सीसी डेस्क",
       sendAppealCta: "HPC को नागरिक अपील भेजें",
       whatsappDeskLabel: "व्हाट्सएप अभियान डेस्क",
+      socialHeading: "आधिकारिक चैनल",
+      instagramAria: "इंस्टाग्राम पर अरावली बचाओ को फॉलो करें",
+      xAria: "X पर अरावली बचाओ को फॉलो करें",
       copyright: "© 2026 प्रोटेक्ट द अरावलीज़ नागरिक अभिलेखागार · गैर-व्यावसायिक पहल",
       subline: "नागरिकों के लिए।",
     },
     modals: {
-      appealInspect: (name: string) => `${name} द्वारा भेजी गई संपादित अपील का निरीक्षण`,
+      appealInspect: (title: string) => `${title} का पूर्वावलोकन`,
       resetZoom: "रीसेट (100%)",
       zoomIn: "बड़ा करें (150%)",
       redactedLabel: "संपादित नागरिक अपील",
@@ -554,16 +601,16 @@ export const CHARTER_PREAMBLE_EN: PreamblePointItem[] = [
       <>
         are the lifeline for communities and are home to{" "}
         <strong className="font-semibold text-[#181E1A]">thousands of species</strong>{" "}
-        of plants and animals, birds, insects, reptiles, etc. that have co-evolved over millions of years.
+        of plants, animals, birds, insects, and reptiles that have co-evolved over millions of years.
       </>
     ),
   },
   {
     content: (
       <>
-        are a biosphere that is home to{" "}
-        <strong className="font-semibold text-[#181E1A]">thousands of communities</strong>{" "}
-        that reside in their foothills and depend on them for physical and spiritual sustenance.
+        form a living biosphere that is home to{" "}
+        <strong className="font-semibold text-[#181E1A]">thousands of foothill communities</strong>{" "}
+        who depend on them for physical, economic, and spiritual sustenance.
       </>
     ),
   },
@@ -577,9 +624,9 @@ export const CHARTER_PREAMBLE_EN: PreamblePointItem[] = [
   {
     content: (
       <>
-        play a critical role in protecting{" "}
+        shield{" "}
         <strong className="font-semibold text-[#181E1A]">
-          east Rajasthan, Delhi NCR, and the Indo-Gangetic plain from desertification
+          East Rajasthan, Delhi NCR, and the Indo-Gangetic plain from hot desert winds and desertification
         </strong>
         .
       </>
@@ -588,18 +635,18 @@ export const CHARTER_PREAMBLE_EN: PreamblePointItem[] = [
   {
     content: (
       <>
-        host certain unique forest types spread across{" "}
-        <strong className="font-semibold text-[#181E1A]">notified and deemed forests</strong>{" "}
-        that have evolved in their unique rocky environment.
+        host{" "}
+        <strong className="font-semibold text-[#181E1A]">15–20 dry deciduous and thorn forest types and sub-types</strong>{" "}
+        across notified and deemed forests—even where crown cover is naturally below 40%.
       </>
     ),
   },
   {
     content: (
       <>
-        provide a variety of{" "}
+        provide critical{" "}
         <strong className="font-semibold text-[#181E1A]">ecosystem services</strong>{" "}
-        – aquifer recharge, sustaining rivers, streams, waterbodies, sacred groves, desertification control, fuelwood, grazing and fodder, and agriculture.
+        — aquifer recharge, sustaining rivers, streams, foothill lakes (such as Galta Talab and Sambhar Lake), sacred groves, desertification control, grazing, fodder, and agriculture.
       </>
     ),
   },
@@ -608,37 +655,38 @@ export const CHARTER_PREAMBLE_EN: PreamblePointItem[] = [
       <>
         include{" "}
         <strong className="font-semibold text-[#181E1A]">
-          critical drinking water &amp; irrigation catchments
+          critical drinking water and irrigation catchments
         </strong>{" "}
-        that sustain our cities, towns, and villages.
+        — such as the Banas, Khari, and Dai rivers feeding Bisalpur Dam and the Girijan river feeding Boochara Dam — sustaining cities, towns, and villages.
       </>
     ),
   },
   {
     content: (
       <>
-        are in an existential crisis and are being devastated by mining for short-sighted gains on the false promise of employment, bringing severe health hazards, untreatable diseases like{" "}
-        <strong className="font-semibold text-[#181E1A]">silicosis</strong>, and environmental degradation.
+        are in an existential crisis from haphazard mining (whose footprint is{" "}
+        <strong className="font-semibold text-[#181E1A]">5–10 times beyond official lease areas</strong>
+        ), causing silicosis, TB, asthma, cracked homes and schools, water depletion, dust, and broken roads.
       </>
     ),
   },
   {
     content: (
       <>
-        are also threatened by the{" "}
+        face severe encroachment from{" "}
         <strong className="font-semibold text-[#181E1A]">
-          spread of real estate and urban infrastructure
-        </strong>
-        .
+          unchecked real estate and urbanization
+        </strong>{" "}
+        — including illegal farmhouses and resorts around Delhi NCR, Jaipur, and Udaipur — and exclusionary deemed-forest thresholds.
       </>
     ),
   },
   {
     content: (
       <>
-        and{" "}
+        suffer from{" "}
         <strong className="font-semibold text-[#181E1A]">undemocratic governance</strong>{" "}
-        at the expense of the citizens, including in{" "}
+        at the expense of citizens, including violations of Gram Sabha consent in{" "}
         <strong className="font-semibold text-[#181E1A]">Schedule 5 areas</strong>.
       </>
     ),
@@ -646,9 +694,9 @@ export const CHARTER_PREAMBLE_EN: PreamblePointItem[] = [
   {
     content: (
       <>
-        cover{" "}
+        span{" "}
         <strong className="font-semibold text-[#181E1A]">over 64 districts</strong>{" "}
-        spread over Delhi, Haryana, Rajasthan, and Gujarat with outliers in UP and MP.
+        across Delhi, Haryana, Rajasthan, and Gujarat, with outliers in UP and MP.
       </>
     ),
   },
@@ -657,9 +705,9 @@ export const CHARTER_PREAMBLE_EN: PreamblePointItem[] = [
       <>
         include{" "}
         <strong className="font-semibold text-[#181E1A]">
-          lakhs of low hills of less than 30 m (100 feet)
+          lakhs of low hills under 30m (100 ft)
         </strong>{" "}
-        relative height that are equally important ecologically and need to be identified and protected.
+        relative height that are equally vital ecologically and must be identified and protected.
       </>
     ),
   },
@@ -668,9 +716,9 @@ export const CHARTER_PREAMBLE_EN: PreamblePointItem[] = [
       <>
         also include{" "}
         <strong className="font-semibold text-[#181E1A]">
-          thousands of hills between 30 to 100 m
+          thousands of hills between 30m and 100m
         </strong>{" "}
-        relative heights and higher.
+        relative height and higher.
       </>
     ),
   },
@@ -687,7 +735,7 @@ export const CHARTER_PREAMBLE_HI: PreamblePointItem[] = [
   {
     content: (
       <>
-        समुदायों की जीवनरेखा हैं और पेड़-पौधों, पशुओं, पक्षियों, कीटों, सरीसृपों आदि की{" "}
+        समुदायों की जीवनरेखा हैं और पेड़-पौधों, पशुओं, पक्षियों, कीटों व सरीसृपों की{" "}
         <strong className="font-semibold text-[#181E1A]">हजारों प्रजातियों</strong> का घर हैं जो लाखों वर्षों में साथ-साथ विकसित हुई हैं।
       </>
     ),
@@ -695,8 +743,8 @@ export const CHARTER_PREAMBLE_HI: PreamblePointItem[] = [
   {
     content: (
       <>
-        एक ऐसा जीवमंडल हैं जो तलहटी में बसे{" "}
-        <strong className="font-semibold text-[#181E1A]">हजारों समुदायों</strong> का घर हैं जो शारीरिक और आध्यात्मिक पोषण के लिए इन पर निर्भर हैं।
+        एक जीवंत जीवमंडल हैं जो तलहटी में बसे{" "}
+        <strong className="font-semibold text-[#181E1A]">हजारों समुदायों</strong> का घर हैं जो शारीरिक, आर्थिक और आध्यात्मिक पोषण के लिए इन पर निर्भर हैं।
       </>
     ),
   },
@@ -711,26 +759,27 @@ export const CHARTER_PREAMBLE_HI: PreamblePointItem[] = [
     content: (
       <>
         <strong className="font-semibold text-[#181E1A]">
-          पूर्वी राजस्थान, दिल्ली एनसीआर और गंगा-सिंधु के मैदान को मरुस्थलीकरण से बचाने
+          पूर्वी राजस्थान, दिल्ली एनसीआर और गंगा-सिंधु के मैदान को गर्म रेगिस्तानी हवाओं और मरुस्थलीकरण से बचाती
         </strong>{" "}
-        में अत्यंत महत्वपूर्ण भूमिका निभाती हैं।
+        हैं।
       </>
     ),
   },
   {
     content: (
       <>
-        <strong className="font-semibold text-[#181E1A]">अधिसूचित और डीम्ड वनों (notified and deemed forests)</strong>{" "}
-        में फैले ऐसे विशेष वन प्रकारों को आश्रय देती हैं जो इसके विशिष्ट पथरीले वातावरण में विकसित हुए हैं।
+        अधिसूचित और डीम्ड वनों में{" "}
+        <strong className="font-semibold text-[#181E1A]">15–20 शुष्क पर्णपाती और कांटेदार वन प्रकारों/उप-प्रकारों</strong>{" "}
+        को आश्रय देती हैं—भले ही वहां प्राकृतिक क्राउन कवर 40% से कम हो।
       </>
     ),
   },
   {
     content: (
       <>
-        अनेक{" "}
-        <strong className="font-semibold text-[#181E1A]">पारिस्थितिकी सेवाएं (ecosystem services)</strong>{" "}
-        प्रदान करती हैं – भूजल पुनर्भरण, नदियों, धाराओं, जल निकायों और पवित्र उपवनों (ओरण/बनी) को बनाए रखना, मरुस्थलीकरण नियंत्रण, ईंधन, चराई व चारा, और कृषि।
+        महत्वपूर्ण{" "}
+        <strong className="font-semibold text-[#181E1A]">पारिस्थितिकी सेवाएं</strong>{" "}
+        प्रदान करती हैं – भूजल पुनर्भरण, नदियों, धाराओं, तलहटी झीलों (जैसे गलता तालाब और सांभर झील), पवित्र उपवनों को बनाए रखना, मरुस्थलीकरण नियंत्रण, चराई, चारा और कृषि।
       </>
     ),
   },
@@ -740,15 +789,16 @@ export const CHARTER_PREAMBLE_HI: PreamblePointItem[] = [
         <strong className="font-semibold text-[#181E1A]">
           महत्वपूर्ण पेयजल व सिंचाई जलग्रहण क्षेत्रों
         </strong>{" "}
-        को समाहित करती हैं जो हमारे शहरों, कस्बों और गांवों का भरण-पोषण करते हैं।
+        को समाहित करती हैं — जैसे बीसलपुर बांध को भरने वाली बनास, खारी व डाई नदियाँ और बूचारा बांध को भरने वाली गिरिजन नदी — जो शहरों, कस्बों और गांवों का भरण-पोषण करते हैं।
       </>
     ),
   },
   {
     content: (
       <>
-        अस्तित्व के संकट में हैं और रोजगार के झूठे वादों व अल्पकालिक लाभ के लिए खनन द्वारा तबाह की जा रही हैं, जिससे गंभीर स्वास्थ्य संकट,{" "}
-        <strong className="font-semibold text-[#181E1A]">सिलिकोसिस (silicosis)</strong> जैसी असाध्य बीमारियाँ और पर्यावरणीय विनाश हो रहा है।
+        अव्यवस्थित खनन (जिसका दायरा{" "}
+        <strong className="font-semibold text-[#181E1A]">आधिकारिक पट्टा क्षेत्रों से 5–10 गुना अधिक</strong>{" "}
+        है) से अस्तित्व के संकट में हैं, जिससे सिलिकोसिस, टीबी, अस्थमा, घरों व स्कूलों में दरारें, जल संकट, धूल और टूटी सड़कें हो रही हैं।
       </>
     ),
   },
@@ -756,18 +806,17 @@ export const CHARTER_PREAMBLE_HI: PreamblePointItem[] = [
     content: (
       <>
         <strong className="font-semibold text-[#181E1A]">
-          रियल एस्टेट और शहरी बुनियादी ढांचे के विस्तार
+          अनियंत्रित रियल एस्टेट और शहरीकरण
         </strong>{" "}
-        से भी गंभीर खतरे में हैं।
+        — जैसे एनसीआर, जयपुर व उदयपुर के आसपास अवैध फार्महाउस व रिसॉर्ट — तथा 40% क्राउन कवर जैसी बहिष्कारकारी डीम्ड वन सीमाओं से गंभीर खतरे में हैं।
       </>
     ),
   },
   {
     content: (
       <>
-        और{" "}
         <strong className="font-semibold text-[#181E1A]">पांचवीं अनुसूची (Schedule 5) क्षेत्रों</strong>{" "}
-        सहित नागरिकों की कीमत पर{" "}
+        में ग्राम सभा सहमति के उल्लंघन सहित नागरिकों की कीमत पर{" "}
         <strong className="font-semibold text-[#181E1A]">अलोकतांत्रिक शासन</strong> से प्रभावित हैं।
       </>
     ),
@@ -776,7 +825,7 @@ export const CHARTER_PREAMBLE_HI: PreamblePointItem[] = [
     content: (
       <>
         दिल्ली, हरियाणा, राजस्थान और गुजरात में फैले{" "}
-        <strong className="font-semibold text-[#181E1A]">64 से अधिक जिलों</strong> (यूपी व एमपी के हिस्सों सहित) को कवर करती हैं।
+        <strong className="font-semibold text-[#181E1A]">64 से अधिक जिलों</strong> (यूपी व एमपी के हिस्सों सहित) में विस्तृत हैं।
       </>
     ),
   },
@@ -802,22 +851,23 @@ export const CHARTER_PREAMBLE_HI: PreamblePointItem[] = [
   },
 ];
 
-export const CHARTER_DEMANDS_EN: DemandItemData[] = [
+export const CHARTER_ITEMS_EN: CharterItemData[] = [
   {
     id: 1,
     title: "No height-based criteria.",
     paragraphs: [
       <>
-        Height cannot be a criteria to delineate the Aravallis, as it will exclude{" "}
+        Reject any minimum height cutoff for delineating the Aravallis. Height-based filters exclude{" "}
         <strong className="font-semibold text-[#181E1A]">
-          thousands and lakhs of low hills below 30m, and below 100m
-        </strong>
-        .
+          lakhs of low hills below 30m (100 ft) and thousands between 30m and 100m
+        </strong>{" "}
+        that perform vital ecological and aquifer-recharge functions.
       </>,
       <>
-        All the hills and entire hills (including lower and upper slopes) must be identified as Aravallis and protected, including{" "}
+        Identify and protect all hills and entire hills—including both{" "}
+        <strong className="font-semibold text-[#181E1A]">lower and upper slopes</strong>—along with all revenue classifications such as{" "}
         <strong className="font-semibold text-[#181E1A]">
-          all hills below 100m and low hills below 30m
+          magariyan, gair mumkin pahar, bhood, rada, and rundh
         </strong>
         .
       </>,
@@ -825,32 +875,36 @@ export const CHARTER_DEMANDS_EN: DemandItemData[] = [
   },
   {
     id: 2,
-    title: "Identify deemed forests as per dictionary meaning, with realistic criteria.",
+    title: "Identify deemed forests with realistic criteria.",
     paragraphs: [
       <>
-        Aravalli states, especially Haryana and Rajasthan, must complete the exercise to identify all the non-notified Aravalli areas as{" "}
-        <strong className="font-semibold text-[#181E1A]">deemed forests</strong>, as per SC orders.
+        Complete deemed forest identification across all Aravalli states (especially Haryana and Rajasthan) in compliance with Supreme Court orders (
+        <strong className="font-semibold text-[#181E1A]">T.N. Godavarman 1996</strong> and{" "}
+        <strong className="font-semibold text-[#181E1A]">Lafarge Umiam 2011</strong>).
       </>,
       <>
-        Aravalli forest types of dry deciduous and tropical thorn forests rarely reach 40% canopy cover. The current Haryana deemed forest cover threshold of 40% is exclusionary and leaves out large tracts of Aravallis, and must be expanded to include all Aravalli{" "}
-        <strong className="font-semibold text-[#181E1A]">gair mumkin pahar</strong> areas including scrub and open forests (
-        <strong className="font-semibold text-[#181E1A]">0 to 40% crown cover</strong>).
+        Reject exclusionary <strong className="font-semibold text-[#181E1A]">40% crown-cover cutoffs</strong>—around three-quarters of Haryana&apos;s forest cover falls below 40% canopy, natural to dry deciduous and tropical thorn ecosystems. Include all{" "}
+        <strong className="font-semibold text-[#181E1A]">gair mumkin pahar</strong>,{" "}
+        <strong className="font-semibold text-[#181E1A]">scrub forests (0–10%)</strong>,{" "}
+        <strong className="font-semibold text-[#181E1A]">open forests (10–40%)</strong>, Rajasthan&apos;s{" "}
+        <strong className="font-semibold text-[#181E1A]">Kapoor Committee</strong> recommendations, and forest blanks in uncultivated Aravalli areas.
       </>,
     ],
   },
   {
     id: 3,
-    title: "Respect and incorporate existing approaches.",
+    title: "Respect & incorporate existing regional approaches.",
     paragraphs: [
       <>
-        Each state and region has evolved its own process to identify the Aravallis, often under court adjudication. For example – Delhi has the SC-mandated{" "}
-        <strong className="font-semibold text-[#181E1A]">‘morphological ridge’</strong>, the{" "}
-        <strong className="font-semibold text-[#181E1A]">Aravalli Notification 1992</strong> &amp; NCR areas have{" "}
-        <strong className="font-semibold text-[#181E1A]">gair mumkin pahar</strong> and other revenue terms, and Rajasthan has the{" "}
-        <strong className="font-semibold text-[#181E1A]">3 degree approach</strong> evolved by the Forest Survey of India (FSI) and implemented under SC adjudication.
+        Retain court-adjudicated local and state frameworks that have evolved to identify the Aravallis: Delhi&apos;s SC-mandated{" "}
+        <strong className="font-semibold text-[#181E1A]">morphological ridge</strong>, Haryana&apos;s{" "}
+        <strong className="font-semibold text-[#181E1A]">1992 Aravalli Notification</strong> and NCR revenue terms (including{" "}
+        <strong className="font-semibold text-[#181E1A]">gair mumkin pahar</strong>), and Rajasthan&apos;s Forest Survey of India (FSI){" "}
+        <strong className="font-semibold text-[#181E1A]">3-degree minimum slope approach</strong>.
       </>,
       <>
-        These regional/local approaches to identify the Aravallis that have served reasonably well (and are sometimes resisted by mining and real estate stakeholders and also state governments) must also be continued to be used, in addition to any common approach for the entire Aravallis, which common approach could be used in addition to the local approaches, rather than substitute them.
+        Any common range-wide delineation framework must{" "}
+        <strong className="font-semibold text-[#181E1A]">supplement, never substitute</strong>, existing local and judicial protections.
       </>,
     ],
   },
@@ -859,565 +913,521 @@ export const CHARTER_DEMANDS_EN: DemandItemData[] = [
     title: "No real estate in the Aravallis.",
     introParagraphs: [
       <>
-        Aravallis are too precious to be sacrificed for real estate, which is an increasing threat in the Delhi NCR and around Jaipur, Udaipur, and other towns. Aravallis in Faridabad and Gurgaon (Haryana) have hundreds of illegal farmhouses and resorts that need to be removed, while Udaipur and Jaipur Aravallis are littered with real estate and resort projects. We strongly recommend:
+        The Aravallis are too precious to sacrifice to unchecked real estate and urbanization—evident in hundreds of illegal farmhouses and resorts in Faridabad and Gurugram and sprawling resort/real-estate projects around Jaipur, Udaipur, and other towns.
       </>,
     ],
     subBullets: [
       <>
-        <strong className="font-semibold text-[#181E1A]">Prohibit construction.</strong> All construction, including commercial, industrial, residential, and tourism-oriented real estate, be prohibited in the Aravallis.
+        <strong className="font-semibold text-[#181E1A]">Prohibit all construction:</strong> Ban all commercial, industrial, residential, and tourism real estate and construction across the Aravallis, and remove illegal farmhouses and resorts.
       </>,
       <>
-        <strong className="font-semibold text-[#181E1A]">Zone Aravallis in masterplans.</strong> Master plans for cities should be amended to reflect these prohibitions on construction in the Aravallis.
+        <strong className="font-semibold text-[#181E1A]">Zone Aravallis as no-construction:</strong> Amend city masterplans and countryside/regional plans to reflect strict no-construction zoning in Aravalli areas, especially peri-urban zones around towns and cities.
       </>,
       <>
-        <strong className="font-semibold text-[#181E1A]">Zone Aravallis in countryside.</strong> Regions around cities are particularly at risk – and restrictions on construction in the Aravallis in these zones should also be included in master plans or regional plans.
-      </>,
-      <>
-        <strong className="font-semibold text-[#181E1A]">
-          Retain 0.5% limit on construction in the NCR Regional Plan 2041.
-        </strong>{" "}
-        The <strong className="font-semibold text-[#181E1A]">0.5% limit</strong> on construction in the Aravallis in the Regional Plan 2021, via the{" "}
-        <strong className="font-semibold text-[#181E1A]">Natural Conservation Zone (NCZ)</strong>, must be retained as is in the new Regional Plan 2041 which is currently under finalization by the NCR Planning Board.
-      </>,
-      <>
-        Apply NCR-style <strong className="font-semibold text-[#181E1A]">0.5% limit</strong> on construction via the Natural Conservation Zone (NCZ) in the Regional Plan 2021 and draft RP2041 across the entire Aravalli range, especially around towns and cities, with a complete freeze on commercial real estate and property/asset creation.
+        <strong className="font-semibold text-[#181E1A]">Retain &amp; extend the 0.5% NCZ cap:</strong> Retain the{" "}
+        <strong className="font-semibold text-[#181E1A]">0.5% Natural Conservation Zone (NCZ)</strong> construction cap from NCR Regional Plan 2021 in{" "}
+        <strong className="font-semibold text-[#181E1A]">NCR Regional Plan 2041</strong>, and extend that 0.5% NCZ cap across the entire Aravalli range with a complete freeze on commercial real estate.
       </>,
     ],
   },
   {
     id: 5,
-    title: "Assess environmental and human impacts and costs of haphazard and unsafe mining.",
+    title: "Assess environmental & human impacts of haphazard mining.",
     introParagraphs: [
       <>
-        Haphazard mining has ravaged the Aravallis and directly led to the Supreme Court bans in Delhi, Haryana, and Rajasthan over the last 4 decades. The impact of mining is much beyond the official mining lease areas – including illegal mining, dumping of mulba/mining wastes, and abandoned &amp; unrestored mining-degraded areas, and can be up to{" "}
-        <strong className="font-semibold text-[#181E1A]">five to ten times more</strong> than the official lease area.
-      </>,
-      <>
-        Mining causes cracked houses and schools, dust pollution, crop &amp; cattle losses, restricts grazing, reduced drinking and irrigation water availability and contamination and displacement, and destroys livelihoods based on land and forests and forces people into insecure daily wage work. Roads are broken, dumpers run amok and cause dust pollution and accidents.
-      </>,
-      <>
-        Mining comes with a spread of bribing, bottle, bullying, and bullet culture and adversely affects everyday life. The havoc and destruction from mining is so high that residents in the Aravalli areas are by and large rejecting the idea of mining their hills. This is reflected in the hundreds of community campaigns, and also complaints &amp; challenges at the executive and court level against mines and mining, as well as suo moto actions of the courts.
+        Haphazard mining has devastated the Aravallis, with an actual footprint{" "}
+        <strong className="font-semibold text-[#181E1A]">5–10 times beyond official lease areas</strong> due to illegal mining, mulba/waste dumping, and unrestored abandoned pits—causing silicosis, TB, asthma, cracked homes and schools, water depletion, dust pollution, broken roads, and dumper accidents.
       </>,
       <>
         <strong className="font-semibold text-[#181E1A]">
-          Before allowing any further mining or renewing and issuing new licences, we demand:
+          Before any mining renewals or new licences are considered, mandate:
         </strong>
       </>,
     ],
     subBullets: [
       <>
-        A baseline be prepared of the entire Aravallis with{" "}
-        <strong className="font-semibold text-[#181E1A]">
-          high-resolution (sub-meter) satellite imagery
-        </strong>{" "}
-        to show the extent of mined areas and mining-impacted areas, and accessible publicly.
+        A publicly accessible{" "}
+        <strong className="font-semibold text-[#181E1A]">sub-meter high-resolution satellite baseline</strong> of the entire Aravallis showing mined and mining-impacted areas.
       </>,
       <>
-        Followed by a <strong className="font-semibold text-[#181E1A]">LiDAR survey</strong> to identify all mining-impacted areas in 3D.
+        A <strong className="font-semibold text-[#181E1A]">3D LiDAR survey</strong> to map all mining-impacted terrain in three dimensions.
       </>,
       <>
-        Assess all mined areas to calculate the{" "}
-        <strong className="font-semibold text-[#181E1A]">
-          precise extent of legal mining and illegal mining (area &amp; depth)
-        </strong>{" "}
-        and the volume of illegally mined material (in cum).
+        Exact quantification of <strong className="font-semibold text-[#181E1A]">legal and illegal mined area, depth, and volume (in cu. m.)</strong>.
       </>,
       <>
-        Conduct a cumulative survey of the mines to identify the key risks, dangers, and concerns to human health and habitation, aquifers and streams/rivers, forest cover, wildlife, grazing areas, etc., and a cumulative impact assessment.
+        A cumulative impact assessment covering human health, habitations, aquifers, rivers/streams, forest cover, wildlife, and grazing lands.
       </>,
       <>
-        Do an ex ante impact assessment on human health and livelihoods and environmental loss and damage of a few key mines.
+        <strong className="font-semibold text-[#181E1A]">Ex-ante and ex-post</strong> health, livelihood, and environmental loss assessments.
       </>,
       <>
-        Develop a protocol of safeguards that can be enforced to reduce the human and ecological costs of mining.
+        Enforceable safeguard protocols to prevent human and ecological harm.
       </>,
       <>
-        Review all court cases pending in district courts, High Courts, NGT, and Supreme Court – to identify the key concerns for which communities have sought relief – and address those concerns.
+        A comprehensive review of all pending{" "}
+        <strong className="font-semibold text-[#181E1A]">District Court, High Court, NGT, and Supreme Court</strong> cases to address community grievances.
       </>,
     ],
   },
   {
     id: 6,
-    title: "Earmark almost entire Aravallis as NO GO Areas for mining.",
+    title: "Earmark almost entire Aravallis as No-Go Areas for mining.",
     introParagraphs: [
       <>
-        Current mining leases are granted on the basis of mineral presence. These licences do not take into account the presence and impact on wildlife, their habitats, breeding zones, wildlife corridors, forest cover, aquifers, catchment of streams and rivers, sacred groves, pilgrimage sites and other sites of cultural importance, and presence of village habitation – homes, schools, roads, etc. In short, there is no effective environmental, cultural, health, and social impact assessment and mitigation plan. In this context, we recommend the following:
+        Establish a strict ecological and social screening protocol that designates{" "}
+        <strong className="font-semibold text-[#181E1A]">almost the entire Aravalli area in every tehsil as a No-Go Zone for mining</strong>, prohibiting leases wherever any critical ecological, hydrological, cultural, or habitation factor is present:
       </>,
     ],
-    subLead: (
-      <>
-        Develop a comprehensive list of factors, any of which if present, would qualify an area as no-go for mining, including, but not limited to the following:
-      </>
-    ),
     subBullets: [
-      <>Important wildlife habitats for specific species.</>,
-      <>Wildlife corridors for tigers, leopards, and other animals.</>,
-      <>Important bird habitats.</>,
-      <>Migratory bird flyways.</>,
-      <>Important breeding zones for rare, threatened, or endangered birds.</>,
       <>
-        Seasonal bird habitats for winter and summer birds – such as water bodies and their surrounding hills for winter visitors, natural forest patches for summer visitors, and especially for rare, threatened, or endangered birds.
+        <strong className="font-semibold text-[#181E1A]">Wildlife &amp; biodiversity:</strong> Critical habitats, tiger and leopard corridors, migratory bird flyways, rare/threatened/endangered bird breeding and seasonal habitats, butterfly/insect/reptile hotspots, native grasslands, and{" "}
+        <strong className="font-semibold text-[#181E1A]">15–20 Aravalli forest types/sub-types</strong>.
       </>,
       <>
-        Patches of Aravallis with relatively high presence of butterflies, insects, reptiles, as well as any rare, threatened, endangered, or endemic species.
+        <strong className="font-semibold text-[#181E1A]">Sacred &amp; cultural landscapes:</strong> All sacred groves (orans/banis), pilgrimage sites, and sites of cultural significance.
       </>,
       <>
-        Patches of good-quality forests and examples of different forest types (Aravallis have at least{" "}
-        <strong className="font-semibold text-[#181E1A]">15–20 forest types/sub-types</strong>).
+        <strong className="font-semibold text-[#181E1A]">Aquifers, rivers &amp; drinking water catchments:</strong> Critical groundwater recharge aquifers and all drinking water catchments, including the Banas, Khari, and Dai rivers feeding{" "}
+        <strong className="font-semibold text-[#181E1A]">Bisalpur Dam</strong> and the Girijan river feeding{" "}
+        <strong className="font-semibold text-[#181E1A]">Boochara Dam</strong>.
       </>,
       <>
-        Areas with presence of relatively rare plant species (trees, shrubs, herbs, or climbers), and high concentration of plants.
-      </>,
-      <>Natural grasslands.</>,
-      <>Sacred groves, large and small.</>,
-      <>Critical groundwater recharge aquifer zones.</>,
-      <>Pilgrimage sites and other sites of cultural importance.</>,
-      <>Presence of village habitation – homes, schools, etc.</>,
-    ],
-    paragraphs: [
-      <>
-        Develop a protocol for screening and assessing whether a site proposed for mining should be included in a No-Go area.
+        <strong className="font-semibold text-[#181E1A]">Foothill lakes &amp; tiger reserve buffers:</strong> Lake submergence, buffer, and catchment zones including Jaipur&apos;s{" "}
+        <strong className="font-semibold text-[#181E1A]">Galta Talab</strong>, the{" "}
+        <strong className="font-semibold text-[#181E1A]">Sambhar Lake Ramsar site</strong> (Menda and Rupangarh river inflows), and the{" "}
+        <strong className="font-semibold text-[#181E1A]">Sariska Tiger Reserve buffer zone</strong>.
       </>,
       <>
-        <strong className="font-semibold text-[#181E1A]">Include drinking water catchments.</strong>{" "}
-        The Aravallis are the primary source of surface water flows and aquifer recharge of groundwater for cities, towns, and villages. For example, Jaipur, Ajmer &amp; Beawar, etc. depend heavily on water supply from rivers and tanks fed by Aravalli catchments, e.g., the{" "}
-        <strong className="font-semibold text-[#181E1A]">
-          Banas, Khari, and Dai rivers feeding the Bisalpur dam
-        </strong>
-        , and the Neem ka Thana area dependent on{" "}
-        <strong className="font-semibold text-[#181E1A]">
-          Girijan river feeding the Boochara dam
-        </strong>
-        . Inflows in both dams have declined largely due to mining in their catchments. Smaller towns and villages also depend on their local catchments for replenishing tanks and wells and their aquifers. Mining in these drinking water supply catchments destroys the streams and aquifers.{" "}
-        <strong className="font-semibold text-[#181E1A]">
-          All drinking water catchments, large and small, must be identified and included in the no-go prohibited zone for mining.
-        </strong>
+        <strong className="font-semibold text-[#181E1A]">Habitation safety buffer &amp; local governance:</strong> Raise minimum mining distance from homes and schools from ~300m to{" "}
+        <strong className="font-semibold text-[#181E1A]">500–1000m</strong>; empower Panchayats to declare their areas No-Go zones; and require{" "}
+        <strong className="font-semibold text-[#181E1A]">annual third-party audits</strong>.
       </>,
-      <>
-        <strong className="font-semibold text-[#181E1A]">
-          Impact on Aravalli foothill lakes due to mining.
-        </strong>{" "}
-        Aravalli foothills have numerous cities that depended on small and large lakes for their water security. Many of these lakes have dried due to reduced and depleted water flows, largely due to mining blocking the streams and disposal of mining muck and debris. E.g., Jaipur –{" "}
-        <strong className="font-semibold text-[#181E1A]">Galta talab</strong> (3 upstream feeder ponds dried up), and{" "}
-        <strong className="font-semibold text-[#181E1A]">Sambhar Lake Ramsar site</strong> has reduced inflows as the Menda river from Ajitgarh and Rupangarh river from Kishangarh that feed the lake have reduced flows.{" "}
-        <strong className="font-semibold text-[#181E1A]">
-          Lake submergence areas, buffer zones, and catchments must be in the prohibited mining no-go zones.
-        </strong>
-      </>,
-      <>
-        Despite the mining bans, existing mining has created so much havoc that we shudder to think what increase in damage the mining leases in the pipeline will cause. Currently, for example, even the buffer zone of the{" "}
-        <strong className="font-semibold text-[#181E1A]">Sariska Tiger Reserve</strong> has not been spared from mining.
-      </>,
-      <>
-        We submit that an assessment be made of all the ecological and environmental factors to identify areas which should be no-go areas for mining.
-      </>,
-      <>
-        Similarly, mining leases should not be given near human habitations – including homes, schools, etc. The current minimum distance norms (currently around 300m) should be increased to{" "}
-        <strong className="font-semibold text-[#181E1A]">500 to 1000 m</strong> depending on the intensity of mining.
-      </>,
-      <>
-        <strong className="font-semibold text-[#181E1A]">
-          Almost the entire Aravalli areas in every tehsil should be designated as a No-Go Zone for mining
-        </strong>
-        , thereby ensuring the protection of this ecologically critical Aravalli landscape.
-      </>,
-      <>
-        Within the few percent of remaining Aravallis, mining licences should only be allowed with strict environmental and safety safeguards, after a full assessment of environmental costs.
-      </>,
-      <>
-        Panchayats should be allowed to designate their panchayat area as no-go areas if they so desire.
-      </>,
-      <>There should be an annual 3-party audit of all these norms and guidelines.</>,
     ],
   },
   {
     id: 7,
-    title: "PESA Enforcement.",
+    title: "Cumulative Environmental Impact Assessment.",
     paragraphs: [
       <>
-        Gram Sabhas and Adivasi communities should be recognised as partners in protecting, restoring, and managing the Aravalli&apos;s forests, water sources, grazing lands, and sacred groves.
-      </>,
-      <>
-        No mining or quarrying should be allowed in{" "}
-        <strong className="font-semibold text-[#181E1A]">Scheduled 5 areas</strong> without the prior, informed recommendation or consent of the concerned Gram Sabha, as required under the{" "}
+        Move beyond fragmented lease-by-lease clearances by mandating{" "}
         <strong className="font-semibold text-[#181E1A]">
-          Panchayats (Extension to the Scheduled Areas) (PESA) Act, 1996
+          district- or region-wide cumulative Environmental Impact Assessments (EIAs)
         </strong>{" "}
-        and the{" "}
-        <strong className="font-semibold text-[#181E1A]">Forest Rights Act, 2006</strong>, as reiterated by the SC in the recent judgement (
-        <strong className="font-semibold text-[#181E1A]">18.11.2026 – Bibol Toppo</strong>).
+        prior to approving any new mining lease.
       </>,
       <>
-        Panchayats in Schedule 5 areas should be allowed to designate their panchayat area as no-go areas for mining if they so desire.
-      </>,
-      <>
-        <strong className="font-semibold text-[#181E1A]">Community Forest Rights (CFRs)</strong> under the Forest Rights Act, 2006 should be implemented extensively in a time-bound manner.
-      </>,
-      <>
-        Conservation measures shall not be used to evict communities or restrict their customary access and livelihoods.
+        Every cumulative EIA must evaluate the combined, long-term load of{" "}
+        <strong className="font-semibold text-[#181E1A]">both existing and proposed mines</strong> on regional air quality, groundwater tables, watershed continuity, wildlife corridors, and community health.
       </>,
     ],
   },
   {
     id: 8,
-    title: "Audit and targeted use of District Mining Fund Trust (DMFT).",
-    introParagraphs: [
+    title: "Wildlife, cattle & livestock passages.",
+    paragraphs: [
       <>
-        Pradhan Mantri Khanij Kshetra Kalyan Yojana (PMKKKY) guidelines of the Centre (2024) require at least{" "}
-        <strong className="font-semibold text-[#181E1A]">70% of DMFT funds</strong> must go to affected mining areas that directly affect the well-being of mining-affected communities. Rajasthan has issued DMFT 2025 rules to implement the same. However, in field consultations it has emerged that fund usage is spread over large areas rather than concentrated in the actual mining-impacted villages, and decision-making is restricted to the district levels only.
-      </>,
-    ],
-    subBullets: [
-      <>
-        <strong className="font-semibold text-[#181E1A]">Priority to mining-impacted villages.</strong>{" "}
-        The majority of the district mining fund should be earmarked for hamlets, villages, and panchayats directly impacted by mining.
+        Systematically assess linear infrastructure barriers—including{" "}
+        <strong className="font-semibold text-[#181E1A]">
+          roads, rail lines, pipelines, and high-tension power lines
+        </strong>
+        —that fragment Aravalli wildlife corridors and seasonal movement routes.
       </>,
       <>
-        Special provision should be made for health screening and care of workers and impacted communities.
-      </>,
-      <>Affected Gram Sabhas should be involved in planning and deciding on the use of funds.</>,
-      <>
-        DMFT projects in Scheduled 5 Areas and mining-affected villages should be planned with, and approved by, the Gram Sabha.
-      </>,
-      <>
-        An annual financial and social audit of the use of the mining fund must assess the extent of funds that are used in the mining-impacted villages, versus broader areas as is required by central government norms.
+        Mandate engineered mitigation passages such as{" "}
+        <strong className="font-semibold text-[#181E1A]">
+          wildlife underpasses and vehicle flyovers
+        </strong>{" "}
+        along key corridors while preserving{" "}
+        <strong className="font-semibold text-[#181E1A]">
+          free cattle and livestock movement
+        </strong>{" "}
+        for foothill pastoral and farming communities.
       </>,
     ],
   },
   {
     id: 9,
-    title: "Labour safeguards and social audit.",
-    introParagraphs: [
+    title: "PESA enforcement & Community Forest Rights.",
+    paragraphs: [
       <>
-        While causing cracked houses and schools, dust pollution, crop losses, restricted grazing, reduced drinking and irrigation water availability and contamination, and displacement, mining destroys livelihoods based on land and forests and forces people into insecure daily wage work. The labour provided by mining is hazardous, short-lived, and the health hazards of{" "}
-        <strong className="font-semibold text-[#181E1A]">silicosis, TB, and asthma</strong> outweigh the wage benefits. With the advent of more and more machines, the number of workers employed is also coming down.
+        Recognise <strong className="font-semibold text-[#181E1A]">Gram Sabhas and Adivasi communities</strong> as equal partners in conserving, restoring, and managing Aravalli forests, water sources, grazing commons, and sacred groves.
       </>,
       <>
-        <strong className="font-semibold text-[#181E1A]">
-          Privatised profits and socialized costs.
-        </strong>{" "}
-        Mining is a high-value activity where large profits go to mine operators and rents to the bureaucratic-political class, while the low wages, health and environmental costs, and risks are borne by the workers and local communities.
+        Prohibit mining or quarrying in{" "}
+        <strong className="font-semibold text-[#181E1A]">Schedule 5 areas</strong> without the prior informed consent of the concerned Gram Sabha under the{" "}
+        <strong className="font-semibold text-[#181E1A]">PESA Act, 1996</strong> and the{" "}
+        <strong className="font-semibold text-[#181E1A]">Forest Rights Act, 2006</strong>, as reiterated by the Supreme Court&apos;s{" "}
+        <strong className="font-semibold text-[#181E1A]">18.11.2026 Bibol Toppo</strong> judgement.
+      </>,
+      <>
+        Allow Schedule 5 Panchayats to declare their areas No-Go zones, implement{" "}
+        <strong className="font-semibold text-[#181E1A]">Community Forest Rights (CFRs)</strong> in a time-bound manner, and ensure conservation measures never evict communities or restrict customary livelihoods.
+      </>,
+    ],
+  },
+  {
+    id: 10,
+    title: "Agriculture, farmers' livelihoods & water security.",
+    introParagraphs: [
+      <>
+        Protect fertile foothill farmlands, traditional irrigation systems, and natural monsoon drainage from mining, waste dumping, and real estate—without restricting lawful farming or animal husbandry.
       </>,
     ],
     subBullets: [
       <>
-        Workers should be ensured living wages (better than minimum), secure contracts, and social security.
-      </>,
-      <>Safety gear and safe mining practices.</>,
-      <>
-        Health screening, health facilities, and insurance cover, and compensation for occupational diseases.
+        <strong className="font-semibold text-[#181E1A]">Independent monitoring &amp; polluter-pays:</strong> Enforce independent monitoring of dust, soil, water, and crop damage with strict polluter-pays compensation to affected farmers.
       </>,
       <>
-        There should be an annual third-party mandatory social audit of mines to report compliance.
+        <strong className="font-semibold text-[#181E1A]">Rainfed crops &amp; native pastures:</strong> Support rainfed traditional crops (millets, pulses, oilseeds) and restore native pasturelands.
+      </>,
+      <>
+        <strong className="font-semibold text-[#181E1A]">Assured prices for sustainable wild &amp; medicinal produce:</strong> Establish assured minimum prices and public procurement for sustainable medicinal and wild produce—including{" "}
+        <strong className="font-semibold text-[#181E1A]">
+          guggal, ashwagandha, aloe vera, isabgol, senna, shatavari, bael, and amla
+        </strong>
+        —under a dedicated funded programme with{" "}
+        <strong className="font-semibold text-[#181E1A]">annual village-level public reporting</strong>.
+      </>,
+    ],
+  },
+  {
+    id: 11,
+    title: "Audit & targeted use of District Mining Fund Trust (DMFT).",
+    introParagraphs: [
+      <>
+        Enforce central <strong className="font-semibold text-[#181E1A]">PMKKKY (2024)</strong> guidelines and{" "}
+        <strong className="font-semibold text-[#181E1A]">Rajasthan DMFT (2025)</strong> rules requiring at least{" "}
+        <strong className="font-semibold text-[#181E1A]">70% of DMFT funds</strong> to go directly to directly mining-impacted areas rather than being dispersed district-wide.
+      </>,
+    ],
+    subBullets: [
+      <>
+        Earmark DMFT funds specifically for directly mining-impacted hamlets, villages, and panchayats.
+      </>,
+      <>
+        Fund dedicated health screening, treatment, and care for mine workers and affected communities.
+      </>,
+      <>
+        Mandate <strong className="font-semibold text-[#181E1A]">Gram Sabha planning and approval</strong> of DMFT projects (especially in Schedule 5 areas).
+      </>,
+      <>
+        Conduct <strong className="font-semibold text-[#181E1A]">annual financial and social audits</strong> tracking actual expenditure in impacted villages versus broader areas.
+      </>,
+    ],
+  },
+  {
+    id: 12,
+    title: "Labour safeguards & social audit.",
+    introParagraphs: [
+      <>
+        End the system of privatised profits and socialised health costs—where operators capture mineral rents while workers and communities suffer{" "}
+        <strong className="font-semibold text-[#181E1A]">silicosis, TB, and asthma</strong> alongside shrinking mechanised employment.
+      </>,
+    ],
+    subBullets: [
+      <>
+        Guarantee <strong className="font-semibold text-[#181E1A]">living wages above minimum wage</strong>, secure contracts, and full social security for both casual and permanent workers.
+      </>,
+      <>
+        Enforce protective safety gear, dust suppression, and safe mining practices.
+      </>,
+      <>
+        Provide regular health screening, medical facilities, insurance cover, and timely compensation for occupational diseases.
+      </>,
+      <>
+        Mandate <strong className="font-semibold text-[#181E1A]">annual third-party social audits</strong> of mines and full{" "}
+        <strong className="font-semibold text-[#181E1A]">legal mine-to-buyer material traceability</strong>.
       </>,
     ],
   },
 ];
 
-export const CHARTER_DEMANDS_HI: DemandItemData[] = [
+export const CHARTER_ITEMS_HI: CharterItemData[] = [
   {
     id: 1,
     title: "ऊंचाई आधारित कोई मानदंड नहीं।",
     paragraphs: [
       <>
-        अरावली के सीमांकन के लिए ऊंचाई कोई मानदंड नहीं हो सकती, क्योंकि इससे{" "}
+        अरावली के सीमांकन के लिए किसी भी न्यूनतम ऊंचाई सीमा को खारिज किया जाए। ऊंचाई आधारित मानदंड{" "}
         <strong className="font-semibold text-[#181E1A]">
-          30 मीटर और 100 मीटर से कम ऊंचाई की हजारों-लाखों पहाड़ियाँ
+          30 मीटर (100 फीट) से कम की लाखों छोटी पहाड़ियों और 30 से 100 मीटर के बीच की हजारों पहाड़ियों
         </strong>{" "}
-        बाहर हो जाएँगी।
+        को बाहर कर देते हैं, जो पारिस्थितिकी और भूजल पुनर्भरण के लिए अत्यंत महत्वपूर्ण हैं।
       </>,
       <>
+        <strong className="font-semibold text-[#181E1A]">निचली और ऊपरी दोनों ढलानों</strong> सहित सभी पहाड़ियों और पूरी पहाड़ियों को अरावली मानकर संरक्षित किया जाए, साथ ही सभी राजस्व श्रेणियों जैसे{" "}
         <strong className="font-semibold text-[#181E1A]">
-          100 मीटर से कम की सभी पहाड़ियों और 30 मीटर से कम की छोटी पहाड़ियों
+          मगरियां, गैर मुमकिन पहाड़, भूड़, राड़ा और रूंध
         </strong>{" "}
-        सहित सभी पहाड़ियों और पूरी पहाड़ियों (निचली और ऊपरी ढलानों सहित) को अरावली के रूप में चिन्हित कर संरक्षित किया जाए।
+        को भी शामिल किया जाए।
       </>,
     ],
   },
   {
     id: 2,
-    title: "शब्दकोश के अर्थ के अनुसार यथार्थवादी मानदंडों के साथ डीम्ड वनों (deemed forests) की पहचान।",
+    title: "यथार्थवादी मानदंडों के साथ डीम्ड वनों (Deemed Forests) की पहचान।",
     paragraphs: [
       <>
-        अरावली राज्यों, विशेषकर हरियाणा और राजस्थान को सुप्रीम कोर्ट के आदेशों के अनुसार सभी गैर-अधिसूचित अरावली क्षेत्रों को{" "}
-        <strong className="font-semibold text-[#181E1A]">डीम्ड वन (deemed forests)</strong> के रूप में चिन्हित करने की प्रक्रिया पूरी करनी होगी।
+        सुप्रीम कोर्ट के आदेशों (
+        <strong className="font-semibold text-[#181E1A]">टी.एन. गोदावर्मन 1996</strong> और{" "}
+        <strong className="font-semibold text-[#181E1A]">लाफार्ज उमियाम 2011</strong>) के अनुसार सभी अरावली राज्यों (विशेषकर हरियाणा और राजस्थान) में डीम्ड वनों की पहचान का कार्य पूरा किया जाए।
       </>,
       <>
-        शुष्क पर्णपाती और उष्णकटिबंधीय कांटेदार अरावली वन प्रकार शायद ही कभी 40% कैनोपी कवर तक पहुँचते हैं। हरियाणा की वर्तमान 40% डीम्ड वन आवरण सीमा बहिष्कार करने वाली है और अरावली के बड़े हिस्से को छोड़ देती है, इसलिए झाड़ी और खुले वनों (
-        <strong className="font-semibold text-[#181E1A]">0 से 40% क्राउन कवर</strong>) सहित सभी अरावली{" "}
-        <strong className="font-semibold text-[#181E1A]">गैर मुमकिन पहाड़</strong> क्षेत्रों को इसमें शामिल करने के लिए इसका विस्तार किया जाना चाहिए।
+        बहिष्कार करने वाली <strong className="font-semibold text-[#181E1A]">40% क्राउन-कवर सीमा</strong> को खारिज करें—हरियाणा के लगभग तीन-चौथाई वनों का आवरण 40% से कम है, जो शुष्क पर्णपाती और कांटेदार वनों की स्वाभाविक प्रकृति है। सभी{" "}
+        <strong className="font-semibold text-[#181E1A]">गैर मुमकिन पहाड़</strong>,{" "}
+        <strong className="font-semibold text-[#181E1A]">झाड़ी वन (0–10%)</strong>,{" "}
+        <strong className="font-semibold text-[#181E1A]">खुले वन (10–40%)</strong>, राजस्थान की{" "}
+        <strong className="font-semibold text-[#181E1A]">कपूर समिति</strong> की सिफारिशों और अकृषित अरावली क्षेत्रों के खाली भू-भागों (blanks) को शामिल किया जाए।
       </>,
     ],
   },
   {
     id: 3,
-    title: "विद्यमान पहचान प्रक्रियाओं का सम्मान व समावेश।",
+    title: "विद्यमान क्षेत्रीय प्रक्रियाओं का सम्मान व समावेश।",
     paragraphs: [
       <>
-        प्रत्येक राज्य और क्षेत्र ने अक्सर न्यायिक निर्णयों के तहत अरावली की पहचान के लिए अपनी प्रक्रिया विकसित की है। उदाहरण के लिए – दिल्ली में सुप्रीम कोर्ट द्वारा अनिवार्य{" "}
-        <strong className="font-semibold text-[#181E1A]">‘morphological ridge’</strong>,{" "}
-        <strong className="font-semibold text-[#181E1A]">अरावली अधिसूचना 1992</strong> व एनसीआर क्षेत्रों में{" "}
-        <strong className="font-semibold text-[#181E1A]">गैर मुमकिन पहाड़</strong> और अन्य राजस्व शब्द, और राजस्थान में भारतीय वन सर्वेक्षण (FSI) द्वारा विकसित तथा सुप्रीम कोर्ट के तहत लागू{" "}
-        <strong className="font-semibold text-[#181E1A]">3 degree approach</strong> शामिल हैं।
+        अदालती निगरानी में विकसित स्थानीय और राज्य-स्तरीय पहचान प्रक्रियाओं को यथावत जारी रखा जाए: दिल्ली का सुप्रीम कोर्ट द्वारा अनिवार्य{" "}
+        <strong className="font-semibold text-[#181E1A]">मॉर्फोलॉजिकल रिज (morphological ridge)</strong>, हरियाणा की{" "}
+        <strong className="font-semibold text-[#181E1A]">1992 अरावली अधिसूचना</strong> व एनसीआर राजस्व शब्द (गैर मुमकिन पहाड़ सहित), और राजस्थान में भारतीय वन सर्वेक्षण (FSI) का{" "}
+        <strong className="font-semibold text-[#181E1A]">3-डिग्री न्यूनतम ढलान दृष्टिकोण</strong>।
       </>,
       <>
-        अरावली की पहचान के इन क्षेत्रीय/स्थानीय तरीकों का, जिन्होंने काफी अच्छा काम किया है (और जिनका कभी-कभी खनन व रियल एस्टेट हितधारकों तथा राज्य सरकारों द्वारा विरोध किया जाता है), संपूर्ण अरावली के लिए किसी भी साझा दृष्टिकोण के अतिरिक्त उपयोग जारी रखा जाना चाहिए; साझा दृष्टिकोण को स्थानीय तरीकों के विकल्प के बजाय उनके पूरक के रूप में उपयोग किया जाना चाहिए।
+        कोई भी साझा ढांचा विद्यमान स्थानीय और न्यायिक सुरक्षाओं का{" "}
+        <strong className="font-semibold text-[#181E1A]">पूरक होना चाहिए, उनका विकल्प कभी नहीं</strong>।
       </>,
     ],
   },
   {
     id: 4,
-    title: "अरावली में रियल एस्टेट पर रोक।",
+    title: "अरावली में रियल एस्टेट पर पूर्ण रोक।",
     introParagraphs: [
       <>
-        अरावली इतनी अनमोल है कि इसे रियल एस्टेट की भेंट नहीं चढ़ाया जा सकता, जो दिल्ली-एनसीआर और जयपुर, उदयपुर तथा अन्य कस्बों के आसपास बढ़ता खतरा है। फरीदाबाद और गुरुग्राम (हरियाणा) में सैकड़ों अवैध फार्महाउस और रिसॉर्ट हैं जिन्हें हटाया जाना आवश्यक है, जबकि उदयपुर और जयपुर की अरावली रियल एस्टेट व रिसॉर्ट परियोजनाओं से भरी पड़ी है। हम पुरजोर सिफारिश करते हैं:
+        अरावली को अनियंत्रित रियल एस्टेट और शहरीकरण की भेंट नहीं चढ़ाया जा सकता—फरीदाबाद व गुरुग्राम में सैकड़ों अवैध फार्महाउस व रिसॉर्ट और जयपुर व उदयपुर के आसपास फैली रियल एस्टेट परियोजनाएं इसका प्रमाण हैं।
       </>,
     ],
     subBullets: [
       <>
-        <strong className="font-semibold text-[#181E1A]">निर्माण प्रतिबंधित करें।</strong> अरावली में व्यावसायिक, औद्योगिक, आवासीय और पर्यटन उन्मुख रियल एस्टेट सहित सभी निर्माणों पर रोक लगाई जाए।
+        <strong className="font-semibold text-[#181E1A]">सभी निर्माण प्रतिबंधित करें:</strong> अरावली में व्यावसायिक, औद्योगिक, आवासीय और पर्यटन संबंधी सभी रियल एस्टेट व निर्माण पर रोक लगे, और अवैध फार्महाउस व रिसॉर्ट हटाए जाएं।
       </>,
       <>
-        <strong className="font-semibold text-[#181E1A]">मास्टर प्लान में अरावली की जोनिंग करें।</strong> अरावली में निर्माण पर इन प्रतिबंधों को दर्शाने के लिए शहरों के मास्टर प्लान में संशोधन किया जाए।
+        <strong className="font-semibold text-[#181E1A]">मास्टर प्लान व क्षेत्रीय योजनाओं में नो-कंस्ट्रक्शन जोन:</strong> शहरों के मास्टर प्लान और ग्रामीण/क्षेत्रीय योजनाओं में अरावली क्षेत्रों को नो-कंस्ट्रक्शन जोन के रूप में दर्ज किया जाए।
       </>,
       <>
-        <strong className="font-semibold text-[#181E1A]">ग्रामीण/बाहरी क्षेत्रों में अरावली की जोनिंग करें।</strong> शहरों के आसपास के क्षेत्र विशेष रूप से जोखिम में हैं – इन क्षेत्रों में अरावली में निर्माण पर प्रतिबंध को मास्टर प्लान या क्षेत्रीय योजनाओं में भी शामिल किया जाए।
-      </>,
-      <>
-        <strong className="font-semibold text-[#181E1A]">
-          एनसीआर क्षेत्रीय योजना 2041 में निर्माण पर 0.5% सीमा बनाए रखें।
-        </strong>{" "}
-        क्षेत्रीय योजना 2021 में{" "}
-        <strong className="font-semibold text-[#181E1A]">प्राकृतिक संरक्षण क्षेत्र (NCZ)</strong> के माध्यम से अरावली में निर्माण पर{" "}
-        <strong className="font-semibold text-[#181E1A]">0.5% सीमा</strong> को एनसीआर प्लानिंग बोर्ड द्वारा अंतिम रूप दी जा रही नई क्षेत्रीय योजना 2041 में यथावत रखा जाए।
-      </>,
-      <>
-        व्यावसायिक रियल एस्टेट व संपत्ति निर्माण पर पूर्ण रोक के साथ, विशेष रूप से कस्बों व शहरों के आसपास, संपूर्ण अरावली श्रृंखला में क्षेत्रीय योजना 2021 और ड्राफ्ट RP2041 की तर्ज पर प्राकृतिक संरक्षण क्षेत्र (NCZ) के माध्यम से{" "}
-        <strong className="font-semibold text-[#181E1A]">0.5% सीमा</strong> लागू की जाए।
+        <strong className="font-semibold text-[#181E1A]">0.5% NCZ सीमा बनाए रखें और पूरे क्षेत्र में लागू करें:</strong> एनसीआर क्षेत्रीय योजना 2021 की{" "}
+        <strong className="font-semibold text-[#181E1A]">0.5% प्राकृतिक संरक्षण क्षेत्र (NCZ)</strong> निर्माण सीमा को{" "}
+        <strong className="font-semibold text-[#181E1A]">एनसीआर क्षेत्रीय योजना 2041</strong> में यथावत रखें, और व्यावसायिक रियल एस्टेट पर पूर्ण रोक के साथ इस 0.5% NCZ सीमा को पूरी अरावली श्रृंखला में लागू करें।
       </>,
     ],
   },
   {
     id: 5,
-    title: "अव्यवस्थित व असुरक्षित खनन के पर्यावरणीय व मानवीय प्रभावों तथा लागतों का आकलन।",
+    title: "अव्यवस्थित खनन के पर्यावरणीय व मानवीय प्रभावों का आकलन।",
     introParagraphs: [
       <>
-        अव्यवस्थित खनन ने अरावली को तबाह कर दिया है, जिसके कारण पिछले 4 दशकों में दिल्ली, हरियाणा और राजस्थान में सुप्रीम कोर्ट को प्रतिबंध लगाने पड़े। खनन का प्रभाव आधिकारिक खनन पट्टा क्षेत्रों से कहीं अधिक है – जिसमें अवैध खनन, मलबा/खनन अपशिष्ट डालना और परित्यक्त व गैर-पुनर्स्थापित खनन-क्षरण क्षेत्र शामिल हैं, और यह आधिकारिक पट्टा क्षेत्र से{" "}
-        <strong className="font-semibold text-[#181E1A]">पांच से दस गुना अधिक</strong> हो सकता है।
-      </>,
-      <>
-        खनन से घरों और स्कूलों में दरारें पड़ती हैं, धूल प्रदूषण, फसल व मवेशी हानि होती है, चराई सीमित होती है, पेयजल व सिंचाई जल की उपलब्धता घटती है और जल प्रदूषण व विस्थापन होता है, और यह भूमि व वनों पर आधारित आजीविका नष्ट कर लोगों को असुरक्षित दिहाड़ी मजदूरी में धकेलता है। सड़कें टूट जाती हैं, डंपर बेकाबू होकर धूल प्रदूषण व दुर्घटनाएं करते हैं।
-      </>,
-      <>
-        खनन के साथ रिश्वत, शराब, दादागीरी और गोली संस्कृति फैलती है और दैनिक जीवन पर प्रतिकूल प्रभाव पड़ता है। खनन से होने वाली तबाही इतनी अधिक है कि अरावली क्षेत्रों के निवासी अपनी पहाड़ियों में खनन के विचार को नकार रहे हैं। यह सैकड़ों सामुदायिक अभियानों, खदानों के खिलाफ कार्यपालिका व अदालत स्तर पर शिकायतों व चुनौतियों तथा अदालतों की स्वतः संज्ञान कार्रवाइयों में झलकता है।
+        अव्यवस्थित खनन ने अरावली को तबाह किया है—अवैध खनन, मलबा डंपिंग और परित्यक्त खदानों के कारण इसका वास्तविक दायरा{" "}
+        <strong className="font-semibold text-[#181E1A]">आधिकारिक पट्टा क्षेत्रों से 5–10 गुना अधिक</strong> है, जिससे सिलिकोसिस, टीबी, अस्थमा, घरों व स्कूलों में दरारें, जल संकट, धूल प्रदूषण, टूटी सड़कें और डंपर दुर्घटनाएं बढ़ी हैं।
       </>,
       <>
         <strong className="font-semibold text-[#181E1A]">
-          आगे किसी भी खनन की अनुमति देने या नवीनीकरण व नए लाइसेंस जारी करने से पहले, हमारी मांग है:
+          किसी भी खनन नवीनीकरण या नए लाइसेंस से पहले अनिवार्य रूप से कराया जाए:
         </strong>
       </>,
     ],
     subBullets: [
       <>
-        खनन क्षेत्रों और खनन प्रभावित क्षेत्रों की सीमा दिखाने के लिए{" "}
-        <strong className="font-semibold text-[#181E1A]">
-          उच्च-रिज़ॉल्यूशन (सब-मीटर) उपग्रह इमेजरी
-        </strong>{" "}
-        के साथ संपूर्ण अरावली का एक बेसलाइन तैयार किया जाए, और इसे सार्वजनिक रूप से सुलभ बनाया जाए।
+        खनन व खनन-प्रभावित क्षेत्रों को दर्शाने वाला सार्वजनिक{" "}
+        <strong className="font-semibold text-[#181E1A]">सब-मीटर उच्च-रिज़ॉल्यूशन उपग्रह बेसलाइन</strong>।
       </>,
       <>
-        इसके बाद 3D में सभी खनन प्रभावित क्षेत्रों की पहचान करने के लिए{" "}
-        <strong className="font-semibold text-[#181E1A]">LiDAR सर्वेक्षण</strong> कराया जाए।
+        सभी खनन-प्रभावित क्षेत्रों के त्रि-आयामी (3D) मानचित्रण हेतु <strong className="font-semibold text-[#181E1A]">3D LiDAR सर्वेक्षण</strong>।
       </>,
       <>
-        <strong className="font-semibold text-[#181E1A]">
-          वैध खनन और अवैध खनन की सटीक सीमा (क्षेत्र व गहराई)
-        </strong>{" "}
-        तथा अवैध रूप से खनन की गई सामग्री की मात्रा (घन मीटर में) की गणना करने के लिए सभी खनन क्षेत्रों का आकलन किया जाए।
+        <strong className="font-semibold text-[#181E1A]">वैध और अवैध खनन क्षेत्र, गहराई और मात्रा (घन मीटर में)</strong> का सटीक आकलन।
       </>,
       <>
-        मानव स्वास्थ्य व बस्तियों, जलभृतों व धाराओं/नदियों, वनावरण, वन्यजीवों, चराई क्षेत्रों आदि के लिए प्रमुख जोखिमों, खतरों व चिंताओं की पहचान करने हेतु खदानों का संचयी सर्वेक्षण और संचयी प्रभाव आकलन किया जाए।
+        मानव स्वास्थ्य, बस्तियों, जलभृतों, नदियों/धाराओं, वनावरण, वन्यजीवों और चरागाहों पर संचयी प्रभाव आकलन।
       </>,
       <>
-        कुछ प्रमुख खदानों के मानव स्वास्थ्य, आजीविका और पर्यावरणीय नुकसान व क्षति पर पूर्व-प्रभाव (ex ante) आकलन किया जाए।
+        <strong className="font-semibold text-[#181E1A]">पूर्व-प्रभाव (ex-ante) और पश्च-प्रभाव (ex-post)</strong> स्वास्थ्य, आजीविका और पर्यावरणीय क्षति आकलन।
       </>,
       <>
-        खनन की मानवीय और पारिस्थितिक लागतों को कम करने के लिए लागू किए जा सकने वाले सुरक्षा मानकों का एक प्रोटोकॉल विकसित किया जाए।
+        मानवीय व पारिस्थितिक क्षति रोकने हेतु लागू करने योग्य सुरक्षा प्रोटोकॉल।
       </>,
       <>
-        जिला अदालतों, उच्च न्यायालयों, एनजीटी और सुप्रीम कोर्ट में लंबित सभी अदालती मामलों की समीक्षा कर उन प्रमुख चिंताओं की पहचान की जाए जिनके लिए समुदायों ने राहत मांगी है – और उनका समाधान किया जाए।
+        समुदायों की शिकायतों के समाधान हेतु{" "}
+        <strong className="font-semibold text-[#181E1A]">जिला अदालतों, उच्च न्यायालयों, एनजीटी और सुप्रीम कोर्ट</strong> में लंबित सभी मामलों की समीक्षा।
       </>,
     ],
   },
   {
     id: 6,
-    title: "लगभग संपूर्ण अरावली को खनन के लिए पूर्णतः प्रतिबंधित (NO GO) क्षेत्र घोषित करना।",
+    title: "लगभग संपूर्ण अरावली को खनन के लिए नो-गो (No-Go) क्षेत्र घोषित करना।",
     introParagraphs: [
       <>
-        वर्तमान खनन पट्टे केवल खनिज उपस्थिति के आधार पर दिए जाते हैं। ये लाइसेंस वन्यजीवों, उनके आवासों, प्रजनन क्षेत्रों, वन्यजीव गलियारों, वनावरण, जलभृतों, धाराओं व नदियों के जलग्रहण, पवित्र उपवनों, तीर्थ स्थलों व अन्य सांस्कृतिक महत्व के स्थलों, और ग्रामीण बस्तियों – घरों, स्कूलों, सड़कों आदि पर प्रभाव को ध्यान में नहीं रखते। संक्षेप में, कोई प्रभावी पर्यावरणीय, सांस्कृतिक, स्वास्थ्य और सामाजिक प्रभाव आकलन व शमन योजना नहीं है। इस संदर्भ में, हम निम्नलिखित सिफारिश करते हैं:
+        एक सख्त पारिस्थितिक व सामाजिक जांच प्रोटोकॉल बनाया जाए जिसके तहत{" "}
+        <strong className="font-semibold text-[#181E1A]">प्रत्येक तहसील में लगभग संपूर्ण अरावली क्षेत्र को खनन के लिए नो-गो जोन घोषित</strong> किया जाए, और निम्नलिखित में से किसी भी कारक की उपस्थिति में खनन पट्टा प्रतिबंधित हो:
       </>,
     ],
-    subLead: (
-      <>
-        कारकों की एक व्यापक सूची विकसित की जाए, जिनमें से किसी के भी मौजूद होने पर वह क्षेत्र खनन के लिए नो-गो माना जाए, जिसमें निम्नलिखित शामिल हैं लेकिन इन्हीं तक सीमित नहीं:
-      </>
-    ),
     subBullets: [
-      <>विशिष्ट प्रजातियों के लिए महत्वपूर्ण वन्यजीव आवास।</>,
-      <>बाघों, तेंदुओं और अन्य जानवरों के लिए वन्यजीव गलियारे।</>,
-      <>महत्वपूर्ण पक्षी आवास।</>,
-      <>प्रवासी पक्षियों के उड़ान मार्ग (flyways)।</>,
-      <>दुर्लभ, संकटग्रस्त या लुप्तप्राय पक्षियों के लिए महत्वपूर्ण प्रजनन क्षेत्र।</>,
       <>
-        सर्दियों और गर्मियों के पक्षियों के लिए मौसमी पक्षी आवास – जैसे शीतकालीन प्रवासियों के लिए जल निकाय व आसपास की पहाड़ियाँ, ग्रीष्मकालीन प्रवासियों के लिए प्राकृतिक वन खंड, और विशेष रूप से दुर्लभ, संकटग्रस्त या लुप्तप्राय पक्षियों के लिए।
+        <strong className="font-semibold text-[#181E1A]">वन्यजीव व जैव विविधता:</strong> महत्वपूर्ण आवास, बाघ व तेंदुआ गलियारे, प्रवासी पक्षियों के मार्ग (flyways), दुर्लभ/संकटग्रस्त पक्षियों के प्रजनन व मौसमी आवास, तितली/कीट/सरीसृप आवास, प्राकृतिक घास के मैदान और{" "}
+        <strong className="font-semibold text-[#181E1A]">15–20 अरावली वन प्रकार/उप-प्रकार</strong>।
       </>,
       <>
-        तितलियों, कीटों, सरीसृपों की अपेक्षाकृत उच्च उपस्थिति वाले अरावली के हिस्से, साथ ही कोई भी दुर्लभ, संकटग्रस्त, लुप्तप्राय या स्थानिक प्रजाति।
+        <strong className="font-semibold text-[#181E1A]">पवित्र व सांस्कृतिक स्थल:</strong> सभी पवित्र उपवन (ओरण/बनी), तीर्थ स्थल और सांस्कृतिक महत्व के क्षेत्र।
       </>,
       <>
-        अच्छी गुणवत्ता वाले वनों के हिस्से और विभिन्न वन प्रकारों के उदाहरण (अरावली में कम से कम{" "}
-        <strong className="font-semibold text-[#181E1A]">15–20 वन प्रकार/उप-प्रकार</strong> हैं)।
+        <strong className="font-semibold text-[#181E1A]">जलभृत, नदियाँ व पेयजल जलग्रहण:</strong> महत्वपूर्ण भूजल पुनर्भरण जलभृत तथा सभी पेयजल जलग्रहण क्षेत्र—जैसे{" "}
+        <strong className="font-semibold text-[#181E1A]">बीसलपुर बांध</strong> को भरने वाली बनास, खारी व डाई नदियाँ और{" "}
+        <strong className="font-semibold text-[#181E1A]">बूचारा बांध</strong> को भरने वाली गिरिजन नदी।
       </>,
       <>
-        अपेक्षाकृत दुर्लभ पौधों की प्रजातियों (पेड़, झाड़ियाँ, जड़ी-बूटियाँ या लताएं) की उपस्थिति और पौधों की उच्च सांद्रता वाले क्षेत्र।
-      </>,
-      <>प्राकृतिक घास के मैदान।</>,
-      <>बड़े और छोटे पवित्र उपवन (ओरण/बनी)।</>,
-      <>महत्वपूर्ण भूजल पुनर्भरण जलभृत क्षेत्र।</>,
-      <>तीर्थ स्थल और सांस्कृतिक महत्व के अन्य स्थल।</>,
-      <>ग्रामीण बस्तियों की उपस्थिति – घर, स्कूल आदि।</>,
-    ],
-    paragraphs: [
-      <>
-        यह जांचने और आकलन करने के लिए एक प्रोटोकॉल विकसित किया जाए कि खनन के लिए प्रस्तावित स्थल को नो-गो क्षेत्र में शामिल किया जाना चाहिए या नहीं।
+        <strong className="font-semibold text-[#181E1A]">तलहटी झीलें व टाइगर रिजर्व बफर:</strong> झीलों का डूब, बफर व जलग्रहण क्षेत्र—जैसे जयपुर का{" "}
+        <strong className="font-semibold text-[#181E1A]">गलता तालाब</strong>,{" "}
+        <strong className="font-semibold text-[#181E1A]">सांभर झील रामसर स्थल</strong> (मेंढा व रूपनगढ़ नदियाँ) और{" "}
+        <strong className="font-semibold text-[#181E1A]">सरिस्का टाइगर रिजर्व बफर जोन</strong>।
       </>,
       <>
-        <strong className="font-semibold text-[#181E1A]">पेयजल जलग्रहण क्षेत्रों को शामिल करें।</strong>{" "}
-        अरावली शहरों, कस्बों और गांवों के लिए सतही जल प्रवाह और भूजल पुनर्भरण का प्राथमिक स्रोत है। उदाहरण के लिए, जयपुर, अजमेर व ब्यावर आदि अरावली जलग्रहणों से पोषित नदियों व तालाबों पर अत्यधिक निर्भर हैं, जैसे{" "}
-        <strong className="font-semibold text-[#181E1A]">बीसलपुर बांध को भरने वाली बनास, खारी और डाई नदियाँ</strong>, तथा नीम का थाना क्षेत्र{" "}
-        <strong className="font-semibold text-[#181E1A]">बूचारा बांध को भरने वाली गिरिजन नदी</strong> पर निर्भर है। दोनों बांधों में जल प्रवाह मुख्य रूप से उनके जलग्रहणों में खनन के कारण घटा है। छोटे कस्बे और गांव भी अपने तालाबों, कुओं और जलभृतों को भरने के लिए स्थानीय जलग्रहणों पर निर्भर हैं। इन पेयजल आपूर्ति जलग्रहणों में खनन धाराओं व जलभृतों को नष्ट करता है।{" "}
-        <strong className="font-semibold text-[#181E1A]">
-          बड़े और छोटे सभी पेयजल जलग्रहण क्षेत्रों की पहचान कर उन्हें खनन के लिए प्रतिबंधित नो-गो जोन में शामिल किया जाना चाहिए।
-        </strong>
+        <strong className="font-semibold text-[#181E1A]">बस्तियों से सुरक्षा दूरी व स्थानीय अधिकार:</strong> घरों व स्कूलों से खनन की न्यूनतम दूरी ~300 मीटर से बढ़ाकर{" "}
+        <strong className="font-semibold text-[#181E1A]">500–1000 मीटर</strong> की जाए; पंचायतों को नो-गो क्षेत्र घोषित करने का अधिकार मिले; और{" "}
+        <strong className="font-semibold text-[#181E1A]">वार्षिक तृतीय-पक्ष ऑडिट</strong> अनिवार्य हो।
       </>,
-      <>
-        <strong className="font-semibold text-[#181E1A]">
-          खनन के कारण अरावली की तलहटी वाली झीलों पर प्रभाव।
-        </strong>{" "}
-        अरावली की तलहटी में कई शहर अपनी जल सुरक्षा के लिए छोटी व बड़ी झीलों पर निर्भर थे। मुख्य रूप से खनन द्वारा धाराओं को अवरुद्ध करने और खनन मलबे के निपटान के कारण जल प्रवाह घटने से इनमें से कई झीलें सूख गई हैं। जैसे जयपुर –{" "}
-        <strong className="font-semibold text-[#181E1A]">गलता तालाब</strong> (ऊपरी 3 पोषक तालाब सूख गए), और{" "}
-        <strong className="font-semibold text-[#181E1A]">सांभर झील रामसर स्थल</strong> में जल प्रवाह घटा है क्योंकि अजीतगढ़ से मेंढा नदी और किशनगढ़ से रूपनगढ़ नदी में प्रवाह कम हो गया है।{" "}
-        <strong className="font-semibold text-[#181E1A]">
-          झील के डूब क्षेत्र, बफर जोन और जलग्रहण क्षेत्र खनन के लिए प्रतिबंधित नो-गो जोन में होने चाहिए।
-        </strong>
-      </>,
-      <>
-        खनन प्रतिबंधों के बावजूद, मौजूदा खनन ने इतनी तबाही मचाई है कि पाइपलाइन में मौजूद खनन पट्टों से नुकसान कितना बढ़ेगा, यह सोचकर ही सिहरन होती है। उदाहरण के लिए, वर्तमान में{" "}
-        <strong className="font-semibold text-[#181E1A]">सरिस्का टाइगर रिजर्व</strong> के बफर जोन तक को खनन से नहीं बख्शा गया है।
-      </>,
-      <>
-        हम निवेदन करते हैं कि खनन के लिए नो-गो क्षेत्रों की पहचान हेतु सभी पारिस्थितिक और पर्यावरणीय कारकों का आकलन किया जाए।
-      </>,
-      <>
-        इसी तरह, मानव बस्तियों – घरों, स्कूलों आदि के पास खनन पट्टे नहीं दिए जाने चाहिए। वर्तमान न्यूनतम दूरी मानदंड (लगभग 300 मीटर) को खनन की तीव्रता के अनुसार{" "}
-        <strong className="font-semibold text-[#181E1A]">500 से 1000 मीटर</strong> तक बढ़ाया जाना चाहिए।
-      </>,
-      <>
-        <strong className="font-semibold text-[#181E1A]">
-          प्रत्येक तहसील में लगभग संपूर्ण अरावली क्षेत्र को खनन के लिए नो-गो जोन घोषित किया जाना चाहिए
-        </strong>
-        , जिससे इस पारिस्थितिक रूप से महत्वपूर्ण अरावली परिदृश्य का संरक्षण सुनिश्चित हो सके।
-      </>,
-      <>
-        शेष बचे कुछ प्रतिशत अरावली क्षेत्र में, पर्यावरणीय लागतों के पूर्ण आकलन के बाद, केवल सख्त पर्यावरणीय व सुरक्षा मानकों के साथ ही खनन लाइसेंस की अनुमति दी जानी चाहिए।
-      </>,
-      <>
-        पंचायतों को यदि वे चाहें तो अपने पंचायत क्षेत्र को नो-गो क्षेत्र घोषित करने की अनुमति दी जानी चाहिए।
-      </>,
-      <>इन सभी मानदंडों और दिशानिर्देशों का वार्षिक त्रि-पक्षीय (3-party) ऑडिट होना चाहिए।</>,
     ],
   },
   {
     id: 7,
-    title: "पेसा (PESA) कानून का क्रियान्वयन।",
+    title: "संचयी पर्यावरणीय प्रभाव आकलन (Cumulative EIA)।",
     paragraphs: [
       <>
-        ग्राम सभाओं और आदिवासी समुदायों को अरावली के वनों, जल स्रोतों, चरागाहों और पवित्र उपवनों के संरक्षण, पुनर्स्थापन और प्रबंधन में भागीदार के रूप में मान्यता दी जानी चाहिए।
-      </>,
-      <>
+        टुकड़ों में पट्टेवार स्वीकृतियों से आगे बढ़कर, किसी भी नए खनन पट्टे की मंजूरी से पहले{" "}
         <strong className="font-semibold text-[#181E1A]">
-          पंचायत (अनुसूचित क्षेत्रों तक विस्तार) (PESA) अधिनियम, 1996
+          जिला या क्षेत्र-व्यापी संचयी पर्यावरणीय प्रभाव आकलन (Cumulative EIA)
         </strong>{" "}
-        और{" "}
-        <strong className="font-semibold text-[#181E1A]">वन अधिकार अधिनियम, 2006</strong> के तहत आवश्यक तथा हाल के सुप्रीम कोर्ट के निर्णय (
-        <strong className="font-semibold text-[#181E1A]">18.11.2026 – बिबोल टोप्पो</strong>) में दोहराए गए अनुसार, संबंधित ग्राम सभा की पूर्व, सूचित सिफारिश या सहमति के बिना{" "}
-        <strong className="font-semibold text-[#181E1A]">पांचवीं अनुसूची (Scheduled 5) क्षेत्रों</strong> में किसी भी खनन या उत्खनन की अनुमति नहीं दी जानी चाहिए।
+        अनिवार्य किया जाए।
       </>,
       <>
-        पांचवीं अनुसूची क्षेत्रों में पंचायतों को यदि वे चाहें तो अपने पंचायत क्षेत्र को खनन के लिए नो-गो क्षेत्र घोषित करने की अनुमति दी जानी चाहिए।
-      </>,
-      <>
-        वन अधिकार अधिनियम, 2006 के तहत{" "}
-        <strong className="font-semibold text-[#181E1A]">सामुदायिक वन अधिकार (CFRs)</strong> को समयबद्ध तरीके से व्यापक रूप से लागू किया जाना चाहिए।
-      </>,
-      <>
-        संरक्षण उपायों का उपयोग समुदायों को बेदखल करने या उनकी पारंपरिक पहुंच व आजीविका को सीमित करने के लिए नहीं किया जाएगा।
+        प्रत्येक संचयी आकलन में{" "}
+        <strong className="font-semibold text-[#181E1A]">मौजूदा और प्रस्तावित दोनों खदानों</strong> के क्षेत्रीय वायु गुणवत्ता, भूजल स्तर, जलग्रहण निरंतरता, वन्यजीव गलियारों और सामुदायिक स्वास्थ्य पर पड़ने वाले संयुक्त प्रभाव का मूल्यांकन होना चाहिए।
       </>,
     ],
   },
   {
     id: 8,
-    title: "डिस्ट्रिक्ट मिनरल फंड ट्रस्ट (DMFT) का ऑडिट और लक्षित उपयोग।",
-    introParagraphs: [
+    title: "वन्यजीव, मवेशी और पशुधन आवागमन मार्ग (Passages)।",
+    paragraphs: [
       <>
-        केंद्र के प्रधानमंत्री खनिज क्षेत्र कल्याण योजना (PMKKKY) दिशानिर्देश (2024) के अनुसार{" "}
-        <strong className="font-semibold text-[#181E1A]">DMFT निधि का कम से कम 70%</strong> उन प्रभावित खनन क्षेत्रों में जाना आवश्यक है जो खनन प्रभावित समुदायों के कल्याण को सीधे प्रभावित करते हैं। राजस्थान ने इसे लागू करने के लिए DMFT 2025 नियम जारी किए हैं। हालांकि, क्षेत्रीय परामर्शों में यह सामने आया है कि निधि का उपयोग वास्तविक खनन प्रभावित गांवों में केंद्रित होने के बजाय बड़े क्षेत्रों में फैला दिया जाता है, और निर्णय लेने की प्रक्रिया केवल जिला स्तर तक ही सीमित है।
-      </>,
-    ],
-    subBullets: [
-      <>
-        <strong className="font-semibold text-[#181E1A]">खनन प्रभावित गांवों को प्राथमिकता।</strong>{" "}
-        जिला खनन निधि का अधिकांश हिस्सा सीधे खनन प्रभावित ढाणियों, गांवों और पंचायतों के लिए आरक्षित किया जाना चाहिए।
+        अरावली के वन्यजीव गलियारों और मौसमी आवागमन मार्गों को बाधित करने वाली रेखीय संरचनाओं—जैसे{" "}
+        <strong className="font-semibold text-[#181E1A]">
+          सड़कें, रेल लाइनें, पाइपलाइन और हाई-टेंशन बिजली लाइनें
+        </strong>
+        —का व्यवस्थित आकलन किया जाए।
       </>,
       <>
-        श्रमिकों और प्रभावित समुदायों की स्वास्थ्य जांच व देखभाल के लिए विशेष प्रावधान किया जाना चाहिए।
-      </>,
-      <>
-        निधि के उपयोग की योजना बनाने और निर्णय लेने में प्रभावित ग्राम सभाओं को शामिल किया जाना चाहिए।
-      </>,
-      <>
-        पांचवीं अनुसूची क्षेत्रों और खनन प्रभावित गांवों में DMFT परियोजनाओं की योजना ग्राम सभा के साथ बनाई जानी चाहिए और उसके द्वारा अनुमोदित होनी चाहिए।
-      </>,
-      <>
-        खनन निधि के उपयोग के वार्षिक वित्तीय और सामाजिक ऑडिट में यह आकलन किया जाना चाहिए कि केंद्र सरकार के मानदंडों के अनुसार व्यापक क्षेत्रों की तुलना में खनन प्रभावित गांवों में कितनी निधि उपयोग की गई।
+        प्रमुख गलियारों पर{" "}
+        <strong className="font-semibold text-[#181E1A]">
+          वन्यजीव अंडरपास और वाहन फ्लाईओवर
+        </strong>{" "}
+        जैसे शमन मार्ग बनाए जाएं, साथ ही तलहटी के पशुपालक और कृषक समुदायों के लिए{" "}
+        <strong className="font-semibold text-[#181E1A]">
+          मवेशियों व पशुधन की मुक्त आवाजाही
+        </strong>{" "}
+        सुरक्षित रखी जाए।
       </>,
     ],
   },
   {
     id: 9,
-    title: "श्रम सुरक्षा मानक और सामाजिक ऑडिट (social audit)।",
-    introParagraphs: [
+    title: "पेसा (PESA) का क्रियान्वयन और सामुदायिक वन अधिकार (CFR)।",
+    paragraphs: [
       <>
-        घरों व स्कूलों में दरारें, धूल प्रदूषण, फसल नुकसान, प्रतिबंधित चराई, पेयजल व सिंचाई जल की कमी व प्रदूषण तथा विस्थापन पैदा करने के साथ-साथ, खनन भूमि व वनों पर आधारित आजीविका को नष्ट कर लोगों को असुरक्षित दिहाड़ी मजदूरी में धकेलता है। खनन द्वारा मिलने वाला श्रम खतरनाक और अल्पकालिक है, तथा{" "}
-        <strong className="font-semibold text-[#181E1A]">सिलिकोसिस, टीबी और अस्थमा</strong> जैसे स्वास्थ्य खतरे मजदूरी के लाभ से कहीं अधिक हैं। अधिक से अधिक मशीनों के आने से नियोजित श्रमिकों की संख्या भी घट रही है।
+        अरावली के वनों, जल स्रोतों, चरागाहों और पवित्र उपवनों के संरक्षण, पुनर्स्थापन और प्रबंधन में{" "}
+        <strong className="font-semibold text-[#181E1A]">ग्राम सभाओं और आदिवासी समुदायों</strong> को भागीदार के रूप में मान्यता दी जाए।
       </>,
       <>
-        <strong className="font-semibold text-[#181E1A]">
-          निजीकृत मुनाफा और सामाजिकृत लागतें।
-        </strong>{" "}
-        खनन एक उच्च-मूल्य गतिविधि है जहाँ भारी मुनाफा खदान संचालकों के पास और किराया/लाभ नौकरशाही-राजनीतिक वर्ग के पास जाता है, जबकि कम मजदूरी, स्वास्थ्य व पर्यावरणीय लागत और जोखिम श्रमिकों व स्थानीय समुदायों को उठाने पड़ते हैं।
+        <strong className="font-semibold text-[#181E1A]">पेसा (PESA) अधिनियम, 1996</strong> और{" "}
+        <strong className="font-semibold text-[#181E1A]">वन अधिकार अधिनियम, 2006</strong> के तहत—जिसे सुप्रीम कोर्ट ने{" "}
+        <strong className="font-semibold text-[#181E1A]">18.11.2026 के बिबोल टोप्पो</strong> निर्णय में भी दोहराया है—संबंधित ग्राम सभा की पूर्व सूचित सहमति के बिना{" "}
+        <strong className="font-semibold text-[#181E1A]">पांचवीं अनुसूची (Schedule 5) क्षेत्रों</strong> में किसी भी खनन या उत्खनन पर रोक लगे।
+      </>,
+      <>
+        पांचवीं अनुसूची पंचायतों को अपने क्षेत्र को नो-गो जोन घोषित करने का अधिकार मिले,{" "}
+        <strong className="font-semibold text-[#181E1A]">सामुदायिक वन अधिकार (CFRs)</strong> समयबद्ध तरीके से लागू हों, और संरक्षण उपायों का उपयोग समुदायों को बेदखल करने या पारंपरिक आजीविका रोकने के लिए कभी न हो।
+      </>,
+    ],
+  },
+  {
+    id: 10,
+    title: "कृषि, किसानों की आजीविका और जल सुरक्षा।",
+    introParagraphs: [
+      <>
+        वैध खेती या पशुपालन पर रोक लगाए बिना, तलहटी की उपजाऊ कृषि भूमि, पारंपरिक सिंचाई और प्राकृतिक जल निकासी को खनन, मलबा डंपिंग और रियल एस्टेट से बचाया जाए।
       </>,
     ],
     subBullets: [
       <>
-        श्रमिकों को जीवन निर्वाह मजदूरी (न्यूनतम से बेहतर), सुरक्षित अनुबंध और सामाजिक सुरक्षा सुनिश्चित की जानी चाहिए।
-      </>,
-      <>सुरक्षा उपकरण और सुरक्षित खनन अभ्यास।</>,
-      <>
-        स्वास्थ्य जांच, स्वास्थ्य सुविधाएं व बीमा कवर, और व्यावसायिक रोगों के लिए मुआवजा।
+        <strong className="font-semibold text-[#181E1A]">स्वतंत्र निगरानी और &lsquo;प्रदूषक भुगतान&rsquo; सिद्धांत:</strong> धूल, मिट्टी, पानी और फसल नुकसान की स्वतंत्र निगरानी कर प्रभावित किसानों को प्रदूषक-भुगतान (polluter-pays) मुआवजा सुनिश्चित हो।
       </>,
       <>
-        अनुपालन की रिपोर्ट के लिए खदानों का अनिवार्य वार्षिक तृतीय-पक्ष सामाजिक ऑडिट होना चाहिए।
+        <strong className="font-semibold text-[#181E1A]">वर्षा आधारित फसलें व देशी चरागाह:</strong> पारंपरिक वर्षा आधारित फसलों (मोटे अनाज/श्री अन्न, दलहन, तिलहन) और देशी चरागाहों को प्रोत्साहन दिया जाए।
+      </>,
+      <>
+        <strong className="font-semibold text-[#181E1A]">औषधीय व वन उपज का सुनिश्चित न्यूनतम मूल्य:</strong> सतत औषधीय और जंगली उपज—जैसे{" "}
+        <strong className="font-semibold text-[#181E1A]">
+          गूगल, अश्वगंधा, एलोवेरा, ईसबगोल, सनाय (सेंना), शतावरी, बेल और आंवला
+        </strong>
+        —के लिए समर्पित वित्तपोषित कार्यक्रम और{" "}
+        <strong className="font-semibold text-[#181E1A]">वार्षिक ग्राम-स्तरीय सार्वजनिक रिपोर्टिंग</strong> के साथ सुनिश्चित न्यूनतम मूल्य व सरकारी खरीद व्यवस्था हो।
+      </>,
+    ],
+  },
+  {
+    id: 11,
+    title: "डिस्ट्रिक्ट मिनरल फंड ट्रस्ट (DMFT) का ऑडिट और लक्षित उपयोग।",
+    introParagraphs: [
+      <>
+        केंद्र के <strong className="font-semibold text-[#181E1A]">PMKKKY (2024)</strong> दिशानिर्देशों और{" "}
+        <strong className="font-semibold text-[#181E1A]">राजस्थान DMFT (2025)</strong> नियमों को सख्ती से लागू किया जाए, जिनमें{" "}
+        <strong className="font-semibold text-[#181E1A]">कम से कम 70% DMFT निधि</strong> सीधे खनन-प्रभावित क्षेत्रों पर खर्च करना अनिवार्य है।
+      </>,
+    ],
+    subBullets: [
+      <>
+        DMFT निधि को पूरे जिले में फैलाने के बजाय सीधे खनन-प्रभावित ढाणियों, गांवों और पंचायतों के लिए आरक्षित किया जाए।
+      </>,
+      <>
+        श्रमिकों और प्रभावित समुदायों की स्वास्थ्य जांच और उपचार का विशेष प्रावधान हो।
+      </>,
+      <>
+        DMFT परियोजनाओं की योजना और स्वीकृति में <strong className="font-semibold text-[#181E1A]">ग्राम सभा की भागीदारी व अनुमोदन</strong> (विशेषकर पांचवीं अनुसूची क्षेत्रों में) अनिवार्य हो।
+      </>,
+      <>
+        प्रभावित गांवों में वास्तविक व्यय के मूल्यांकन हेतु <strong className="font-semibold text-[#181E1A]">वार्षिक वित्तीय और सामाजिक ऑडिट</strong> कराया जाए।
+      </>,
+    ],
+  },
+  {
+    id: 12,
+    title: "श्रम सुरक्षा मानक और सामाजिक ऑडिट (Social Audit)।",
+    introParagraphs: [
+      <>
+        निजीकृत मुनाफे और सामाजिकृत स्वास्थ्य लागतों की व्यवस्था समाप्त हो—जहां खदान संचालक मुनाफा कमाते हैं और श्रमिक व स्थानीय समुदाय{" "}
+        <strong className="font-semibold text-[#181E1A]">सिलिकोसिस, टीबी और अस्थमा</strong> जैसी बीमारियों की कीमत चुकाते हैं।
+      </>,
+    ],
+    subBullets: [
+      <>
+        अस्थायी व स्थायी दोनों श्रमिकों के लिए <strong className="font-semibold text-[#181E1A]">न्यूनतम से बेहतर जीवन-निर्वाह मजदूरी</strong>, सुरक्षित अनुबंध और सामाजिक सुरक्षा सुनिश्चित हो।
+      </>,
+      <>
+        सुरक्षा उपकरण, धूल नियंत्रण और सुरक्षित खनन प्रक्रियाएं अनिवार्य की जाएं।
+      </>,
+      <>
+        नियमित स्वास्थ्य जांच, चिकित्सा सुविधाएं, बीमा कवर और व्यावसायिक रोगों के लिए समयबद्ध मुआवजा प्रदान किया जाए।
+      </>,
+      <>
+        अनुपालन हेतु खदानों का <strong className="font-semibold text-[#181E1A]">अनिवार्य वार्षिक तृतीय-पक्ष सामाजिक ऑडिट</strong> और{" "}
+        <strong className="font-semibold text-[#181E1A]">वैध खदान-से-खरीदार सामग्री ट्रेसबिलिटी</strong> लागू की जाए।
       </>,
     ],
   },
@@ -1431,6 +1441,6 @@ export function getCharterPreamble(lang: Language): PreamblePointItem[] {
   return lang === "hi" ? CHARTER_PREAMBLE_HI : CHARTER_PREAMBLE_EN;
 }
 
-export function getCharterDemands(lang: Language): DemandItemData[] {
-  return lang === "hi" ? CHARTER_DEMANDS_HI : CHARTER_DEMANDS_EN;
+export function getCharterItems(lang: Language): CharterItemData[] {
+  return lang === "hi" ? CHARTER_ITEMS_HI : CHARTER_ITEMS_EN;
 }

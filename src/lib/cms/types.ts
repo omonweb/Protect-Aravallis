@@ -79,22 +79,18 @@ export interface RegionItem {
   order?: number;
 }
 
-export interface CitizenAppealItem {
+export interface PdfDocumentItem {
   id: string;
-  refCode: string;
-  senderName: string;
-  role?: string;
-  city: string;
-  dateLabel: string;
-  shortDate: string;
-  subject: string;
-  excerpt: string;
-  snippet: string;
-  paragraphs: string[];
-  snapshotImageUrl: string;
-  isFeatured: boolean;
-  publishedAt?: string;
+  title: string;
+  coverImageUrl?: string;
+  pdfUrl: string;
+  pdfFileName?: string;
+  displayOrder?: number;
 }
+
+export type OfficialLetterItem = PdfDocumentItem;
+
+export type CitizenAppealItem = PdfDocumentItem;
 
 export interface CitizenVideoItem {
   id: string;
@@ -147,7 +143,7 @@ export interface CampaignPageData {
   siteSettings: SiteSettings;
   partnerNgos: PartnerNgo[];
   regions: RegionItem[];
-  featuredAppeals: CitizenAppealItem[];
+  officialLetters: OfficialLetterItem[];
   allAppeals: CitizenAppealItem[];
   citizenVideos: CitizenVideoItem[];
   featuredVideos?: CitizenVideoItem[];

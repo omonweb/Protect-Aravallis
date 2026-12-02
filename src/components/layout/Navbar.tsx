@@ -18,7 +18,7 @@ export function Navbar({ settings }: NavbarProps = {}) {
   const t = getTranslations(language);
 
   const navLinks = [
-    { label: t.nav.demands, id: "charter" },
+    { label: t.nav.charter, id: "charter" },
     { label: t.nav.appeals, id: "appeals" },
     { label: t.nav.voices, id: "voices" },
     { label: t.nav.participate, id: "participate" },

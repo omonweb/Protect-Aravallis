@@ -45,6 +45,7 @@ describe("CMS client getCampaignPageData Unit Tests", () => {
     fetchMock.mockResolvedValueOnce(null); // siteSettings
     fetchMock.mockResolvedValueOnce([]); // partnerNgos
     fetchMock.mockResolvedValueOnce(null); // regions
+    fetchMock.mockResolvedValueOnce([]); // officialLetters
     fetchMock.mockResolvedValueOnce([]); // citizenAppeals
     fetchMock.mockResolvedValueOnce(null); // citizenVideos
     fetchMock.mockResolvedValueOnce([]); // demoVideos
@@ -56,8 +57,8 @@ describe("CMS client getCampaignPageData Unit Tests", () => {
     expect(data.isMockMode).toBe(false);
     expect(data.partnerNgos).toEqual([]);
     expect(data.regions).toEqual([]);
+    expect(data.officialLetters).toEqual([]);
     expect(data.allAppeals).toEqual([]);
-    expect(data.featuredAppeals).toEqual([]);
     expect(data.citizenVideos).toEqual([]);
     expect(data.featuredVideos).toEqual([]);
     expect(data.archiveVideos).toEqual([]);
@@ -66,12 +67,16 @@ describe("CMS client getCampaignPageData Unit Tests", () => {
     expect(data.siteSettings).toEqual(MOCK_SITE_SETTINGS);
   });
 
-  it("keeps MOCK_SITE_SETTINGS scalar defaults when individual siteSettings fields are blank or null", async () => {
+  it("keeps MOCK_SITE_SETTINGS scalar defaults when fields are blank, but leaves unset social URLs and handles empty in live Sanity", async () => {
     fetchMock.mockResolvedValueOnce({
       campaignTitle: "CUSTOM TITLE",
       heroHeadline: "",
       hpcToEmail: null,
       hpcAppealDraftBody: null,
+      instagramHandle: "",
+      instagramUrl: "",
+      xHandle: null,
+      xUrl: null,
     });
     fetchMock.mockResolvedValue([]);
 
@@ -83,6 +88,88 @@ describe("CMS client getCampaignPageData Unit Tests", () => {
     expect(data.siteSettings.heroHeadline).toBe(MOCK_SITE_SETTINGS.heroHeadline);
     expect(data.siteSettings.hpcToEmail).toBe(MOCK_SITE_SETTINGS.hpcToEmail);
     expect(data.siteSettings.hpcAppealDraftBody).toBe("");
+    expect(data.siteSettings.instagramHandle).toBe("");
+    expect(data.siteSettings.instagramUrl).toBe("");
+    expect(data.siteSettings.xHandle).toBe("");
+    expect(data.siteSettings.xUrl).toBe("");
+  });
+
+  it("maps live instagramHandle, instagramUrl, xHandle, xUrl, simplified officialLetters, and simplified citizenAppeals accurately", async () => {
+    fetchMock.mockResolvedValueOnce({
+      instagramHandle: "protect_aravallis",
+      instagramUrl: "https://instagram.com/protect_aravallis",
+      xHandle: "@protect_aravalli",
+      xUrl: "https://x.com/protect_aravalli",
+    }); // siteSettings
+    fetchMock.mockResolvedValueOnce([]); // partnerNgos
+    fetchMock.mockResolvedValueOnce([]); // regions
+    fetchMock.mockResolvedValueOnce([
+      {
+        id: "letter-live-1",
+        title: "Joint Memorandum to SC HPC (Endorsed by 50+ Organisations)",
+        coverImageUrl: "https://cdn.sanity.io/images/proj/prod/thumb.jpg",
+        pdfUrl: "https://cdn.sanity.io/files/proj/prod/letter-1.pdf",
+        pdfFileName: "joint-memorandum.pdf",
+        displayOrder: 1,
+      },
+    ]); // officialLetters
+    fetchMock.mockResolvedValueOnce([
+      {
+        id: "appeal-pdf-only",
+        title: "Kavita Rao — Protect Nahargarh Foothills",
+        pdfUrl: "https://cdn.sanity.io/files/proj/prod/appeal-201.pdf",
+        pdfFileName: "kavita-rao-appeal.pdf",
+        displayOrder: 1,
+      },
+      {
+        id: "appeal-with-cover",
+        title: "Arjun Mehta — Gurugram Aquifers",
+        coverImageUrl: "https://cdn.sanity.io/images/proj/prod/appeal-img.png",
+        pdfUrl: "https://cdn.sanity.io/files/proj/prod/appeal-202.pdf",
+        displayOrder: 2,
+      },
+    ]); // citizenAppeals
+    fetchMock.mockResolvedValueOnce([]); // citizenVideos
+    fetchMock.mockResolvedValueOnce([]); // demoVideos
+    fetchMock.mockResolvedValueOnce([]); // samplePosters
+
+    const { getCampaignPageData } = await import("../client");
+    const data = await getCampaignPageData();
+
+    expect(data.siteSettings.instagramHandle).toBe("protect_aravallis");
+    expect(data.siteSettings.instagramUrl).toBe("https://instagram.com/protect_aravallis");
+    expect(data.siteSettings.xHandle).toBe("@protect_aravalli");
+    expect(data.siteSettings.xUrl).toBe("https://x.com/protect_aravalli");
+
+    expect(data.officialLetters).toEqual([
+      {
+        id: "letter-live-1",
+        title: "Joint Memorandum to SC HPC (Endorsed by 50+ Organisations)",
+        coverImageUrl: "https://cdn.sanity.io/images/proj/prod/thumb.jpg",
+        pdfUrl: "https://cdn.sanity.io/files/proj/prod/letter-1.pdf",
+        pdfFileName: "joint-memorandum.pdf",
+        displayOrder: 1,
+      },
+    ]);
+
+    expect(data.allAppeals).toEqual([
+      {
+        id: "appeal-pdf-only",
+        title: "Kavita Rao — Protect Nahargarh Foothills",
+        coverImageUrl: undefined,
+        pdfUrl: "https://cdn.sanity.io/files/proj/prod/appeal-201.pdf",
+        pdfFileName: "kavita-rao-appeal.pdf",
+        displayOrder: 1,
+      },
+      {
+        id: "appeal-with-cover",
+        title: "Arjun Mehta — Gurugram Aquifers",
+        coverImageUrl: "https://cdn.sanity.io/images/proj/prod/appeal-img.png",
+        pdfUrl: "https://cdn.sanity.io/files/proj/prod/appeal-202.pdf",
+        pdfFileName: undefined,
+        displayOrder: 2,
+      },
+    ]);
   });
 
   it("returns isMockMode: false and empty collections when Sanity fetch throws while configured", async () => {
@@ -95,6 +182,7 @@ describe("CMS client getCampaignPageData Unit Tests", () => {
     expect(data.isMockMode).toBe(false);
     expect(data.partnerNgos).toEqual([]);
     expect(data.regions).toEqual([]);
+    expect(data.officialLetters).toEqual([]);
     expect(data.allAppeals).toEqual([]);
     expect(data.citizenVideos).toEqual([]);
     expect(data.demoVideos).toEqual([]);

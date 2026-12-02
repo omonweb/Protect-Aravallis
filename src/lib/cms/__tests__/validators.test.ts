@@ -2,10 +2,13 @@ import { describe, it, expect } from "vitest";
 import {
   buildAppealUrls,
   buildGmailComposeUrl,
+  buildPdfDownloadUrl,
   buildWhatsAppUrl,
+  formatSocialHandleLabel,
   formatWhatsAppNumber,
   GMAIL_CLIPBOARD_PLACEHOLDER,
   GMAIL_MAX_ENCODED_BODY_LENGTH,
+  isValidHttpUrl,
   validateVideoAsset,
   filterAndPaginateVideos,
   paginateItems,
@@ -331,6 +334,54 @@ Concerned Citizen`;
       expect(emptyRes.items).toEqual([]);
       expect(emptyRes.total).toBe(0);
       expect(emptyRes.hasMore).toBe(false);
+    });
+  });
+
+  describe("buildPdfDownloadUrl", () => {
+    it("appends ?dl= query param for Sanity CDN URLs and passes through local URLs", () => {
+      expect(
+        buildPdfDownloadUrl(
+          "https://cdn.sanity.io/files/abc/production/letter.pdf",
+          "aravalli-letter.pdf"
+        )
+      ).toBe("https://cdn.sanity.io/files/abc/production/letter.pdf?dl=aravalli-letter.pdf");
+
+      expect(
+        buildPdfDownloadUrl("https://cdn.sanity.io/files/abc/production/letter.pdf")
+      ).toBe("https://cdn.sanity.io/files/abc/production/letter.pdf?dl=");
+
+      expect(buildPdfDownloadUrl("/mock/letters/test.pdf", "test.pdf")).toBe(
+        "/mock/letters/test.pdf"
+      );
+      expect(buildPdfDownloadUrl("")).toBe("");
+      expect(buildPdfDownloadUrl(null)).toBe("");
+    });
+  });
+
+  describe("isValidHttpUrl", () => {
+    it("validates http and https URLs while rejecting empty or unsafe strings", () => {
+      expect(isValidHttpUrl("https://instagram.com/savearavalli")).toBe(true);
+      expect(isValidHttpUrl("http://x.com/savearavalli")).toBe(true);
+      expect(isValidHttpUrl("  https://example.org/test  ")).toBe(true);
+      expect(isValidHttpUrl("")).toBe(false);
+      expect(isValidHttpUrl(null)).toBe(false);
+      expect(isValidHttpUrl("javascript:alert(1)")).toBe(false);
+      expect(isValidHttpUrl("not-a-url")).toBe(false);
+    });
+  });
+
+  describe("formatSocialHandleLabel", () => {
+    it("normalizes non-empty handles to a single leading @ without @@ duplication", () => {
+      expect(formatSocialHandleLabel("savearavalli", "https://instagram.com/savearavalli", "Instagram")).toBe("@savearavalli");
+      expect(formatSocialHandleLabel("@savearavalli", "https://instagram.com/savearavalli", "Instagram")).toBe("@savearavalli");
+      expect(formatSocialHandleLabel("  @@protect_aravalli  ", "https://x.com/protect_aravalli", "X")).toBe("@protect_aravalli");
+    });
+
+    it("extracts profile handle from URL or falls back cleanly when handle is blank", () => {
+      expect(formatSocialHandleLabel("", "https://instagram.com/aravalli_org/", "Instagram")).toBe("@aravalli_org");
+      expect(formatSocialHandleLabel(null, "https://x.com/savearavalli", "X")).toBe("@savearavalli");
+      expect(formatSocialHandleLabel("", "https://instagram.com", "Instagram")).toBe("Instagram");
+      expect(formatSocialHandleLabel("   ", "https://x.com/i/flow/login", "X")).toBe("X");
     });
   });
 });

@@ -4,7 +4,7 @@ import { useState } from "react";
 import { ChevronDown } from "lucide-react";
 import { useLanguage } from "@/lib/i18n/LanguageContext";
 import {
-  getCharterDemands,
+  getCharterItems,
   getCharterPreamble,
   getTranslations,
 } from "@/lib/i18n/translations";
@@ -16,9 +16,9 @@ export function CharterSection() {
   const t = getTranslations(language);
 
   const preamblePoints = getCharterPreamble(language);
-  const demands = getCharterDemands(language);
+  const charterItems = getCharterItems(language);
 
-  const toggleDemand = (id: number) => {
+  const toggleItem = (id: number) => {
     setOpenIds((prev) =>
       prev.includes(id) ? prev.filter((item) => item !== id) : [...prev, id]
     );
@@ -29,6 +29,9 @@ export function CharterSection() {
       <div className="w-full max-w-4xl mx-auto px-4 sm:px-8 py-10 sm:py-14 space-y-8 sm:space-y-10">
         {/* Section Header & Subheading */}
         <div className="space-y-3 border-b border-[#E2DDD3] pb-6">
+          <div className="font-label text-[11px] font-semibold tracking-wider text-[#C2411D] uppercase">
+            {t.charter.eyebrow}
+          </div>
           <h2 className="font-display font-semibold tracking-tight text-[#181E1A] text-3xl sm:text-4xl lg:text-[42px] leading-tight">
             {t.charter.heading}
           </h2>
@@ -92,7 +95,7 @@ export function CharterSection() {
           </ul>
         </div>
 
-        {/* Group Petition Intro */}
+        {/* Group Petition Intro & 12 Charter Accordions */}
         <div className="space-y-4 pt-1">
           <p className="text-sm sm:text-base font-medium text-[#181E1A] leading-relaxed">
             {t.charter.petitionIntro}
@@ -100,21 +103,21 @@ export function CharterSection() {
 
           {/* Individual Accordion Rows (Thin Hairline Dividers, Independent Expansion) */}
           <div className="divide-y divide-[#E2DDD3] border-y border-[#E2DDD3]">
-            {demands.map((demand) => {
-              const isOpen = openIds.includes(demand.id);
+            {charterItems.map((item) => {
+              const isOpen = openIds.includes(item.id);
               return (
-                <div key={demand.id} className="transition-colors">
+                <div key={item.id} className="transition-colors">
                   <button
-                    onClick={() => toggleDemand(demand.id)}
+                    onClick={() => toggleItem(item.id)}
                     className="w-full text-left py-4 sm:py-5 flex items-start sm:items-center justify-between gap-4 group focus:outline-none cursor-pointer"
                     aria-expanded={isOpen}
                   >
                     <div className="flex items-start sm:items-baseline gap-3.5 min-w-0 pr-2">
                       <span className="font-mono text-xs sm:text-sm font-semibold text-[#C2411D] shrink-0 mt-0.5 sm:mt-0 tracking-wider">
-                        {String(demand.id).padStart(2, "0")}
+                        {String(item.id).padStart(2, "0")}
                       </span>
                       <span className="font-display font-medium text-base sm:text-[17px] text-[#181E1A] group-hover:text-[#C2411D] transition-colors leading-snug">
-                        {demand.title}
+                        {item.title}
                       </span>
                     </div>
                     <span
@@ -128,23 +131,23 @@ export function CharterSection() {
 
                   {isOpen && (
                     <div className="pb-5 pt-1 pl-8 sm:pl-9 max-w-prose text-xs sm:text-[14px] text-[#2A2E2B] leading-relaxed space-y-3.5">
-                      {demand.body && <p>{demand.body}</p>}
+                      {item.body && <p>{item.body}</p>}
 
-                      {demand.introParagraphs && demand.introParagraphs.length > 0 && (
+                      {item.introParagraphs && item.introParagraphs.length > 0 && (
                         <div className="space-y-3">
-                          {demand.introParagraphs.map((para, pIdx) => (
+                          {item.introParagraphs.map((para, pIdx) => (
                             <p key={pIdx}>{para}</p>
                           ))}
                         </div>
                       )}
 
-                      {demand.subLead && (
-                        <p className="font-medium text-[#181E1A]">{demand.subLead}</p>
+                      {item.subLead && (
+                        <p className="font-medium text-[#181E1A]">{item.subLead}</p>
                       )}
 
-                      {demand.subBullets && demand.subBullets.length > 0 && (
+                      {item.subBullets && item.subBullets.length > 0 && (
                         <ul className="space-y-2 pl-4 list-disc marker:text-[#C2411D]">
-                          {demand.subBullets.map((bullet, bIdx) => (
+                          {item.subBullets.map((bullet, bIdx) => (
                             <li key={bIdx} className="leading-relaxed">
                               {bullet}
                             </li>
@@ -152,9 +155,9 @@ export function CharterSection() {
                         </ul>
                       )}
 
-                      {demand.paragraphs && demand.paragraphs.length > 0 && (
+                      {item.paragraphs && item.paragraphs.length > 0 && (
                         <div className="space-y-3">
-                          {demand.paragraphs.map((para, pIdx) => (
+                          {item.paragraphs.map((para, pIdx) => (
                             <p key={pIdx}>{para}</p>
                           ))}
                         </div>
