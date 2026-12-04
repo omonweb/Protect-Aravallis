@@ -17,6 +17,7 @@ export function OfficialLetterCard({
   return (
     <PdfDocumentCard
       item={letter}
+      category="official_letter"
       onPreview={onPreview}
       onDownloadNotice={onDownloadNotice}
     />

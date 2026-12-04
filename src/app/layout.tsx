@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { GoogleAnalytics } from "@next/third-parties/google";
 import { Lora, Plus_Jakarta_Sans, Noto_Sans_Devanagari } from "next/font/google";
 import { LanguageProvider } from "@/lib/i18n/LanguageContext";
 import "./globals.css";
@@ -91,6 +92,8 @@ export default function RootLayout({
 }: {
   children: React.ReactNode;
 }) {
+  const gaId = process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID?.trim();
+
   return (
     <html
       lang="en"
@@ -98,6 +101,7 @@ export default function RootLayout({
     >
       <body className="min-h-full flex flex-col bg-[#F4F1EA] text-[#181E1A] overflow-x-clip">
         <LanguageProvider>{children}</LanguageProvider>
+        {gaId ? <GoogleAnalytics gaId={gaId} /> : null}
       </body>
     </html>
   );

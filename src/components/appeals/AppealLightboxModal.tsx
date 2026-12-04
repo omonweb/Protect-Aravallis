@@ -13,6 +13,7 @@ import {
 } from "lucide-react";
 import { PdfDocumentItem } from "@/lib/cms/types";
 import { buildPdfDownloadUrl } from "@/lib/cms/validators";
+import { DocumentPdfCategory, trackCampaignEvent } from "@/lib/analytics";
 import { useLanguage } from "@/lib/i18n/LanguageContext";
 import { getTranslations } from "@/lib/i18n/translations";
 import { buildPdfFilename } from "./PdfDocumentCard";
@@ -20,6 +21,7 @@ import { buildPdfFilename } from "./PdfDocumentCard";
 interface AppealLightboxModalProps {
   items: PdfDocumentItem[];
   activeIndex: number | null;
+  category?: DocumentPdfCategory;
   onChangeIndex: (index: number) => void;
   onClose: () => void;
   onDownloadNotice?: (title: string) => void;
@@ -28,6 +30,7 @@ interface AppealLightboxModalProps {
 export function AppealLightboxModal({
   items,
   activeIndex,
+  category,
   onChangeIndex,
   onClose,
   onDownloadNotice,
@@ -248,6 +251,14 @@ export function AppealLightboxModal({
                 href={pdfUrl}
                 target="_blank"
                 rel="noopener noreferrer"
+                onClick={() => {
+                  if (category) {
+                    trackCampaignEvent("document_pdf_action", {
+                      category,
+                      action: "view",
+                    });
+                  }
+                }}
                 className="inline-flex items-center justify-center gap-2 px-3 py-2.5 bg-[#181E1A] hover:bg-[#C2411D] text-[#F4F1EA] text-xs font-medium transition-colors rounded-lg shadow-xs text-center"
               >
                 <ExternalLink className="w-3.5 h-3.5 shrink-0" />
@@ -258,7 +269,15 @@ export function AppealLightboxModal({
                 download={downloadFilename}
                 target="_blank"
                 rel="noopener noreferrer"
-                onClick={() => onDownloadNotice?.(item.title)}
+                onClick={() => {
+                  if (category) {
+                    trackCampaignEvent("document_pdf_action", {
+                      category,
+                      action: "download",
+                    });
+                  }
+                  onDownloadNotice?.(item.title);
+                }}
                 className="inline-flex items-center justify-center gap-2 px-3 py-2.5 border border-[#E2DDD3] bg-white text-[#181E1A] hover:bg-[#181E1A] hover:text-[#F4F1EA] text-xs font-medium transition-colors rounded-lg shadow-xs text-center"
               >
                 <Download className="w-3.5 h-3.5 shrink-0" />

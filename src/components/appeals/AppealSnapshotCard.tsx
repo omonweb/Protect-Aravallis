@@ -17,6 +17,7 @@ export function AppealSnapshotCard({
   return (
     <PdfDocumentCard
       item={appeal}
+      category="citizen_appeal"
       onPreview={onClick}
       onDownloadNotice={onDownloadNotice}
     />

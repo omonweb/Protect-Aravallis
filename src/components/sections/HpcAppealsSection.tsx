@@ -12,6 +12,7 @@ import {
 } from "lucide-react";
 import { CitizenAppealItem, OfficialLetterItem, SiteSettings } from "@/lib/cms/types";
 import { buildAppealUrls } from "@/lib/cms/validators";
+import { trackCampaignEvent } from "@/lib/analytics";
 import { OfficialLetterCard } from "../appeals/OfficialLetterCard";
 import { AppealSnapshotCard } from "../appeals/AppealSnapshotCard";
 import { AppealLightboxModal } from "../appeals/AppealLightboxModal";
@@ -151,6 +152,7 @@ export function HpcAppealsSection({
     if (typeof navigator !== "undefined" && navigator.clipboard?.writeText) {
       navigator.clipboard.writeText(draftBody).catch(() => {});
     }
+    trackCampaignEvent("appeal_draft_copied", { location: "gmail_cta" });
     window.open(gmailUrl, "_blank", "noopener,noreferrer");
     setGmailBannerVisible(true);
   };
@@ -263,9 +265,14 @@ export function HpcAppealsSection({
               {/* Mobile & Tablet Primary: Open Pre-Filled in Mail App */}
               <a
                 href={mailtoUrl}
-                onClick={() =>
-                  setToastMessage(t.appeals.emailToast(settings.hpcToEmail, settings.hpcCcEmail))
-                }
+                onClick={() => {
+                  trackCampaignEvent("appeal_draft_copied", {
+                    location: "mailto_cta",
+                  });
+                  setToastMessage(
+                    t.appeals.emailToast(settings.hpcToEmail, settings.hpcCcEmail)
+                  );
+                }}
                 className="inline-flex md:hidden w-full py-4 px-5 bg-[#C2411D] hover:bg-[#A63515] text-[#F4F1EA] font-medium text-xs sm:text-[13px] items-center justify-center gap-2.5 transition-colors rounded-lg shadow-xs cursor-pointer"
               >
                 <Mail className="w-4 h-4 shrink-0" />
@@ -276,14 +283,17 @@ export function HpcAppealsSection({
               {/* Secondary Standalone Copy Fallback (All Devices) */}
               <button
                 type="button"
-                onClick={() =>
+                onClick={() => {
+                  trackCampaignEvent("appeal_draft_copied", {
+                    location: "copy_draft_button",
+                  });
                   copyToClipboard(
                     draftBody,
                     "draft",
                     t.appeals.draftCopiedToast,
                     3000
-                  )
-                }
+                  );
+                }}
                 className={`inline-flex w-full py-4 px-5 border font-medium text-xs sm:text-[13px] items-center justify-center gap-2.5 transition-colors rounded-lg shadow-xs cursor-pointer ${
                   copiedKey === "draft"
                     ? "border-[#1C4532] bg-[#1C4532]/10 text-[#1C4532]"
@@ -483,6 +493,9 @@ export function HpcAppealsSection({
       <AppealLightboxModal
         items={previewState?.source === "letters" ? officialLetters : appealsList}
         activeIndex={previewState ? previewState.index : null}
+        category={
+          previewState?.source === "letters" ? "official_letter" : "citizen_appeal"
+        }
         onChangeIndex={(idx) =>
           setPreviewState((curr) => (curr ? { ...curr, index: idx } : null))
         }

@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import { Download, FileText, X } from "lucide-react";
 import { SamplePosterItem } from "@/lib/cms/types";
 import { buildPdfDownloadUrl } from "@/lib/cms/validators";
+import { trackCampaignEvent } from "@/lib/analytics";
 import { ProtestPosterGraphic } from "./ProtestPosterGraphic";
 import { useLanguage } from "@/lib/i18n/LanguageContext";
 import { getTranslations } from "@/lib/i18n/translations";
@@ -66,6 +67,11 @@ export function PosterPreviewModal({
   if (!poster) return null;
 
   const handleDownload = (format: string) => {
+    if (format === "PDF") {
+      trackCampaignEvent("poster_downloaded", {
+        poster_title: poster.title,
+      });
+    }
     onDownloadNotice?.(format, poster.title);
   };
 

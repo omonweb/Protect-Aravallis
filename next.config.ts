@@ -15,12 +15,12 @@ const sharedSecurityHeaders = [
 
 const siteCsp = [
   "default-src 'self'",
-  "script-src 'self' 'unsafe-inline' 'unsafe-eval'",
+  "script-src 'self' 'unsafe-inline' 'unsafe-eval' https://www.googletagmanager.com",
   "style-src 'self' 'unsafe-inline'",
-  "img-src 'self' data: blob: https://cdn.sanity.io https://images.unsplash.com",
+  "img-src 'self' data: blob: https://cdn.sanity.io https://images.unsplash.com https://*.google-analytics.com https://*.googletagmanager.com",
   "media-src 'self' blob: https://cdn.sanity.io",
   "font-src 'self' https://fonts.gstatic.com",
-  "connect-src 'self' https://*.sanity.io https://*.apicdn.sanity.io",
+  "connect-src 'self' https://*.sanity.io https://*.apicdn.sanity.io https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com",
   "frame-ancestors 'none'",
 ].join("; ");
 

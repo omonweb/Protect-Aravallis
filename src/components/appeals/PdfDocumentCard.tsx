@@ -4,11 +4,13 @@ import { useState } from "react";
 import { Download, ExternalLink, FileText } from "lucide-react";
 import { PdfDocumentItem } from "@/lib/cms/types";
 import { buildPdfDownloadUrl } from "@/lib/cms/validators";
+import { DocumentPdfCategory, trackCampaignEvent } from "@/lib/analytics";
 import { useLanguage } from "@/lib/i18n/LanguageContext";
 import { getTranslations } from "@/lib/i18n/translations";
 
 interface PdfDocumentCardProps {
   item: PdfDocumentItem;
+  category?: DocumentPdfCategory;
   onPreview: () => void;
   onDownloadNotice?: (title: string) => void;
 }
@@ -28,6 +30,7 @@ export function buildPdfFilename(item: PdfDocumentItem): string {
 
 export function PdfDocumentCard({
   item,
+  category,
   onPreview,
   onDownloadNotice,
 }: PdfDocumentCardProps) {
@@ -112,6 +115,14 @@ export function PdfDocumentCard({
               href={pdfUrl}
               target="_blank"
               rel="noopener noreferrer"
+              onClick={() => {
+                if (category) {
+                  trackCampaignEvent("document_pdf_action", {
+                    category,
+                    action: "view",
+                  });
+                }
+              }}
               className="inline-flex items-center justify-center gap-1 px-2 py-1.5 bg-[#181E1A] hover:bg-[#C2411D] text-[#F4F1EA] text-[11px] font-medium transition-colors rounded-md shadow-xs text-center"
             >
               <ExternalLink className="w-3 h-3 shrink-0" />
@@ -122,7 +133,15 @@ export function PdfDocumentCard({
               download={downloadFilename}
               target="_blank"
               rel="noopener noreferrer"
-              onClick={() => onDownloadNotice?.(item.title)}
+              onClick={() => {
+                if (category) {
+                  trackCampaignEvent("document_pdf_action", {
+                    category,
+                    action: "download",
+                  });
+                }
+                onDownloadNotice?.(item.title);
+              }}
               className="inline-flex items-center justify-center gap-1 px-2 py-1.5 border border-[#E2DDD3] bg-white text-[#181E1A] hover:bg-[#181E1A] hover:text-[#F4F1EA] text-[11px] font-medium transition-colors rounded-md shadow-xs text-center"
             >
               <Download className="w-3 h-3 shrink-0" />
