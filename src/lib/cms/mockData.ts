@@ -1,6 +1,5 @@
 import {
   CampaignPageData,
-  CitizenAppealItem,
   CitizenVideoItem,
   DemoVideoItem,
   HeroFact,
@@ -9,6 +8,8 @@ import {
   RegionItem,
   SamplePosterItem,
   SiteSettings,
+  SupporterDirectoryData,
+  SupporterRow,
 } from "./types";
 
 export const MOCK_HERO_FACTS: HeroFact[] = [
@@ -55,7 +56,7 @@ export const MOCK_SITE_SETTINGS: SiteSettings = {
   appealsEyebrow: "02 / APPEALS & LETTERS",
   appealsHeading: "Appeals & Letters",
   appealsSubheading:
-    "Send your appeal to the SC-appointed High-Powered Committee (HPC), or read and download published official letters and citizen appeals.",
+    "Send your appeal to the SC-appointed High-Powered Committee (HPC).",
   appealsSnapshotsHeading: "Citizen Appeals",
   appealsSnapshotsSubheading: "Citizen submissions to the HPC.",
   hpcToEmail: "mshpcaravalli@gmail.com",
@@ -86,7 +87,7 @@ export const MOCK_SITE_SETTINGS: SiteSettings = {
     "[Your City, State]",
   ].join("\n"),
   hpcConsentNote:
-    "By keeping appeals@savearavalli.org in CC, you consent to a redacted copy of your appeal (personal email & phone removed) being published below.",
+    "Keeping CC lets us list your Name and City/State in the supporter directory below (email & phone stay private).",
   voicesEyebrow: "03 / CITIZEN VOICES",
   voicesHeading: "Geotagged Public Voices",
   voicesSubheading:
@@ -160,81 +161,43 @@ export const MOCK_OFFICIAL_LETTERS: OfficialLetterItem[] = [
   },
 ];
 
-export const MOCK_CITIZEN_APPEALS: CitizenAppealItem[] = [
-  {
-    id: "appeal-01",
-    title: "Dr. Shalini Deshmukh — Gurugram Aquifers & Low Quartzite Ridges",
-    coverImageUrl: "/mock/appeals/appeal-01.svg",
-    pdfUrl: "/mock/appeals/appeal-01.pdf",
-    pdfFileName: "appeal-01-gurugram-aquifers.pdf",
-    displayOrder: 1,
-  },
-  {
-    id: "appeal-02",
-    title: "Mahendra Singh Rathore — Sariska Buffer & Traditional Johad Catchments",
-    pdfUrl: "/mock/appeals/appeal-02-sariska-johads.pdf",
-    pdfFileName: "appeal-02-sariska-johads.pdf",
-    displayOrder: 2,
-  },
-  {
-    id: "appeal-03",
-    title: "Prof. Arvind Subramanian — Delhi Ridge Continuity & Dust Barrier",
-    coverImageUrl: "/mock/appeals/appeal-03.svg",
-    pdfUrl: "/mock/appeals/appeal-03-delhi-ridge.pdf",
-    pdfFileName: "appeal-03-delhi-ridge.pdf",
-    displayOrder: 3,
-  },
-  {
-    id: "appeal-04",
-    title: "Bhavnaben Solanki — Banaskantha & Sabarkantha Southern Foothills",
-    pdfUrl: "/mock/appeals/appeal-04-banaskantha.pdf",
-    pdfFileName: "appeal-04-banaskantha.pdf",
-    displayOrder: 4,
-  },
-  {
-    id: "appeal-05",
-    title: "Rituja Kulkarni — Nahargarh & Jhalana Foothill Corridors, Jaipur",
-    coverImageUrl: "/mock/appeals/appeal-05.svg",
-    pdfUrl: "/mock/appeals/appeal-05-nahargarh-jhalana.pdf",
-    pdfFileName: "appeal-05-nahargarh-jhalana.pdf",
-    displayOrder: 5,
-  },
-  {
-    id: "appeal-06",
-    title: "Sandeep Hooda — Preserve Mangar Bani & Sacred Groves, Faridabad",
-    pdfUrl: "/mock/appeals/appeal-06-mangar-bani.pdf",
-    pdfFileName: "appeal-06-mangar-bani.pdf",
-    displayOrder: 6,
-  },
-  {
-    id: "appeal-07",
-    title: "Dr. Farhan Qureshi — Respiratory Health & Aravalli Dust Barrier",
-    pdfUrl: "/mock/appeals/appeal-07-ncr-air.pdf",
-    pdfFileName: "appeal-07-ncr-air.pdf",
-    displayOrder: 7,
-  },
-  {
-    id: "appeal-08",
-    title: "Meenakshi Rawat — Udaipur Lake Catchments & Precautionary Principle",
-    pdfUrl: "/mock/appeals/appeal-08-udaipur-lakes.pdf",
-    pdfFileName: "appeal-08-udaipur-lakes.pdf",
-    displayOrder: 8,
-  },
-  {
-    id: "appeal-09",
-    title: "Kishorebhai Patel — Sabarkantha Seasonal Streams & Farm Wells",
-    pdfUrl: "/mock/appeals/appeal-09-sabarkantha.pdf",
-    pdfFileName: "appeal-09-sabarkantha.pdf",
-    displayOrder: 9,
-  },
-  {
-    id: "appeal-10",
-    title: "Nikhil Bhardwaj — Sohna Foothills Ground Report Ahead of Nov 30",
-    pdfUrl: "/mock/appeals/appeal-10-sohna-foothills.pdf",
-    pdfFileName: "appeal-10-sohna-foothills.pdf",
-    displayOrder: 10,
-  },
+const MOCK_SUPPORTER_ROWS: SupporterRow[] = [
+  { id: "supporter-1", name: "Dr. Shalini Deshmukh", location: "Gurugram, Haryana", searchText: "dr. shalini deshmukh gurugram haryana india" },
+  { id: "supporter-2", name: "Mahendra Singh Rathore", location: "Alwar, Rajasthan", searchText: "mahendra singh rathore alwar rajasthan india" },
+  { id: "supporter-3", name: "Prof. Arvind Subramanian", location: "Delhi", searchText: "prof. arvind subramanian delhi india" },
+  { id: "supporter-4", name: "Bhavnaben Solanki", location: "Palanpur, Gujarat", searchText: "bhavnaben solanki palanpur gujarat india" },
+  { id: "supporter-5", name: "Rituja Kulkarni", location: "Jaipur, Rajasthan", searchText: "rituja kulkarni jaipur rajasthan india" },
+  { id: "supporter-6", name: "Sandeep Hooda", location: "Faridabad, Haryana", searchText: "sandeep hooda faridabad haryana india" },
+  { id: "supporter-7", name: "Dr. Farhan Qureshi", location: "Noida, Uttar Pradesh", searchText: "dr. farhan qureshi noida uttar pradesh india" },
+  { id: "supporter-8", name: "Meenakshi Rawat", location: "Udaipur, Rajasthan", searchText: "meenakshi rawat udaipur rajasthan india" },
+  { id: "supporter-9", name: "Kishorebhai Patel", location: "Himmatnagar, Gujarat", searchText: "kishorebhai patel himmatnagar gujarat india" },
+  { id: "supporter-10", name: "Nikhil Bhardwaj", location: "Sohna, Haryana", searchText: "nikhil bhardwaj sohna haryana india" },
+  { id: "supporter-11", name: "Ananya Sharma", location: "Gurugram, Haryana", searchText: "ananya sharma gurugram haryana india" },
+  { id: "supporter-12", name: "Raghavendra Singh", location: "Jaipur, Rajasthan", searchText: "raghavendra singh jaipur rajasthan india" },
+  { id: "supporter-13", name: "Meera Nair", location: "New Delhi, Delhi", searchText: "meera nair new delhi delhi india" },
+  { id: "supporter-14", name: "Devansh Patel", location: "Ahmedabad, Gujarat", searchText: "devansh patel ahmedabad gujarat india" },
+  { id: "supporter-15", name: "Kabir Mehta", location: "Faridabad, Haryana", searchText: "kabir mehta faridabad haryana india" },
+  { id: "supporter-16", name: "Priya Rathore", location: "Udaipur, Rajasthan", searchText: "priya rathore udaipur rajasthan india" },
+  { id: "supporter-17", name: "Siddharth Verma", location: "Delhi", searchText: "siddharth verma delhi india" },
+  { id: "supporter-18", name: "Nandini Choudhary", location: "Ajmer, Rajasthan", searchText: "nandini choudhary ajmer rajasthan india" },
+  { id: "supporter-19", name: "Aarav Deswal", location: "Rewari, Haryana", searchText: "aarav deswal rewari haryana india" },
+  { id: "supporter-20", name: "Hetal Parmar", location: "Ambaji, Gujarat", searchText: "hetal parmar ambaji gujarat india" },
+  { id: "supporter-21", name: "Kavita Shekhawat", location: "Sikar, Rajasthan", searchText: "kavita shekhawat sikar rajasthan india" },
+  { id: "supporter-22", name: "Vikramjit Hooda", location: "Mahendragarh, Haryana", searchText: "vikramjit hooda mahendragarh haryana india" },
+  { id: "supporter-23", name: "Tanya Kapoor", location: "Delhi", searchText: "tanya kapoor delhi india" },
+  { id: "supporter-24", name: "Zoya Qureshi", location: "Mount Abu, Rajasthan", searchText: "zoya qureshi mount abu rajasthan india" },
+  { id: "supporter-25", name: "Rohan Malhotra", location: "London, UK", searchText: "rohan malhotra london greater london uk" },
+  { id: "supporter-26", name: "Aditi Joshi", location: "Pune, Maharashtra", searchText: "aditi joshi pune maharashtra india" },
+  { id: "supporter-27", name: "Pranav Menon", location: "Bengaluru, Karnataka", searchText: "pranav menon bengaluru karnataka india" },
+  { id: "supporter-28", name: "Neha Chatterjee", location: "Singapore", searchText: "neha chatterjee singapore" },
 ];
+
+export const MOCK_SUPPORTER_DIRECTORY: SupporterDirectoryData = {
+  title: "Citizens Supporting the Aravallis",
+  lastUpdatedNote: "Updated November 2026",
+  supporters: MOCK_SUPPORTER_ROWS,
+  totalCount: MOCK_SUPPORTER_ROWS.length,
+};
 
 export const MOCK_CITIZEN_VIDEOS: CitizenVideoItem[] = [
   // 7 Featured Voices
@@ -579,7 +542,7 @@ export const MOCK_CAMPAIGN_PAGE_DATA: CampaignPageData = {
   partnerNgos: MOCK_PARTNER_NGOS,
   regions: MOCK_REGIONS,
   officialLetters: MOCK_OFFICIAL_LETTERS,
-  allAppeals: MOCK_CITIZEN_APPEALS,
+  supporterDirectory: MOCK_SUPPORTER_DIRECTORY,
   citizenVideos: MOCK_CITIZEN_VIDEOS,
   featuredVideos: MOCK_CITIZEN_VIDEOS.filter((v) => v.isFeatured),
   archiveVideos: MOCK_CITIZEN_VIDEOS.filter((v) => !v.isFeatured),

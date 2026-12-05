@@ -34,7 +34,7 @@ export function VoicesGallerySection({
 
   // State
   const [selectedRegionSlug, setSelectedRegionSlug] = useState<string>("all");
-  const [visibleCount, setVisibleCount] = useState<number>(10);
+  const [visibleCount, setVisibleCount] = useState<number>(12);
   const [activeVideo, setActiveVideo] = useState<CitizenVideoItem | null>(null);
 
   // Derived filtered videos
@@ -51,11 +51,11 @@ export function VoicesGallerySection({
 
   const handleSelectRegion = (slug: string) => {
     setSelectedRegionSlug(slug);
-    setVisibleCount(10);
+    setVisibleCount(12);
   };
 
   const handleShowMore = () => {
-    setVisibleCount((prev) => prev + 10);
+    setVisibleCount((prev) => prev + 12);
   };
 
   const scrollToParticipate = () => {
@@ -181,7 +181,7 @@ export function VoicesGallerySection({
             </div>
           </div>
         ) : visibleVideos.length > 0 ? (
-          <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-3 sm:gap-4">
+          <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-6 gap-4">
             {visibleVideos.map((video) => (
               <VideoPreviewCard
                 key={video.id}

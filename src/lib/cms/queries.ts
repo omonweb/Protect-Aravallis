@@ -74,13 +74,10 @@ export const officialLettersQuery = `*[_type == "officialLetter" && defined(pdfF
   displayOrder
 }`;
 
-export const citizenAppealsQuery = `*[_type == "citizenAppeal" && (defined(pdfFile.asset->url) || defined(coverImage.asset->url) || defined(snapshotImage.asset->url) || defined(image.asset->url) || defined(snapshotImageUrl) || defined(imageUrl))] | order(coalesce(displayOrder, 0) asc, _createdAt desc){
-  "id": _id,
-  "title": coalesce(title, subject, senderName),
-  "coverImageUrl": coalesce(coverImage.asset->url, snapshotImage.asset->url, image.asset->url, snapshotImageUrl, imageUrl),
-  "pdfUrl": pdfFile.asset->url,
-  "pdfFileName": pdfFile.asset->originalFilename,
-  displayOrder
+export const supporterDirectoryQuery = `*[_type == "supporterDirectory" && defined(spreadsheetFile.asset->url)] | order(_updatedAt desc)[0]{
+  title,
+  lastUpdatedNote,
+  "spreadsheetUrl": spreadsheetFile.asset->url
 }`;
 
 export const citizenVideosQuery = `*[_type == "citizenVideo" && (defined(videoFile.asset->url) || defined(video.asset->url) || defined(videoUrl))] | order(coalesce(recordedAt, _createdAt) desc){

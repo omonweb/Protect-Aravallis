@@ -1,6 +1,6 @@
+import { cacheLife, cacheTag } from "next/cache";
 import { createClient } from "next-sanity";
 import {
-  citizenAppealsQuery,
   citizenVideosQuery,
   demoVideosQuery,
   officialLettersQuery,
@@ -8,10 +8,11 @@ import {
   regionsQuery,
   samplePostersQuery,
   siteSettingsQuery,
+  supporterDirectoryQuery,
 } from "./queries";
+import { parseSupportersBuffer } from "./parseSupporters";
 import {
   CampaignPageData,
-  CitizenAppealItem,
   CitizenVideoItem,
   DemoVideoItem,
   OfficialLetterItem,
@@ -20,6 +21,7 @@ import {
   RegionItem,
   SamplePosterItem,
   SiteSettings,
+  SupporterDirectoryData,
 } from "./types";
 import {
   MOCK_CAMPAIGN_PAGE_DATA,
@@ -137,6 +139,20 @@ function mergeSiteSettings(rawSettings: Partial<SiteSettings> | null | undefined
   };
 }
 
+const DEFAULT_SUPPORTER_DIRECTORY_TITLE = "Citizens Supporting the Aravallis";
+
+function createEmptySupporterDirectory(
+  title?: string,
+  lastUpdatedNote?: string
+): SupporterDirectoryData {
+  return {
+    title: title?.trim() || DEFAULT_SUPPORTER_DIRECTORY_TITLE,
+    lastUpdatedNote: lastUpdatedNote?.trim() || undefined,
+    supporters: [],
+    totalCount: 0,
+  };
+}
+
 function createEmptyLiveData(siteSettings: SiteSettings = MOCK_SITE_SETTINGS): CampaignPageData {
   return {
     isMockMode: false,
@@ -144,7 +160,7 @@ function createEmptyLiveData(siteSettings: SiteSettings = MOCK_SITE_SETTINGS): C
     partnerNgos: [],
     regions: [],
     officialLetters: [],
-    allAppeals: [],
+    supporterDirectory: createEmptySupporterDirectory(),
     citizenVideos: [],
     featuredVideos: [],
     archiveVideos: [],
@@ -180,6 +196,40 @@ function mapPdfDocuments(
     }));
 }
 
+interface RawSupporterDirectory {
+  title?: string | null;
+  lastUpdatedNote?: string | null;
+  spreadsheetUrl?: string | null;
+}
+
+async function loadSupporterDirectory(
+  spreadsheetUrl: string,
+  title: string,
+  lastUpdatedNote?: string
+): Promise<SupporterDirectoryData> {
+  "use cache";
+  cacheLife("minutes");
+  cacheTag("campaign-data");
+
+  try {
+    const response = await fetch(spreadsheetUrl);
+    if (!response.ok) {
+      throw new Error(`HTTP ${response.status} fetching supporter directory spreadsheet`);
+    }
+    const buffer = await response.arrayBuffer();
+    const parsed = parseSupportersBuffer(buffer);
+    return {
+      title,
+      lastUpdatedNote,
+      supporters: parsed.supporters,
+      totalCount: parsed.totalCount,
+    };
+  } catch (err) {
+    console.warn("Failed to load or parse supporter directory spreadsheet:", err);
+    return createEmptySupporterDirectory(title, lastUpdatedNote);
+  }
+}
+
 export async function getCampaignPageData(): Promise<CampaignPageData> {
   if (isMockModeEnabled() || !sanityClient) {
     return MOCK_CAMPAIGN_PAGE_DATA;
@@ -195,7 +245,7 @@ export async function getCampaignPageData(): Promise<CampaignPageData> {
       rawNgos,
       rawRegions,
       rawLetters,
-      rawAppeals,
+      rawSupporterDirectory,
       rawVideos,
       rawDemos,
       rawPosters,
@@ -208,7 +258,11 @@ export async function getCampaignPageData(): Promise<CampaignPageData> {
       sanityClient.fetch<PartnerNgo[]>(partnerNgosQuery, {}, fetchOptions),
       sanityClient.fetch<RegionItem[]>(regionsQuery, {}, fetchOptions),
       sanityClient.fetch<RawPdfDocument[]>(officialLettersQuery, {}, fetchOptions),
-      sanityClient.fetch<RawPdfDocument[]>(citizenAppealsQuery, {}, fetchOptions),
+      sanityClient.fetch<RawSupporterDirectory | null>(
+        supporterDirectoryQuery,
+        {},
+        fetchOptions
+      ),
       sanityClient.fetch<
         Array<{
           id: string;
@@ -256,18 +310,29 @@ export async function getCampaignPageData(): Promise<CampaignPageData> {
 
     const regions: RegionItem[] = Array.isArray(rawRegions) ? rawRegions : [];
 
-    // Transform Official Letters & Citizen Appeals (simplified 3-field schema)
+    // Transform Official Letters (simplified 3-field schema)
     const officialLetters: OfficialLetterItem[] = mapPdfDocuments(
       rawLetters,
       "letter",
       "Official Letter"
     );
 
-    const allAppeals: CitizenAppealItem[] = mapPdfDocuments(
-      rawAppeals,
-      "appeal",
-      "Citizen Appeal"
-    );
+    const supporterDirectoryTitle =
+      rawSupporterDirectory?.title?.trim() || DEFAULT_SUPPORTER_DIRECTORY_TITLE;
+    const supporterDirectoryLastUpdatedNote =
+      rawSupporterDirectory?.lastUpdatedNote?.trim() || undefined;
+    const supporterDirectoryUrl = rawSupporterDirectory?.spreadsheetUrl?.trim();
+
+    const supporterDirectory = supporterDirectoryUrl
+      ? await loadSupporterDirectory(
+          supporterDirectoryUrl,
+          supporterDirectoryTitle,
+          supporterDirectoryLastUpdatedNote
+        )
+      : createEmptySupporterDirectory(
+          supporterDirectoryTitle,
+          supporterDirectoryLastUpdatedNote
+        );
 
     // Transform Videos - Preserve newest-first order from GROQ
     const citizenVideos: CitizenVideoItem[] = Array.isArray(rawVideos)
@@ -338,7 +403,7 @@ export async function getCampaignPageData(): Promise<CampaignPageData> {
       partnerNgos,
       regions,
       officialLetters,
-      allAppeals,
+      supporterDirectory,
       citizenVideos,
       featuredVideos:
         featuredVideos.length > 0 ? featuredVideos : citizenVideos.slice(0, 7),

@@ -85,22 +85,15 @@ export function Navbar({ settings }: NavbarProps = {}) {
             ))}
           </nav>
 
-          {/* Desktop Dual CTAs & Language Switcher */}
-          <div className="hidden lg:flex items-center gap-2 xl:gap-2.5 shrink-0">
+          {/* Desktop Single CTA & Language Switcher */}
+          <div className="hidden lg:flex items-center gap-2.5 shrink-0">
             <LanguageToggle />
             <button
               onClick={() => scrollToSection("appeals")}
-              className="lg:px-3 xl:px-4 py-2 bg-[#C2411D] hover:bg-[#A63515] text-[#F4F1EA] text-xs font-medium inline-flex items-center gap-1.5 transition-colors rounded-lg whitespace-nowrap shrink-0 shadow-xs cursor-pointer"
+              className="lg:px-3.5 xl:px-4 py-2 bg-[#C2411D] hover:bg-[#A63515] text-[#F4F1EA] text-xs font-medium inline-flex items-center gap-1.5 transition-colors rounded-lg whitespace-nowrap shrink-0 shadow-xs cursor-pointer"
             >
               <Mail className="w-3.5 h-3.5 shrink-0" />
               <span>{isHindi ? t.nav.sendAppeal : (settings?.navbarAppealCtaLabel?.trim() || t.nav.sendAppeal)}</span>
-            </button>
-            <button
-              onClick={() => scrollToSection("participate")}
-              className="lg:px-3 xl:px-4 py-2 bg-[#1C4532] hover:bg-[#143324] text-[#F4F1EA] text-xs font-medium inline-flex items-center gap-1.5 transition-colors rounded-lg whitespace-nowrap shrink-0 shadow-xs cursor-pointer"
-            >
-              <MessageCircle className="w-3.5 h-3.5 shrink-0" />
-              <span>{isHindi ? t.nav.sendClip : (settings?.navbarClipCtaLabel?.trim() || t.nav.sendClip)}</span>
             </button>
           </div>
 

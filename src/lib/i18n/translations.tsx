@@ -70,13 +70,13 @@ export interface TranslationDictionary {
     prefillDesc: string;
     gmailCopiedBanner: string;
     desktopHelperNote: string;
-    senderNoteTitle: string;
-    senderNoteDesc: string;
     previewDraft: string;
     hideDraft: string;
     copyFullDraft: string;
     copiedToClipboard: string;
     draftCopiedToast: string;
+    signatureReminderNote: string;
+    draftCopiedReminder: string;
     subjectLabel: string;
     consentNote: string;
     officialLettersHeading: string;
@@ -94,6 +94,22 @@ export interface TranslationDictionary {
     noSnapshotsTitle: string;
     noSnapshotsDesc: string;
     noPublishedNote: string;
+  };
+  supporters: {
+    defaultTitle: string;
+    subheading: string;
+    countBadge: (count: number) => string;
+    searchPlaceholder: string;
+    searchAriaLabel: string;
+    clearSearch: string;
+    colName: string;
+    colLocation: string;
+    emptyNoData: string;
+    emptyNoMatches: (query: string) => string;
+    previousPage: string;
+    nextPage: string;
+    pageIndicator: (page: number, totalPages: number) => string;
+    showingRange: (start: number, end: number, total: number) => string;
   };
   voices: {
     heading: string;
@@ -229,8 +245,8 @@ export const TRANSLATIONS: Record<Language, TranslationDictionary> = {
       taglineStrip:
         "अरावली है तो हम हैं · Aravalli Hai to Ham Hai — We are because they are. We owe our existence to the Aravallis.",
       preambleLead: "Whereas the Aravallis:",
-      showAllPoints: (total: number) => `Show all ${total} points`,
-      showFewerPoints: "Show fewer points",
+      showAllPoints: (total: number) => `Read all ${total} points`,
+      showFewerPoints: "Show fewer",
       petitionIntro:
         "We, concerned citizens, communities, and civic organisations across Delhi, Haryana, Rajasthan, Gujarat, and outliers in UP and MP, place before the SC-Appointed High-Powered Committee for the Aravalli Hills the following 12 non-negotiable requirements:",
       closingSignoff:
@@ -239,7 +255,7 @@ export const TRANSLATIONS: Record<Language, TranslationDictionary> = {
     appeals: {
       heading: "Appeals & Letters",
       subheading:
-        "Send your appeal to the SC-appointed High-Powered Committee (HPC), or read and download published official letters and citizen appeals.",
+        "Send your appeal to the SC-appointed High-Powered Committee (HPC).",
       toHpcLabel: "TO · HIGH-POWERED COMMITTEE (HPC)",
       ccAravalliLabel: "CC · SAVE ARAVALLI",
       keepInCc: "KEEP IN CC",
@@ -258,25 +274,27 @@ export const TRANSLATIONS: Record<Language, TranslationDictionary> = {
       gmailCopiedBanner:
         "Full appeal copied to your clipboard. In the Gmail tab that just opened, click the message area, press Ctrl+V (or Cmd+V on Mac) to paste, and hit Send.",
       desktopHelperNote:
-        "To prevent Gmail from blocking long drafts, clicking above copies the full text automatically—just paste it into the email.",
-      senderNoteTitle: "Sender account note:",
-      senderNoteDesc:
-        "Gmail uses whichever Google account is currently active in your browser as the sender (From). If you wish to send from another address, you can switch accounts directly within Gmail before sending.",
+        "Appeal text copies automatically, just press Ctrl+V in Gmail to paste.",
       previewDraft: "Preview Draft Letter",
       hideDraft: "Hide Draft Letter",
       copyFullDraft: "Copy Full Appeal Text",
       copiedToClipboard: "Copied to Clipboard",
-      draftCopiedToast: "Full appeal text copied to clipboard",
+      draftCopiedToast:
+        "Draft copied — before sending, add your Name, City, and State/Country.",
+      signatureReminderNote:
+        "Before sending, add your Name, City, and State/Country.",
+      draftCopiedReminder:
+        "Draft copied — before sending, remember to add your Name, City, and State/Country.",
       subjectLabel: "Subject:",
       consentNote:
-        "By keeping appeals@savearavalli.org in CC, you consent to a redacted copy of your appeal (personal email & phone removed) being published below.",
+        "Keeping CC lets us list your Name and City/State in the supporter directory below (email & phone stay private).",
       officialLettersHeading: "Official Letters",
       officialLettersSubheading: "Official submissions to the HPC.",
       officialLettersCount: (count: number) =>
         `${count} official ${count === 1 ? "letter" : "letters"} published`,
       noOfficialLettersTitle: "No Official Letters Published Yet",
-      viewPdf: "View PDF",
-      savePdf: "Save PDF",
+      viewPdf: "View",
+      savePdf: "Save",
       pdfDocumentLabel: "PDF Document",
       inspectSnapshot: "Inspect",
       snapshotsHeading: "Citizen Appeals",
@@ -288,6 +306,24 @@ export const TRANSLATIONS: Record<Language, TranslationDictionary> = {
       noSnapshotsDesc:
         "Send your appeal to the HPC with us in CC to have your redacted submission published.",
       noPublishedNote: "Submitted citizen appeals will appear here once published.",
+    },
+    supporters: {
+      defaultTitle: "Citizens Supporting the Aravallis",
+      subheading: "Public directory of citizens standing together for the Aravallis.",
+      countBadge: (count: number) => `${count} ${count === 1 ? "Supporter" : "Supporters"}`,
+      searchPlaceholder: "Search name or location...",
+      searchAriaLabel: "Search supporters directory",
+      clearSearch: "Clear search",
+      colName: "Name",
+      colLocation: "Location",
+      emptyNoData: "Supporters directory will appear here once published.",
+      emptyNoMatches: (query: string) => `No supporters found matching "${query}".`,
+      previousPage: "Previous",
+      nextPage: "Next",
+      pageIndicator: (page: number, totalPages: number) =>
+        `Page ${page} of ${totalPages}`,
+      showingRange: (start: number, end: number, total: number) =>
+        `Showing ${start}–${end} of ${total}`,
     },
     voices: {
       heading: "Geotagged Public Voices",
@@ -434,8 +470,8 @@ export const TRANSLATIONS: Record<Language, TranslationDictionary> = {
       taglineStrip:
         "अरावली है तो हम हैं · Aravalli Hai to Ham Hai — हम हैं क्योंकि वे हैं। हमारा अस्तित्व अरावली की देन है।",
       preambleLead: "चूँकि अरावली:",
-      showAllPoints: (total: number) => `सभी ${total} बिंदु देखें`,
-      showFewerPoints: "कम बिंदु दिखाएं",
+      showAllPoints: (total: number) => `सभी ${total} बिंदु पढ़ें`,
+      showFewerPoints: "कम दिखाएं",
       petitionIntro:
         "हम, दिल्ली, हरियाणा, राजस्थान, गुजरात तथा यूपी व एमपी के अरावली क्षेत्रों के चिंतित नागरिक, समुदाय और नागरिक संगठन, सुप्रीम कोर्ट द्वारा नियुक्त उच्चाधिकार प्राप्त समिति (HPC) के समक्ष निम्नलिखित 12 गैर-समझौता आवश्यकताएं प्रस्तुत करते हैं:",
       closingSignoff:
@@ -444,7 +480,7 @@ export const TRANSLATIONS: Record<Language, TranslationDictionary> = {
     appeals: {
       heading: "अपीलें और पत्र",
       subheading:
-        "सुप्रीम कोर्ट द्वारा नियुक्त उच्चाधिकार प्राप्त समिति (HPC) को अपनी अपील भेजें, या प्रकाशित आधिकारिक पत्र और नागरिक अपीलें पढ़ें व डाउनलोड करें।",
+        "सुप्रीम कोर्ट द्वारा नियुक्त उच्चाधिकार प्राप्त समिति (HPC) को अपनी अपील भेजें।",
       toHpcLabel: "प्रति · उच्चाधिकार प्राप्त समिति (HPC)",
       ccAravalliLabel: "प्रतिलिपि (CC) · अरावली बचाओ",
       keepInCc: "CC में अवश्य रखें",
@@ -463,24 +499,26 @@ export const TRANSLATIONS: Record<Language, TranslationDictionary> = {
       gmailCopiedBanner:
         "पूरी अपील आपके क्लिपबोर्ड पर कॉपी हो गई है। अभी खुले जीमेल टैब में संदेश क्षेत्र पर क्लिक करें, पेस्ट करने के लिए Ctrl+V (या Mac पर Cmd+V) दबाएं, और Send पर क्लिक करें।",
       desktopHelperNote:
-        "जीमेल को लंबे ड्राफ्ट ब्लॉक करने से रोकने के लिए, ऊपर क्लिक करने से पूरा टेक्स्ट स्वतः कॉपी हो जाता है—बस इसे ईमेल में पेस्ट करें।",
-      senderNoteTitle: "भेजने वाले खाते की जानकारी:",
-      senderNoteDesc:
-        "जीमेल आपके ब्राउज़र में सक्रिय गूगल खाते को प्रेषक (From) के रूप में उपयोग करता है। यदि आप किसी अन्य पते से भेजना चाहते हैं, तो भेजने से पहले जीमेल में खाता बदल सकते हैं।",
+        "अपील का टेक्स्ट अपने आप कॉपी हो जाता है, बस Gmail में पेस्ट करने के लिए Ctrl+V दबाएँ।",
       previewDraft: "ड्राफ्ट पत्र देखें",
       hideDraft: "ड्राफ्ट पत्र छिपाएं",
       copyFullDraft: "पूरा अपील टेक्स्ट कॉपी करें",
       copiedToClipboard: "क्लिपबोर्ड पर कॉपी हो गया",
-      draftCopiedToast: "पूरा अपील टेक्स्ट क्लिपबोर्ड पर कॉपी हो गया",
+      draftCopiedToast:
+        "ड्राफ्ट कॉपी हो गया — भेजने से पहले अपना नाम, शहर और राज्य/देश जोड़ना न भूलें।",
+      signatureReminderNote:
+        "भेजने से पहले अपना नाम, शहर और राज्य/देश जोड़ना न भूलें।",
+      draftCopiedReminder:
+        "ड्राफ्ट कॉपी हो गया — भेजने से पहले अपना नाम, शहर और राज्य/देश जोड़ना न भूलें।",
       subjectLabel: "विषय:",
       consentNote:
-        "appeals@savearavalli.org को CC में रखकर, आप अपनी अपील की संपादित प्रति (व्यक्तिगत फोन व ईमेल हटाकर) नीचे प्रकाशित करने की सहमति देते हैं।",
+        "CC रखने से आपका नाम और शहर/राज्य नीचे समर्थक सूची में दिखाया जा सकेगा (ईमेल और फ़ोन निजी रहेंगे)।",
       officialLettersHeading: "आधिकारिक पत्र",
       officialLettersSubheading: "एचपीसी को आधिकारिक पत्र।",
       officialLettersCount: (count: number) => `${count} आधिकारिक पत्र प्रकाशित`,
       noOfficialLettersTitle: "अभी तक कोई आधिकारिक पत्र प्रकाशित नहीं हुआ है",
-      viewPdf: "PDF देखें",
-      savePdf: "PDF सहेजें",
+      viewPdf: "देखें",
+      savePdf: "सेव",
       pdfDocumentLabel: "PDF दस्तावेज",
       inspectSnapshot: "बड़ा करें",
       snapshotsHeading: "नागरिक अपीलें",
@@ -492,6 +530,24 @@ export const TRANSLATIONS: Record<Language, TranslationDictionary> = {
       noSnapshotsDesc:
         "अपनी अपील HPC को हमें CC में रखकर भेजें ताकि आपकी संपादित अपील प्रकाशित हो सके।",
       noPublishedNote: "प्रस्तुत नागरिक अपीलें प्रकाशित होने के बाद यहाँ दिखाई देंगी।",
+    },
+    supporters: {
+      defaultTitle: "अरावली का समर्थन करने वाले नागरिक",
+      subheading: "अरावली के संरक्षण के लिए एकजुट नागरिकों की सार्वजनिक सूची।",
+      countBadge: (count: number) => `${count} समर्थक`,
+      searchPlaceholder: "नाम या स्थान खोजें...",
+      searchAriaLabel: "समर्थक सूची खोजें",
+      clearSearch: "खोज साफ़ करें",
+      colName: "नाम",
+      colLocation: "स्थान",
+      emptyNoData: "समर्थकों की सूची प्रकाशित होने के बाद यहाँ दिखाई देगी।",
+      emptyNoMatches: (query: string) => `"${query}" से मेल खाने वाला कोई समर्थक नहीं मिला।`,
+      previousPage: "पिछला",
+      nextPage: "अगला",
+      pageIndicator: (page: number, totalPages: number) =>
+        `पृष्ठ ${page} / ${totalPages}`,
+      showingRange: (start: number, end: number, total: number) =>
+        `${total} में से ${start}–${end}`,
     },
     voices: {
       heading: "जियोटैग्ड नागरिक आवाजें",
@@ -592,14 +648,14 @@ export const CHARTER_PREAMBLE_EN: PreamblePointItem[] = [
   {
     content: (
       <>
-        have always been a part of who we are, our home, the land of our ancestors, and our eternal guardians.
+        Have always been a part of who we are, our home, the land of our ancestors, and our eternal guardians.
       </>
     ),
   },
   {
     content: (
       <>
-        are the lifeline for communities and are home to{" "}
+        Are the lifeline for communities and are home to{" "}
         <strong className="font-semibold text-[#181E1A]">thousands of species</strong>{" "}
         of plants, animals, birds, insects, and reptiles that have co-evolved over millions of years.
       </>
@@ -608,7 +664,7 @@ export const CHARTER_PREAMBLE_EN: PreamblePointItem[] = [
   {
     content: (
       <>
-        form a living biosphere that is home to{" "}
+        Form a living biosphere that is home to{" "}
         <strong className="font-semibold text-[#181E1A]">thousands of foothill communities</strong>{" "}
         who depend on them for physical, economic, and spiritual sustenance.
       </>
@@ -617,14 +673,14 @@ export const CHARTER_PREAMBLE_EN: PreamblePointItem[] = [
   {
     content: (
       <>
-        have witnessed the evolution of a diversity of cultures and belief systems including music, food, attire, languages, herbal medicine, and local wisdom.
+        Have witnessed the evolution of a diversity of cultures and belief systems including music, food, attire, languages, herbal medicine, and local wisdom.
       </>
     ),
   },
   {
     content: (
       <>
-        shield{" "}
+        Shield{" "}
         <strong className="font-semibold text-[#181E1A]">
           East Rajasthan, Delhi NCR, and the Indo-Gangetic plain from hot desert winds and desertification
         </strong>
@@ -635,7 +691,7 @@ export const CHARTER_PREAMBLE_EN: PreamblePointItem[] = [
   {
     content: (
       <>
-        host{" "}
+        Host{" "}
         <strong className="font-semibold text-[#181E1A]">15–20 dry deciduous and thorn forest types and sub-types</strong>{" "}
         across notified and deemed forests—even where crown cover is naturally below 40%.
       </>
@@ -644,7 +700,7 @@ export const CHARTER_PREAMBLE_EN: PreamblePointItem[] = [
   {
     content: (
       <>
-        provide critical{" "}
+        Provide critical{" "}
         <strong className="font-semibold text-[#181E1A]">ecosystem services</strong>{" "}
         — aquifer recharge, sustaining rivers, streams, foothill lakes (such as Galta Talab and Sambhar Lake), sacred groves, desertification control, grazing, fodder, and agriculture.
       </>
@@ -653,7 +709,7 @@ export const CHARTER_PREAMBLE_EN: PreamblePointItem[] = [
   {
     content: (
       <>
-        include{" "}
+        Include{" "}
         <strong className="font-semibold text-[#181E1A]">
           critical drinking water and irrigation catchments
         </strong>{" "}
@@ -664,7 +720,7 @@ export const CHARTER_PREAMBLE_EN: PreamblePointItem[] = [
   {
     content: (
       <>
-        are in an existential crisis from haphazard mining (whose footprint is{" "}
+        Are in an existential crisis from haphazard mining (whose footprint is{" "}
         <strong className="font-semibold text-[#181E1A]">5–10 times beyond official lease areas</strong>
         ), causing silicosis, TB, asthma, cracked homes and schools, water depletion, dust, and broken roads.
       </>
@@ -673,7 +729,7 @@ export const CHARTER_PREAMBLE_EN: PreamblePointItem[] = [
   {
     content: (
       <>
-        face severe encroachment from{" "}
+        Face severe encroachment from{" "}
         <strong className="font-semibold text-[#181E1A]">
           unchecked real estate and urbanization
         </strong>{" "}
@@ -684,7 +740,7 @@ export const CHARTER_PREAMBLE_EN: PreamblePointItem[] = [
   {
     content: (
       <>
-        suffer from{" "}
+        Suffer from{" "}
         <strong className="font-semibold text-[#181E1A]">undemocratic governance</strong>{" "}
         at the expense of citizens, including violations of Gram Sabha consent in{" "}
         <strong className="font-semibold text-[#181E1A]">Schedule 5 areas</strong>.
@@ -694,7 +750,7 @@ export const CHARTER_PREAMBLE_EN: PreamblePointItem[] = [
   {
     content: (
       <>
-        span{" "}
+        Span{" "}
         <strong className="font-semibold text-[#181E1A]">over 64 districts</strong>{" "}
         across Delhi, Haryana, Rajasthan, and Gujarat, with outliers in UP and MP.
       </>
@@ -703,7 +759,7 @@ export const CHARTER_PREAMBLE_EN: PreamblePointItem[] = [
   {
     content: (
       <>
-        include{" "}
+        Include{" "}
         <strong className="font-semibold text-[#181E1A]">
           lakhs of low hills under 30m (100 ft)
         </strong>{" "}
@@ -714,7 +770,7 @@ export const CHARTER_PREAMBLE_EN: PreamblePointItem[] = [
   {
     content: (
       <>
-        also include{" "}
+        Also include{" "}
         <strong className="font-semibold text-[#181E1A]">
           thousands of hills between 30m and 100m
         </strong>{" "}

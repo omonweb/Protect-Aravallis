@@ -92,6 +92,23 @@ export type OfficialLetterItem = PdfDocumentItem;
 
 export type CitizenAppealItem = PdfDocumentItem;
 
+export interface SupporterRow {
+  id: string;
+  name: string;
+  location: string;
+  searchText: string;
+}
+
+export interface ParsedSupportersResult {
+  supporters: SupporterRow[];
+  totalCount: number;
+}
+
+export interface SupporterDirectoryData extends ParsedSupportersResult {
+  title: string;
+  lastUpdatedNote?: string;
+}
+
 export interface CitizenVideoItem {
   id: string;
   contributorName: string;
@@ -144,7 +161,7 @@ export interface CampaignPageData {
   partnerNgos: PartnerNgo[];
   regions: RegionItem[];
   officialLetters: OfficialLetterItem[];
-  allAppeals: CitizenAppealItem[];
+  supporterDirectory: SupporterDirectoryData;
   citizenVideos: CitizenVideoItem[];
   featuredVideos?: CitizenVideoItem[];
   archiveVideos?: CitizenVideoItem[];

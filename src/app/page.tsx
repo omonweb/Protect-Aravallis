@@ -31,7 +31,7 @@ export default async function HomePage() {
         <HpcAppealsSection
           settings={data.siteSettings}
           officialLetters={data.officialLetters}
-          allAppeals={data.allAppeals}
+          supporterDirectory={data.supporterDirectory}
         />
 
         {/* Citizen Voices */}

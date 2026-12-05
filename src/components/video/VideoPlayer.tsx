@@ -142,7 +142,7 @@ export function VideoPlayer({
           onTimeUpdate?.(target.currentTime, target.duration || 10);
         }}
         onEnded={onEnded}
-        className={`w-full h-full object-cover object-center ${className}`}
+        className={`w-full h-full object-contain object-center ${className}`}
       />
     );
   }

@@ -78,9 +78,9 @@ export function VideoPreviewCard({
         isDemo ? (video as DemoVideoItem).title : (video as CitizenVideoItem).contributorName
       }`}
     >
-      {/* 9:16 Frame */}
+      {/* 3:4 Frame (Matches Sample Poster Card Standard) */}
       <div
-        className="relative w-full aspect-[9/16] overflow-hidden bg-[#181E1A] border border-[#E2DDD3] rounded-lg shadow-xs"
+        className="relative w-full aspect-[3/4] overflow-hidden bg-[#181E1A] border border-[#E2DDD3] rounded-lg shadow-xs"
         style={{
           background: `linear-gradient(180deg, ${video.fallbackTone[0]} 0%, ${video.fallbackTone[1]} 100%)`,
         }}
@@ -178,11 +178,11 @@ export function VideoPreviewCard({
       </div>
 
       {/* Footer Text */}
-      <div className="pt-2 pb-1 border-b border-[#E2DDD3] space-y-0.5">
-        <div className="text-xs sm:text-sm font-semibold text-[#181E1A] group-hover:text-[#C2411D] transition-colors truncate">
+      <div className="pt-2 pb-1.5 border-b border-[#E2DDD3] space-y-0.5">
+        <div className="text-xs font-semibold text-[#181E1A] group-hover:text-[#C2411D] transition-colors truncate">
           {isDemo ? (video as DemoVideoItem).title : (video as CitizenVideoItem).contributorName}
         </div>
-        <div className="text-[10px] sm:text-[10.5px] text-[#181E1A]/65 truncate">
+        <div className="text-[10px] sm:text-[11px] text-[#181E1A]/65 truncate">
           {isDemo ? (video as DemoVideoItem).framingTip : (video as CitizenVideoItem).city}
         </div>
       </div>

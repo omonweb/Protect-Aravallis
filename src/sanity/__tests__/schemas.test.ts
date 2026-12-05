@@ -1,14 +1,15 @@
 import { describe, it, expect } from "vitest";
 import { schemaTypes } from "../schemaTypes";
 import { officialLetter } from "../schemaTypes/officialLetter";
-import { citizenAppeal } from "../schemaTypes/citizenAppeal";
+import { supporterDirectory } from "../schemaTypes/supporterDirectory";
 import { siteSettings } from "../schemaTypes/siteSettings";
 
 describe("Sanity Schemas Unit Tests", () => {
-  it("registers officialLetter alongside citizenAppeal in schemaTypes", () => {
+  it("registers officialLetter and supporterDirectory while excluding deprecated citizenAppeal", () => {
     const names = schemaTypes.map((schema) => schema.name);
     expect(names).toContain("officialLetter");
-    expect(names).toContain("citizenAppeal");
+    expect(names).toContain("supporterDirectory");
+    expect(names).not.toContain("citizenAppeal");
     expect(names).toContain("siteSettings");
   });
 
@@ -26,18 +27,20 @@ describe("Sanity Schemas Unit Tests", () => {
     expect(pdfField?.options).toMatchObject({ accept: "application/pdf" });
   });
 
-  it("defines simplified citizenAppeal schema with title, coverImage, pdfFile, and displayOrder", () => {
-    expect(citizenAppeal.name).toBe("citizenAppeal");
-    const fieldNames = citizenAppeal.fields.map((f) => f.name);
-    expect(fieldNames).toEqual(["title", "coverImage", "pdfFile", "displayOrder"]);
+  it("defines supporterDirectory schema with title, spreadsheetFile (.xlsx/.xls/.csv), and lastUpdatedNote", () => {
+    expect(supporterDirectory.name).toBe("supporterDirectory");
+    expect(supporterDirectory.title).toBe("Endorsees / Supporters List");
+    const fieldNames = supporterDirectory.fields.map((f) => f.name);
+    expect(fieldNames).toEqual(["title", "spreadsheetFile", "lastUpdatedNote"]);
 
-    const coverField = citizenAppeal.fields.find((f) => f.name === "coverImage");
-    const pdfField = citizenAppeal.fields.find((f) => f.name === "pdfFile");
+    const titleField = supporterDirectory.fields.find((f) => f.name === "title");
+    const fileField = supporterDirectory.fields.find((f) => f.name === "spreadsheetFile");
+    const noteField = supporterDirectory.fields.find((f) => f.name === "lastUpdatedNote");
 
-    expect(coverField?.type).toBe("image");
-    expect(coverField?.options).toMatchObject({ hotspot: true });
-    expect(pdfField?.type).toBe("file");
-    expect(pdfField?.options).toMatchObject({ accept: "application/pdf" });
+    expect(titleField?.initialValue).toBe("Citizens Supporting the Aravallis");
+    expect(fileField?.type).toBe("file");
+    expect(fileField?.options).toMatchObject({ accept: ".xlsx,.xls,.csv" });
+    expect(noteField?.type).toBe("string");
   });
 
   it("includes Instagram Profile URL and X (Twitter) Profile URL in siteSettings", () => {

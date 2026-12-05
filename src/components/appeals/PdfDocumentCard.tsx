@@ -55,13 +55,13 @@ export function PdfDocumentCard({
         aria-label={t.modals.appealInspect(item.title)}
       >
         {hasCover ? (
-          <div className="w-full aspect-[3/4] border border-[#E2DDD3] overflow-hidden bg-[#181E1A] rounded-lg shadow-xs">
+          <div className="w-full aspect-[3/4] border border-[#E2DDD3] overflow-hidden bg-stone-50 rounded-lg shadow-xs">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
               src={coverUrl}
               alt={item.title}
               onError={() => setImgError(true)}
-              className="w-full h-full object-cover object-center"
+              className="w-full h-full object-cover object-top"
             />
           </div>
         ) : (
@@ -123,10 +123,10 @@ export function PdfDocumentCard({
                   });
                 }
               }}
-              className="inline-flex items-center justify-center gap-1 px-2 py-1.5 bg-[#181E1A] hover:bg-[#C2411D] text-[#F4F1EA] text-[11px] font-medium transition-colors rounded-md shadow-xs text-center"
+              className="inline-flex items-center justify-center gap-1 px-2.5 py-1.5 bg-[#181E1A] hover:bg-[#C2411D] text-[#F4F1EA] text-xs font-medium whitespace-nowrap transition-colors rounded-md shadow-xs text-center"
             >
               <ExternalLink className="w-3 h-3 shrink-0" />
-              <span className="truncate">{t.appeals.viewPdf}</span>
+              <span>{t.appeals.viewPdf}</span>
             </a>
             <a
               href={downloadUrl}
@@ -142,10 +142,10 @@ export function PdfDocumentCard({
                 }
                 onDownloadNotice?.(item.title);
               }}
-              className="inline-flex items-center justify-center gap-1 px-2 py-1.5 border border-[#E2DDD3] bg-white text-[#181E1A] hover:bg-[#181E1A] hover:text-[#F4F1EA] text-[11px] font-medium transition-colors rounded-md shadow-xs text-center"
+              className="inline-flex items-center justify-center gap-1 px-2.5 py-1.5 border border-[#E2DDD3] bg-white text-[#181E1A] hover:bg-[#181E1A] hover:text-[#F4F1EA] text-xs font-medium whitespace-nowrap transition-colors rounded-md shadow-xs text-center"
             >
               <Download className="w-3 h-3 shrink-0" />
-              <span className="truncate">{t.appeals.savePdf}</span>
+              <span>{t.appeals.savePdf}</span>
             </a>
           </div>
         )}

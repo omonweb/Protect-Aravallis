@@ -117,14 +117,15 @@ export function VideoLightboxModal({ video, onClose }: VideoLightboxModalProps) 
           </button>
         </div>
 
-        {/* 9:16 Video Player Container */}
-        <div className="relative w-full aspect-[9/16] max-h-[68vh] bg-[#181E1A] border border-white/20 overflow-hidden rounded-xl shadow-2xl">
+        {/* Native Aspect Ratio Video Player Container */}
+        <div className="relative w-full min-h-[280px] max-h-[68vh] bg-[#181E1A] border border-white/20 overflow-hidden rounded-xl shadow-2xl flex items-center justify-center">
           {videoUrl ? (
             <VideoErrorBoundary>
               <VideoPlayer
                 source={video.videoSource}
                 isPlaying={isPlaying}
                 isMuted={isMuted}
+                className="max-h-[68vh] w-full h-auto"
                 onTimeUpdate={(current, total) => {
                   setElapsed(current);
                   if (total > 0 && !isNaN(total) && isFinite(total)) {

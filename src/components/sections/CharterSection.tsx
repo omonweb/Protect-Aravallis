@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { Children, cloneElement, isValidElement, ReactNode, useState } from "react";
 import { ChevronDown } from "lucide-react";
 import { useLanguage } from "@/lib/i18n/LanguageContext";
 import {
@@ -8,6 +8,46 @@ import {
   getCharterPreamble,
   getTranslations,
 } from "@/lib/i18n/translations";
+
+function capitalizeFirstChar(text: string): string {
+  const match = text.match(/^(\s*)(\S)/);
+  if (!match) return text;
+  const [, leading, first] = match;
+  return `${leading}${first.toLocaleUpperCase()}${text.slice(leading.length + first.length)}`;
+}
+
+function capitalizeFirstNode(node: ReactNode): ReactNode {
+  let done = false;
+
+  const visit = (current: ReactNode): ReactNode => {
+    if (done || current === null || current === undefined || typeof current === "boolean") {
+      return current;
+    }
+    if (typeof current === "string") {
+      if (current.trim().length === 0) return current;
+      done = true;
+      return capitalizeFirstChar(current);
+    }
+    if (typeof current === "number") {
+      done = true;
+      return current;
+    }
+    if (Array.isArray(current)) {
+      return current.map((child) => (done ? child : visit(child)));
+    }
+    if (isValidElement<{ children?: ReactNode }>(current)) {
+      const nextChildren = Children.map(current.props.children, (child) =>
+        done ? child : visit(child)
+      );
+      return cloneElement(current, undefined, nextChildren);
+    }
+    return current;
+  };
+
+  return visit(node);
+}
+
+const DEFAULT_PREAMBLE_COUNT = 6;
 
 export function CharterSection() {
   const [openIds, setOpenIds] = useState<number[]>([]);
@@ -44,55 +84,50 @@ export function CharterSection() {
         </div>
 
         {/* Compact Editorial Preamble Block */}
-        <div className="bg-[#F7F4EE]/70 border border-[#E2DDD3] rounded-xl p-4 sm:p-6 space-y-3 shadow-xs">
+        <div className="bg-white border border-stone-200/80 rounded-xl p-5 sm:p-7 space-y-5 shadow-xs">
           <h3 className="font-display italic text-base sm:text-lg text-[#181E1A]">
             {t.charter.preambleLead}
           </h3>
 
-          {/* Mobile view: First 4 points with clean toggle */}
-          <ul className="sm:hidden space-y-2.5 text-[#1F2421] font-normal text-sm leading-relaxed">
-            {(showAllPreamble ? preamblePoints : preamblePoints.slice(0, 4)).map((item, index) => (
-              <li key={index} className="flex items-start gap-2.5">
+          <ul className="grid grid-cols-1 md:grid-cols-2 gap-x-10 gap-y-4 text-[15px] leading-relaxed text-stone-700 font-normal">
+            {(showAllPreamble
+              ? preamblePoints
+              : preamblePoints.slice(0, DEFAULT_PREAMBLE_COUNT)
+            ).map((item, index) => (
+              <li
+                key={index}
+                className="flex items-start gap-2.5 border-b border-stone-100 pb-4"
+              >
                 <span
-                  className="w-1.5 h-1.5 rounded-full bg-[#C2411D] shrink-0 mt-2"
+                  className="w-1.5 h-1.5 rounded-full bg-[#C2411D] shrink-0 mt-2.5"
                   aria-hidden="true"
                 />
-                <div>{item.content}</div>
+                <div className="min-w-0">{capitalizeFirstNode(item.content)}</div>
               </li>
             ))}
           </ul>
 
-          <div className="pt-1 sm:hidden">
-            <button
-              onClick={() => setShowAllPreamble((prev) => !prev)}
-              className="text-xs font-semibold text-[#C2411D] hover:underline inline-flex items-center gap-1 cursor-pointer"
-              aria-expanded={showAllPreamble}
-            >
-              <span>
-                {showAllPreamble
-                  ? t.charter.showFewerPoints
-                  : t.charter.showAllPoints(preamblePoints.length)}
-              </span>
-              <ChevronDown
-                className={`w-3.5 h-3.5 transition-transform duration-200 ${
-                  showAllPreamble ? "rotate-180" : ""
-                }`}
-              />
-            </button>
-          </div>
-
-          {/* Tablet & Desktop view: 2-column grid */}
-          <ul className="hidden sm:grid sm:grid-cols-2 gap-x-8 gap-y-2.5 text-[#1F2421] font-normal text-[14.5px] leading-relaxed">
-            {preamblePoints.map((item, index) => (
-              <li key={index} className="flex items-start gap-2.5">
-                <span
-                  className="w-1.5 h-1.5 rounded-full bg-[#C2411D] shrink-0 mt-2"
-                  aria-hidden="true"
+          {preamblePoints.length > DEFAULT_PREAMBLE_COUNT && (
+            <div>
+              <button
+                type="button"
+                onClick={() => setShowAllPreamble((prev) => !prev)}
+                className="text-xs sm:text-[13px] font-medium text-stone-600 hover:text-[#C2411D] inline-flex items-center gap-1.5 transition-colors cursor-pointer"
+                aria-expanded={showAllPreamble}
+              >
+                <span>
+                  {showAllPreamble
+                    ? t.charter.showFewerPoints
+                    : t.charter.showAllPoints(preamblePoints.length)}
+                </span>
+                <ChevronDown
+                  className={`w-3.5 h-3.5 transition-transform duration-200 ${
+                    showAllPreamble ? "rotate-180" : ""
+                  }`}
                 />
-                <div>{item.content}</div>
-              </li>
-            ))}
-          </ul>
+              </button>
+            </div>
+          )}
         </div>
 
         {/* Group Petition Intro & 12 Charter Accordions */}

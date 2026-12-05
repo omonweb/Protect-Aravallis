@@ -21,12 +21,28 @@ describe("i18n & Translations Unit Tests", () => {
     expect(en.appeals.officialLettersSubheading).toBe("Official submissions to the HPC.");
     expect(en.appeals.snapshotsHeading).toBe("Citizen Appeals");
     expect(en.appeals.snapshotsSubheading).toBe("Citizen submissions to the HPC.");
-    expect(en.appeals.viewPdf).toBe("View PDF");
-    expect(en.appeals.savePdf).toBe("Save PDF");
+    expect(en.appeals.viewPdf).toBe("View");
+    expect(en.appeals.savePdf).toBe("Save");
     expect(en.appeals.openGmail).toBe("Copy Appeal & Open Gmail");
     expect(en.appeals.openDefaultEmail).toBe("Open Pre-Filled in Mail App");
     expect(en.appeals.copyFullDraft).toBe("Copy Full Appeal Text");
     expect(en.appeals.copiedToClipboard).toBe("Copied to Clipboard");
+    expect(en.appeals.signatureReminderNote).toBe(
+      "Before sending, add your Name, City, and State/Country."
+    );
+    expect(en.appeals.desktopHelperNote).toBe(
+      "Appeal text copies automatically, just press Ctrl+V in Gmail to paste."
+    );
+    expect(en.appeals.consentNote).toBe(
+      "Keeping CC lets us list your Name and City/State in the supporter directory below (email & phone stay private)."
+    );
+    expect(en.appeals.draftCopiedReminder).toBe(
+      "Draft copied — before sending, remember to add your Name, City, and State/Country."
+    );
+    expect(en.supporters.defaultTitle).toBe("Citizens Supporting the Aravallis");
+    expect(en.supporters.countBadge(240)).toBe("240 Supporters");
+    expect(en.supporters.colName).toBe("Name");
+    expect(en.supporters.colLocation).toBe("Location");
     expect(en.hero.facts.length).toBe(3);
     expect(en.charter.heading).toBe("Charter: Protect the Aravallis");
   });
@@ -43,10 +59,25 @@ describe("i18n & Translations Unit Tests", () => {
     expect(hi.appeals.officialLettersSubheading).toBe("एचपीसी को आधिकारिक पत्र।");
     expect(hi.appeals.snapshotsHeading).toBe("नागरिक अपीलें");
     expect(hi.appeals.snapshotsSubheading).toBe("एचपीसी को नागरिक अपीलें।");
-    expect(hi.appeals.viewPdf).toBe("PDF देखें");
-    expect(hi.appeals.savePdf).toBe("PDF सहेजें");
+    expect(hi.appeals.viewPdf).toBe("देखें");
+    expect(hi.appeals.savePdf).toBe("सेव");
     expect(hi.appeals.openGmail).toBe("अपील कॉपी करें व जीमेल खोलें");
     expect(hi.appeals.openDefaultEmail).toBe("मेल ऐप में तैयार ड्राफ्ट खोलें");
+    expect(hi.appeals.signatureReminderNote).toBe(
+      "भेजने से पहले अपना नाम, शहर और राज्य/देश जोड़ना न भूलें।"
+    );
+    expect(hi.appeals.desktopHelperNote).toBe(
+      "अपील का टेक्स्ट अपने आप कॉपी हो जाता है, बस Gmail में पेस्ट करने के लिए Ctrl+V दबाएँ।"
+    );
+    expect(hi.appeals.consentNote).toBe(
+      "CC रखने से आपका नाम और शहर/राज्य नीचे समर्थक सूची में दिखाया जा सकेगा (ईमेल और फ़ोन निजी रहेंगे)।"
+    );
+    expect(hi.appeals.draftCopiedReminder).toBe(
+      "ड्राफ्ट कॉपी हो गया — भेजने से पहले अपना नाम, शहर और राज्य/देश जोड़ना न भूलें।"
+    );
+    expect(hi.supporters.countBadge(240)).toBe("240 समर्थक");
+    expect(hi.supporters.colName).toBe("नाम");
+    expect(hi.supporters.colLocation).toBe("स्थान");
     expect(hi.hero.facts.length).toBe(3);
     expect(hi.charter.heading).toBe("चार्टर: अरावली का संरक्षण");
   });

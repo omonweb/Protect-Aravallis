@@ -101,42 +101,42 @@ export function HeroSection({ settings }: HeroSectionProps) {
       </div>
 
       {/* Hero Content */}
-      <div className="relative z-10 max-w-[1440px] mx-auto px-4 sm:px-8 lg:px-12 pt-14 sm:pt-20 pb-0">
-        <div className="max-w-4xl space-y-6 pb-12 sm:pb-16 pt-2">
-          {/* Bilingual Tagline Badge */}
-          <div className="inline-flex items-center px-3.5 py-1.5 rounded-full border border-[#E5C98B]/30 bg-[#E5C98B]/10 text-[#F3E2BA] text-xs sm:text-[13px] font-medium tracking-wide">
+      <div className="relative z-10 max-w-[1440px] mx-auto px-4 sm:px-8 lg:px-12 py-10 lg:py-0 lg:min-h-[calc(100svh-4rem)] flex flex-col justify-between">
+        <div className="max-w-4xl space-y-4 sm:space-y-5 pb-8 lg:py-12 lg:my-auto">
+          {/* Bilingual Tagline */}
+          <p className="text-xs sm:text-sm font-medium tracking-wide text-stone-200/85">
             अरावली है तो हम हैं · We are because they are
-          </div>
+          </p>
 
           {/* Headline (Warm Editorial Serif, Sentence Case) */}
-          <h1 className="font-display font-medium tracking-tight leading-[1.12] sm:leading-[1.06] text-[#F4F1EA] text-3xl sm:text-5xl lg:text-6xl xl:text-[72px] break-words">
+          <h1 className="font-display font-medium tracking-tight leading-[1.12] sm:leading-[1.08] text-[#F4F1EA] text-4xl sm:text-5xl lg:text-[54px] break-words">
             {formatHeadline(headlineRaw, isHindi)}
           </h1>
 
           {/* Subheadline */}
-          <p className="text-[#EAE5DA]/90 leading-relaxed font-normal text-base sm:text-lg max-w-3xl">
+          <p className="text-sm sm:text-base text-[#EAE5DA]/90 leading-relaxed font-normal max-w-3xl">
             {subheadline}
           </p>
 
-          {/* Co-Equal Primary Actions + Secondary Voices Link */}
-          <div className="flex flex-col sm:flex-row flex-wrap items-stretch sm:items-center gap-3 pt-2">
+          {/* 3-Tier CTA Hierarchy */}
+          <div className="flex flex-col sm:flex-row flex-wrap items-stretch sm:items-center gap-3 sm:gap-4 pt-1">
             <button
               onClick={() => scrollToSection("appeals")}
-              className="px-6 py-3.5 bg-[#C2411D] hover:bg-[#A63515] text-[#F4F1EA] text-xs font-medium inline-flex items-center justify-center gap-2 transition-colors rounded-lg shadow-sm cursor-pointer"
+              className="px-5 py-3 bg-[#C2411D] hover:bg-[#A63515] text-[#F4F1EA] text-xs sm:text-[13px] font-medium inline-flex items-center justify-center gap-2 transition-colors rounded-lg shadow-sm cursor-pointer"
             >
               <Mail className="w-4 h-4 shrink-0" />
               <span>{appealCta}</span>
             </button>
             <button
               onClick={() => scrollToSection("participate")}
-              className="px-6 py-3.5 bg-[#1C4532] hover:bg-[#143324] text-[#F4F1EA] text-xs font-medium inline-flex items-center justify-center gap-2 transition-colors rounded-lg shadow-sm cursor-pointer"
+              className="px-5 py-3 border border-white/30 hover:border-white/60 bg-transparent hover:bg-white/10 text-[#F4F1EA] text-xs sm:text-[13px] font-medium inline-flex items-center justify-center gap-2 transition-colors rounded-lg cursor-pointer"
             >
               <MessageCircle className="w-4 h-4 shrink-0" />
               <span>{clipCta}</span>
             </button>
             <button
               onClick={() => scrollToSection("voices")}
-              className="px-5 py-3.5 border border-white/20 hover:border-white/40 bg-white/[0.04] text-[#F4F1EA] hover:bg-white/10 text-xs font-medium inline-flex items-center justify-center gap-2 transition-colors rounded-lg cursor-pointer"
+              className="px-2 py-2 text-stone-100/90 hover:text-white text-xs sm:text-[13px] font-medium inline-flex items-center justify-center gap-2 underline-offset-4 hover:underline transition-colors cursor-pointer"
             >
               <Play className="w-3.5 h-3.5 fill-current shrink-0" />
               <span>{voicesCta}</span>
@@ -145,14 +145,14 @@ export function HeroSection({ settings }: HeroSectionProps) {
         </div>
 
         {/* 3-Column Fact Strip with Soft Dividers */}
-        <div className="border-t border-white/15">
+        <div className="border-t border-white/15 pt-6 pb-0 lg:pb-8">
           <div className="grid grid-cols-1 md:grid-cols-3 divide-y md:divide-y-0 md:divide-x divide-white/10">
             {facts.map((fact) => (
               <div
                 key={fact.label}
-                className="py-4 md:py-5 px-0 md:px-6 md:first:pl-0 md:last:pr-0"
+                className="py-3.5 first:pt-0 last:pb-0 md:py-0 md:px-6 md:first:pl-0 md:last:pr-0"
               >
-                <div className="text-xs sm:text-[13px] font-semibold text-[#C2411D] mb-1">
+                <div className="text-xs sm:text-[13px] font-semibold text-[#F29B72] mb-1">
                   {fact.label}
                 </div>
                 <p className="text-xs sm:text-[13px] text-[#EAE5DA]/90 leading-relaxed font-normal">

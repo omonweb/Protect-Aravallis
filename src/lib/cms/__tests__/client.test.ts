@@ -1,7 +1,13 @@
 import { vi, describe, it, expect, beforeEach, afterEach } from "vitest";
+import * as XLSX from "xlsx";
 import { MOCK_CAMPAIGN_PAGE_DATA, MOCK_SITE_SETTINGS } from "../mockData";
 
 const fetchMock = vi.fn();
+
+vi.mock("next/cache", () => ({
+  cacheLife: vi.fn(),
+  cacheTag: vi.fn(),
+}));
 
 vi.mock("next-sanity", () => ({
   createClient: vi.fn(() => ({
@@ -9,10 +15,22 @@ vi.mock("next-sanity", () => ({
   })),
 }));
 
+function buildSampleSpreadsheetBuffer(): ArrayBuffer {
+  const wb = XLSX.utils.book_new();
+  const ws = XLSX.utils.aoa_to_sheet([
+    ["Name", "City", "State", "Country", "Email"],
+    ["Kavita Rao", "Jaipur", "Rajasthan", "India", "kavita@example.com"],
+    ["Arjun Mehta", "Delhi", "Delhi", "", "arjun@example.com"],
+  ]);
+  XLSX.utils.book_append_sheet(wb, ws, "Sheet1");
+  return XLSX.write(wb, { type: "array", bookType: "xlsx" }) as ArrayBuffer;
+}
+
 describe("CMS client getCampaignPageData Unit Tests", () => {
   const originalProjectId = process.env.NEXT_PUBLIC_SANITY_PROJECT_ID;
   const originalMockMode = process.env.NEXT_PUBLIC_SANITY_MOCK_MODE;
   const originalWhatsapp = process.env.NEXT_PUBLIC_WHATSAPP_NUMBER;
+  const originalFetch = global.fetch;
 
   beforeEach(() => {
     vi.resetModules();
@@ -23,6 +41,7 @@ describe("CMS client getCampaignPageData Unit Tests", () => {
   });
 
   afterEach(() => {
+    global.fetch = originalFetch;
     if (originalProjectId === undefined) {
       delete process.env.NEXT_PUBLIC_SANITY_PROJECT_ID;
     } else {
@@ -46,7 +65,7 @@ describe("CMS client getCampaignPageData Unit Tests", () => {
     fetchMock.mockResolvedValueOnce([]); // partnerNgos
     fetchMock.mockResolvedValueOnce(null); // regions
     fetchMock.mockResolvedValueOnce([]); // officialLetters
-    fetchMock.mockResolvedValueOnce([]); // citizenAppeals
+    fetchMock.mockResolvedValueOnce(null); // supporterDirectory
     fetchMock.mockResolvedValueOnce(null); // citizenVideos
     fetchMock.mockResolvedValueOnce([]); // demoVideos
     fetchMock.mockResolvedValueOnce(null); // samplePosters
@@ -58,7 +77,12 @@ describe("CMS client getCampaignPageData Unit Tests", () => {
     expect(data.partnerNgos).toEqual([]);
     expect(data.regions).toEqual([]);
     expect(data.officialLetters).toEqual([]);
-    expect(data.allAppeals).toEqual([]);
+    expect(data.supporterDirectory).toEqual({
+      title: "Citizens Supporting the Aravallis",
+      lastUpdatedNote: undefined,
+      supporters: [],
+      totalCount: 0,
+    });
     expect(data.citizenVideos).toEqual([]);
     expect(data.featuredVideos).toEqual([]);
     expect(data.archiveVideos).toEqual([]);
@@ -78,6 +102,10 @@ describe("CMS client getCampaignPageData Unit Tests", () => {
       xHandle: null,
       xUrl: null,
     });
+    fetchMock.mockResolvedValueOnce([]); // partnerNgos
+    fetchMock.mockResolvedValueOnce([]); // regions
+    fetchMock.mockResolvedValueOnce([]); // officialLetters
+    fetchMock.mockResolvedValueOnce(null); // supporterDirectory
     fetchMock.mockResolvedValue([]);
 
     const { getCampaignPageData } = await import("../client");
@@ -94,7 +122,13 @@ describe("CMS client getCampaignPageData Unit Tests", () => {
     expect(data.siteSettings.xUrl).toBe("");
   });
 
-  it("maps live instagramHandle, instagramUrl, xHandle, xUrl, simplified officialLetters, and simplified citizenAppeals accurately", async () => {
+  it("maps live instagramHandle, instagramUrl, xHandle, xUrl, simplified officialLetters, and parsed supporterDirectory accurately", async () => {
+    const buffer = buildSampleSpreadsheetBuffer();
+    global.fetch = vi.fn().mockResolvedValue({
+      ok: true,
+      arrayBuffer: async () => buffer,
+    } as unknown as Response);
+
     fetchMock.mockResolvedValueOnce({
       instagramHandle: "protect_aravallis",
       instagramUrl: "https://instagram.com/protect_aravallis",
@@ -113,22 +147,11 @@ describe("CMS client getCampaignPageData Unit Tests", () => {
         displayOrder: 1,
       },
     ]); // officialLetters
-    fetchMock.mockResolvedValueOnce([
-      {
-        id: "appeal-pdf-only",
-        title: "Kavita Rao — Protect Nahargarh Foothills",
-        pdfUrl: "https://cdn.sanity.io/files/proj/prod/appeal-201.pdf",
-        pdfFileName: "kavita-rao-appeal.pdf",
-        displayOrder: 1,
-      },
-      {
-        id: "appeal-with-cover",
-        title: "Arjun Mehta — Gurugram Aquifers",
-        coverImageUrl: "https://cdn.sanity.io/images/proj/prod/appeal-img.png",
-        pdfUrl: "https://cdn.sanity.io/files/proj/prod/appeal-202.pdf",
-        displayOrder: 2,
-      },
-    ]); // citizenAppeals
+    fetchMock.mockResolvedValueOnce({
+      title: "Citizens Supporting the Aravallis",
+      lastUpdatedNote: "Updated December 2026",
+      spreadsheetUrl: "https://cdn.sanity.io/files/proj/prod/supporters.xlsx",
+    }); // supporterDirectory
     fetchMock.mockResolvedValueOnce([]); // citizenVideos
     fetchMock.mockResolvedValueOnce([]); // demoVideos
     fetchMock.mockResolvedValueOnce([]); // samplePosters
@@ -152,24 +175,54 @@ describe("CMS client getCampaignPageData Unit Tests", () => {
       },
     ]);
 
-    expect(data.allAppeals).toEqual([
-      {
-        id: "appeal-pdf-only",
-        title: "Kavita Rao — Protect Nahargarh Foothills",
-        coverImageUrl: undefined,
-        pdfUrl: "https://cdn.sanity.io/files/proj/prod/appeal-201.pdf",
-        pdfFileName: "kavita-rao-appeal.pdf",
-        displayOrder: 1,
-      },
-      {
-        id: "appeal-with-cover",
-        title: "Arjun Mehta — Gurugram Aquifers",
-        coverImageUrl: "https://cdn.sanity.io/images/proj/prod/appeal-img.png",
-        pdfUrl: "https://cdn.sanity.io/files/proj/prod/appeal-202.pdf",
-        pdfFileName: undefined,
-        displayOrder: 2,
-      },
-    ]);
+    expect(data.supporterDirectory).toEqual({
+      title: "Citizens Supporting the Aravallis",
+      lastUpdatedNote: "Updated December 2026",
+      totalCount: 2,
+      supporters: [
+        {
+          id: "supporter-1",
+          name: "Kavita Rao",
+          location: "Jaipur, Rajasthan",
+          searchText: "kavita rao jaipur rajasthan india",
+        },
+        {
+          id: "supporter-2",
+          name: "Arjun Mehta",
+          location: "Delhi",
+          searchText: "arjun mehta delhi delhi",
+        },
+      ],
+    });
+  });
+
+  it("falls back to an empty supporterDirectory when spreadsheet download fails without breaking the page", async () => {
+    const warnSpy = vi.spyOn(console, "warn").mockImplementation(() => {});
+    global.fetch = vi.fn().mockRejectedValue(new Error("Spreadsheet fetch failed"));
+
+    fetchMock.mockResolvedValueOnce(null); // siteSettings
+    fetchMock.mockResolvedValueOnce([]); // partnerNgos
+    fetchMock.mockResolvedValueOnce([]); // regions
+    fetchMock.mockResolvedValueOnce([]); // officialLetters
+    fetchMock.mockResolvedValueOnce({
+      title: "Endorsees List",
+      lastUpdatedNote: "Updated December 2026",
+      spreadsheetUrl: "https://cdn.sanity.io/files/proj/prod/missing.xlsx",
+    }); // supporterDirectory
+    fetchMock.mockResolvedValue([]);
+
+    const { getCampaignPageData } = await import("../client");
+    const data = await getCampaignPageData();
+
+    expect(data.isMockMode).toBe(false);
+    expect(data.supporterDirectory).toEqual({
+      title: "Endorsees List",
+      lastUpdatedNote: "Updated December 2026",
+      supporters: [],
+      totalCount: 0,
+    });
+
+    warnSpy.mockRestore();
   });
 
   it("returns isMockMode: false and empty collections when Sanity fetch throws while configured", async () => {
@@ -183,7 +236,12 @@ describe("CMS client getCampaignPageData Unit Tests", () => {
     expect(data.partnerNgos).toEqual([]);
     expect(data.regions).toEqual([]);
     expect(data.officialLetters).toEqual([]);
-    expect(data.allAppeals).toEqual([]);
+    expect(data.supporterDirectory).toEqual({
+      title: "Citizens Supporting the Aravallis",
+      lastUpdatedNote: undefined,
+      supporters: [],
+      totalCount: 0,
+    });
     expect(data.citizenVideos).toEqual([]);
     expect(data.demoVideos).toEqual([]);
     expect(data.samplePosters).toEqual([]);
@@ -196,6 +254,10 @@ describe("CMS client getCampaignPageData Unit Tests", () => {
     fetchMock.mockResolvedValueOnce({
       whatsappNumber: "919111222333",
     });
+    fetchMock.mockResolvedValueOnce([]); // partnerNgos
+    fetchMock.mockResolvedValueOnce([]); // regions
+    fetchMock.mockResolvedValueOnce([]); // officialLetters
+    fetchMock.mockResolvedValueOnce(null); // supporterDirectory
     fetchMock.mockResolvedValue([]);
 
     const { getCampaignPageData } = await import("../client");

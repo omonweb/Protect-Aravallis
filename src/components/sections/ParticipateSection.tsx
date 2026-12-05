@@ -244,7 +244,7 @@ export function ParticipateSection({
               {isHindi ? t.participate.gpsLockNotice : (settings.gpsLockNotice?.trim() || t.participate.gpsLockNotice)}
             </div>
 
-            {/* Playable 9:16 Demo Videos */}
+            {/* Playable Demo Videos (Matches Sample Posters Grid & Card Proportions) */}
             {demoVideos.length > 0 && (
               <div className="space-y-3">
                 <div className="flex items-center justify-between border-b border-[#E2DDD3] pb-2">
@@ -254,15 +254,14 @@ export function ParticipateSection({
                   <span className="text-[10px] text-[#181E1A]/60 font-medium">{t.participate.tapToPlayDemo}</span>
                 </div>
 
-                <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3 sm:gap-4">
+                <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
                   {demoVideos.map((demo) => (
-                    <div key={demo.id} className="w-full max-w-[220px]">
-                      <VideoPreviewCard
-                        video={demo}
-                        compact
-                        onClick={() => setActiveDemoVideo(demo)}
-                      />
-                    </div>
+                    <VideoPreviewCard
+                      key={demo.id}
+                      video={demo}
+                      compact
+                      onClick={() => setActiveDemoVideo(demo)}
+                    />
                   ))}
                 </div>
               </div>
