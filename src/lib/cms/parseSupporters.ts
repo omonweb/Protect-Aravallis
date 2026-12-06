@@ -1,7 +1,18 @@
 import * as XLSX from "xlsx";
-import { ParsedSupportersResult, SupporterRow } from "./types";
 
-const EMPTY_RESULT: ParsedSupportersResult = {
+export interface LegacySupporterRow {
+  id: string;
+  name: string;
+  location: string;
+  searchText: string;
+}
+
+export interface LegacyParsedSupportersResult {
+  supporters: LegacySupporterRow[];
+  totalCount: number;
+}
+
+const EMPTY_RESULT: LegacyParsedSupportersResult = {
   supporters: [],
   totalCount: 0,
 };
@@ -33,7 +44,7 @@ function computeLocation(city: string, state: string, country: string): string {
  */
 export function parseSupportersBuffer(
   input: ArrayBuffer | Uint8Array | Buffer | null | undefined
-): ParsedSupportersResult {
+): LegacyParsedSupportersResult {
   if (!input) {
     return EMPTY_RESULT;
   }
@@ -111,7 +122,7 @@ export function parseSupportersBuffer(
       return EMPTY_RESULT;
     }
 
-    const supporters: SupporterRow[] = [];
+    const supporters: LegacySupporterRow[] = [];
     const seen = new Set<string>();
 
     for (let rowIdx = 1; rowIdx < firstNonEmptyRows.length; rowIdx++) {

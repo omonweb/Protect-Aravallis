@@ -10,7 +10,6 @@ import {
   siteSettingsQuery,
   supporterDirectoryQuery,
 } from "./queries";
-import { parseSupportersBuffer } from "./parseSupporters";
 import {
   CampaignPageData,
   CitizenVideoItem,
@@ -22,6 +21,7 @@ import {
   SamplePosterItem,
   SiteSettings,
   SupporterDirectoryData,
+  SupporterRow,
 } from "./types";
 import {
   MOCK_CAMPAIGN_PAGE_DATA,
@@ -199,33 +199,118 @@ function mapPdfDocuments(
 interface RawSupporterDirectory {
   title?: string | null;
   lastUpdatedNote?: string | null;
-  spreadsheetUrl?: string | null;
 }
 
-async function loadSupporterDirectory(
-  spreadsheetUrl: string,
-  title: string,
+interface RawSheetSupporterRow {
+  serialNo?: unknown;
+  name?: unknown;
+  maskedEmail?: unknown;
+}
+
+interface RawSupportersSheetResponse {
+  updatedAt?: unknown;
+  totalCount?: unknown;
+  supporters?: unknown;
+}
+
+function parseSupportersSheetResponse(payload: unknown): {
+  supporters: SupporterRow[];
+  totalCount: number;
+} {
+  if (!payload || typeof payload !== "object" || Array.isArray(payload)) {
+    throw new Error("Invalid supporter directory JSON payload");
+  }
+
+  const data = payload as RawSupportersSheetResponse;
+  if (data.supporters !== undefined && !Array.isArray(data.supporters)) {
+    throw new Error("Invalid supporter directory supporters array");
+  }
+
+  const rawRows = Array.isArray(data.supporters) ? data.supporters : [];
+  const supporters: SupporterRow[] = [];
+
+  for (const rawItem of rawRows) {
+    if (!rawItem || typeof rawItem !== "object" || Array.isArray(rawItem)) {
+      continue;
+    }
+
+    const row = rawItem as RawSheetSupporterRow;
+    const maskedEmail =
+      typeof row.maskedEmail === "string" ? row.maskedEmail.trim() : "";
+    if (!maskedEmail) {
+      continue;
+    }
+
+    const name =
+      typeof row.name === "string"
+        ? row.name.trim().replace(/\s+/g, " ")
+        : "";
+
+    let serialNo: number;
+    if (
+      typeof row.serialNo === "number" &&
+      Number.isFinite(row.serialNo) &&
+      row.serialNo > 0
+    ) {
+      serialNo = Math.floor(row.serialNo);
+    } else if (
+      typeof row.serialNo === "string" &&
+      /^\d+$/.test(row.serialNo.trim()) &&
+      Number(row.serialNo.trim()) > 0
+    ) {
+      serialNo = Number(row.serialNo.trim());
+    } else {
+      serialNo = supporters.length + 1;
+    }
+
+    supporters.push({
+      serialNo,
+      name,
+      maskedEmail,
+    });
+  }
+
+  const rawTotalCount = data.totalCount;
+  const totalCount =
+    supporters.length === 0
+      ? 0
+      : typeof rawTotalCount === "number" &&
+          Number.isFinite(rawTotalCount) &&
+          rawTotalCount >= supporters.length
+        ? Math.floor(rawTotalCount)
+        : supporters.length;
+
+  return { supporters, totalCount };
+}
+
+export async function loadSupporterDirectory(
+  title: string = DEFAULT_SUPPORTER_DIRECTORY_TITLE,
   lastUpdatedNote?: string
 ): Promise<SupporterDirectoryData> {
   "use cache";
   cacheLife("minutes");
   cacheTag("campaign-data");
 
+  const apiUrl = process.env.SUPPORTERS_SHEET_API_URL?.trim();
+  if (!apiUrl) {
+    return createEmptySupporterDirectory(title, lastUpdatedNote);
+  }
+
   try {
-    const response = await fetch(spreadsheetUrl);
+    const response = await fetch(apiUrl, { redirect: "follow" });
     if (!response.ok) {
-      throw new Error(`HTTP ${response.status} fetching supporter directory spreadsheet`);
+      throw new Error(`HTTP ${response.status} fetching supporter directory`);
     }
-    const buffer = await response.arrayBuffer();
-    const parsed = parseSupportersBuffer(buffer);
+    const payload = (await response.json()) as unknown;
+    const parsed = parseSupportersSheetResponse(payload);
     return {
-      title,
-      lastUpdatedNote,
+      title: title?.trim() || DEFAULT_SUPPORTER_DIRECTORY_TITLE,
+      lastUpdatedNote: lastUpdatedNote?.trim() || undefined,
       supporters: parsed.supporters,
       totalCount: parsed.totalCount,
     };
   } catch (err) {
-    console.warn("Failed to load or parse supporter directory spreadsheet:", err);
+    console.warn("Failed to load or parse supporter directory:", err);
     return createEmptySupporterDirectory(title, lastUpdatedNote);
   }
 }
@@ -321,18 +406,11 @@ export async function getCampaignPageData(): Promise<CampaignPageData> {
       rawSupporterDirectory?.title?.trim() || DEFAULT_SUPPORTER_DIRECTORY_TITLE;
     const supporterDirectoryLastUpdatedNote =
       rawSupporterDirectory?.lastUpdatedNote?.trim() || undefined;
-    const supporterDirectoryUrl = rawSupporterDirectory?.spreadsheetUrl?.trim();
 
-    const supporterDirectory = supporterDirectoryUrl
-      ? await loadSupporterDirectory(
-          supporterDirectoryUrl,
-          supporterDirectoryTitle,
-          supporterDirectoryLastUpdatedNote
-        )
-      : createEmptySupporterDirectory(
-          supporterDirectoryTitle,
-          supporterDirectoryLastUpdatedNote
-        );
+    const supporterDirectory = await loadSupporterDirectory(
+      supporterDirectoryTitle,
+      supporterDirectoryLastUpdatedNote
+    );
 
     // Transform Videos - Preserve newest-first order from GROQ
     const citizenVideos: CitizenVideoItem[] = Array.isArray(rawVideos)

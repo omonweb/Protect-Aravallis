@@ -33,14 +33,18 @@ describe("i18n & Translations Unit Tests", () => {
     expect(en.appeals.desktopHelperNote).toBe(
       "Appeal text copies automatically, just press Ctrl+V in Gmail to paste."
     );
+    expect(en.appeals.appealSubject).toBe(
+      "NON-NEGOTIABLE REQUIREMENTS FOR CONSERVING AND PROTECTING ARAVALLIS FOR FUTURE GENERATIONS"
+    );
     expect(en.appeals.consentNote).toBe(
-      "Keeping CC lets us list your Name and City/State in the supporter directory below (email & phone stay private)."
+      "Keeping CC lets us list your Name and masked email (e.g. al***a@domain.com) in the supporter directory below."
     );
     expect(en.appeals.draftCopiedReminder).toBe(
       "Draft copied — before sending, remember to add your Name, City, and State/Country."
     );
     expect(en.supporters.defaultTitle).toBe("Citizens Supporting the Aravallis");
     expect(en.supporters.countBadge(240)).toBe("240 Supporters");
+    expect(en.supporters.searchPlaceholder).toBe("Search name or email...");
     expect(en.supporters.colName).toBe("Name");
     expect(en.supporters.colLocation).toBe("Location");
     expect(en.hero.facts.length).toBe(3);
@@ -69,13 +73,17 @@ describe("i18n & Translations Unit Tests", () => {
     expect(hi.appeals.desktopHelperNote).toBe(
       "अपील का टेक्स्ट अपने आप कॉपी हो जाता है, बस Gmail में पेस्ट करने के लिए Ctrl+V दबाएँ।"
     );
+    expect(hi.appeals.appealSubject).toBe(
+      "NON-NEGOTIABLE REQUIREMENTS FOR CONSERVING AND PROTECTING ARAVALLIS FOR FUTURE GENERATIONS"
+    );
     expect(hi.appeals.consentNote).toBe(
-      "CC रखने से आपका नाम और शहर/राज्य नीचे समर्थक सूची में दिखाया जा सकेगा (ईमेल और फ़ोन निजी रहेंगे)।"
+      "CC रखने से आपका नाम और मास्क किया गया ईमेल (जैसे al***a@domain.com) नीचे समर्थक सूची में दिखाया जा सकेगा।"
     );
     expect(hi.appeals.draftCopiedReminder).toBe(
       "ड्राफ्ट कॉपी हो गया — भेजने से पहले अपना नाम, शहर और राज्य/देश जोड़ना न भूलें।"
     );
     expect(hi.supporters.countBadge(240)).toBe("240 समर्थक");
+    expect(hi.supporters.searchPlaceholder).toBe("नाम या ईमेल खोजें...");
     expect(hi.supporters.colName).toBe("नाम");
     expect(hi.supporters.colLocation).toBe("स्थान");
     expect(hi.hero.facts.length).toBe(3);
@@ -180,6 +188,8 @@ describe("i18n & Translations Unit Tests", () => {
     expect(MOCK_SITE_SETTINGS.facts).toEqual(en.hero.facts);
     expect(MOCK_SITE_SETTINGS.appealsHeading).toBe(en.appeals.heading);
     expect(MOCK_SITE_SETTINGS.appealsSubheading).toBe(en.appeals.subheading);
+    expect(MOCK_SITE_SETTINGS.hpcAppealSubject).toBe(en.appeals.appealSubject);
+    expect(MOCK_SITE_SETTINGS.hpcConsentNote).toBe(en.appeals.consentNote);
     expect(MOCK_SITE_SETTINGS.appealsSnapshotsHeading).toBe(en.appeals.snapshotsHeading);
     expect(MOCK_SITE_SETTINGS.appealsSnapshotsSubheading).toBe(en.appeals.snapshotsSubheading);
     expect(MOCK_SITE_SETTINGS.participateHeading).toBe(en.participate.heading);

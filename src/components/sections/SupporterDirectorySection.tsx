@@ -35,9 +35,16 @@ export function SupporterDirectorySection({
 
   const filteredSupporters = useMemo(() => {
     if (!normalizedQuery) return directory.supporters;
-    return directory.supporters.filter((row) =>
-      row.searchText.includes(normalizedQuery)
-    );
+    const serialQuery = normalizedQuery.replace(/^#/, "").replace(/\.$/, "");
+    return directory.supporters.filter((row) => {
+      if (row.name.toLowerCase().includes(normalizedQuery)) return true;
+      if (row.maskedEmail.toLowerCase().includes(normalizedQuery)) return true;
+      const serialStr = String(row.serialNo);
+      return (
+        serialStr.includes(normalizedQuery) ||
+        (/^\d+$/.test(serialQuery) && serialStr === serialQuery)
+      );
+    });
   }, [directory.supporters, normalizedQuery]);
 
   const totalFiltered = filteredSupporters.length;
@@ -150,19 +157,36 @@ export function SupporterDirectorySection({
         <div className="bg-white border border-stone-200/80 rounded-xl shadow-xs overflow-hidden">
           <div className="overflow-hidden">
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 -mr-px -mb-px">
-              {pageRows.map((supporter) => (
+              {pageRows.map((item, idx) => (
                 <div
-                  key={supporter.id}
-                  className="px-4 py-2.5 sm:px-5 sm:py-3.5 border-r border-b border-stone-100 hover:bg-stone-50/70 transition-colors"
+                  key={`${item.serialNo}-${idx}`}
+                  className="px-4 py-2.5 sm:px-5 sm:py-3.5 border-r border-b border-stone-100 hover:bg-stone-50/70 transition-colors flex items-start gap-2"
                 >
-                  <div className="text-sm sm:text-[15px] font-medium text-stone-900 leading-snug break-words">
-                    {supporter.name}
+                  <span className="text-xs font-medium text-stone-400 w-8 shrink-0 pt-0.5 tabular-nums">
+                    {item.serialNo}.
+                  </span>
+                  <div className="min-w-0 flex-1">
+                    {item.name ? (
+                      <>
+                        <div className="text-sm sm:text-[15px] font-medium text-stone-900 leading-snug break-words">
+                          {item.name}
+                        </div>
+                        <div
+                          className="text-xs text-stone-500 mt-0.5 truncate"
+                          title={item.maskedEmail}
+                        >
+                          {item.maskedEmail}
+                        </div>
+                      </>
+                    ) : (
+                      <div
+                        className="text-sm sm:text-[15px] font-medium text-stone-900 truncate"
+                        title={item.maskedEmail}
+                      >
+                        {item.maskedEmail}
+                      </div>
+                    )}
                   </div>
-                  {supporter.location && (
-                    <div className="text-xs sm:text-sm text-stone-500 mt-0.5 break-words">
-                      {supporter.location}
-                    </div>
-                  )}
                 </div>
               ))}
             </div>

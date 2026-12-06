@@ -77,9 +77,18 @@ export function HpcAppealsSection({
   const rawConsentNote = settings.hpcConsentNote?.trim();
   const consentNote = isHindi
     ? t.appeals.consentNote
-    : (!rawConsentNote || rawConsentNote.toLowerCase().includes("redacted")
+    : (!rawConsentNote ||
+      rawConsentNote.toLowerCase().includes("redacted") ||
+      rawConsentNote.includes("City/State")
         ? t.appeals.consentNote
         : rawConsentNote);
+
+  const rawAppealSubject = settings.hpcAppealSubject?.trim();
+  const appealSubject =
+    !rawAppealSubject ||
+    rawAppealSubject.toLowerCase().startsWith("citizen representation:")
+      ? t.appeals.appealSubject
+      : rawAppealSubject;
 
   const draftBody =
     settings.hpcAppealDraftBody == null || settings.hpcAppealDraftBody === "null"
@@ -91,13 +100,13 @@ export function HpcAppealsSection({
       buildAppealUrls({
         toEmail: settings.hpcToEmail,
         ccEmail: settings.hpcCcEmail,
-        subject: settings.hpcAppealSubject,
+        subject: appealSubject,
         body: draftBody,
       }),
     [
       settings.hpcToEmail,
       settings.hpcCcEmail,
-      settings.hpcAppealSubject,
+      appealSubject,
       draftBody,
     ]
   );
@@ -356,7 +365,7 @@ export function HpcAppealsSection({
                   <div className="px-4 pb-4 pt-1">
                     <div className="border border-stone-200/80 bg-white p-4 space-y-2.5 rounded-lg shadow-xs">
                       <div className="text-xs font-semibold text-[#181E1A] border-b border-stone-200/70 pb-2">
-                        {t.appeals.subjectLabel} {settings.hpcAppealSubject}
+                        {t.appeals.subjectLabel} {appealSubject}
                       </div>
                       <pre className="whitespace-pre-wrap font-body text-xs sm:text-[13px] text-[#181E1A]/85 leading-relaxed">
                         {draftBody}

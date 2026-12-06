@@ -1,5 +1,4 @@
 import { vi, describe, it, expect, beforeEach, afterEach } from "vitest";
-import * as XLSX from "xlsx";
 import { MOCK_CAMPAIGN_PAGE_DATA, MOCK_SITE_SETTINGS } from "../mockData";
 
 const fetchMock = vi.fn();
@@ -15,21 +14,11 @@ vi.mock("next-sanity", () => ({
   })),
 }));
 
-function buildSampleSpreadsheetBuffer(): ArrayBuffer {
-  const wb = XLSX.utils.book_new();
-  const ws = XLSX.utils.aoa_to_sheet([
-    ["Name", "City", "State", "Country", "Email"],
-    ["Kavita Rao", "Jaipur", "Rajasthan", "India", "kavita@example.com"],
-    ["Arjun Mehta", "Delhi", "Delhi", "", "arjun@example.com"],
-  ]);
-  XLSX.utils.book_append_sheet(wb, ws, "Sheet1");
-  return XLSX.write(wb, { type: "array", bookType: "xlsx" }) as ArrayBuffer;
-}
-
 describe("CMS client getCampaignPageData Unit Tests", () => {
   const originalProjectId = process.env.NEXT_PUBLIC_SANITY_PROJECT_ID;
   const originalMockMode = process.env.NEXT_PUBLIC_SANITY_MOCK_MODE;
   const originalWhatsapp = process.env.NEXT_PUBLIC_WHATSAPP_NUMBER;
+  const originalSupportersSheetUrl = process.env.SUPPORTERS_SHEET_API_URL;
   const originalFetch = global.fetch;
 
   beforeEach(() => {
@@ -38,6 +27,7 @@ describe("CMS client getCampaignPageData Unit Tests", () => {
     process.env.NEXT_PUBLIC_SANITY_PROJECT_ID = "test-project-id";
     delete process.env.NEXT_PUBLIC_SANITY_MOCK_MODE;
     delete process.env.NEXT_PUBLIC_WHATSAPP_NUMBER;
+    delete process.env.SUPPORTERS_SHEET_API_URL;
   });
 
   afterEach(() => {
@@ -56,6 +46,11 @@ describe("CMS client getCampaignPageData Unit Tests", () => {
       delete process.env.NEXT_PUBLIC_WHATSAPP_NUMBER;
     } else {
       process.env.NEXT_PUBLIC_WHATSAPP_NUMBER = originalWhatsapp;
+    }
+    if (originalSupportersSheetUrl === undefined) {
+      delete process.env.SUPPORTERS_SHEET_API_URL;
+    } else {
+      process.env.SUPPORTERS_SHEET_API_URL = originalSupportersSheetUrl;
     }
   });
 
@@ -122,12 +117,23 @@ describe("CMS client getCampaignPageData Unit Tests", () => {
     expect(data.siteSettings.xUrl).toBe("");
   });
 
-  it("maps live instagramHandle, instagramUrl, xHandle, xUrl, simplified officialLetters, and parsed supporterDirectory accurately", async () => {
-    const buffer = buildSampleSpreadsheetBuffer();
-    global.fetch = vi.fn().mockResolvedValue({
+  it("maps live instagramHandle, instagramUrl, xHandle, xUrl, simplified officialLetters, and Google Sheet supporterDirectory accurately", async () => {
+    process.env.SUPPORTERS_SHEET_API_URL = "https://script.google.com/macros/s/test-sheet/exec";
+    const globalFetchSpy = vi.fn().mockResolvedValue({
       ok: true,
-      arrayBuffer: async () => buffer,
+      json: async () => ({
+        updatedAt: "2026-12-06T12:00:00Z",
+        totalCount: 3,
+        supporters: [
+          { serialNo: 1, name: "  Kavita   Rao ", maskedEmail: "ka***o@example.com" },
+          { serialNo: 2, name: "", maskedEmail: "ar***a@example.com" },
+          { serialNo: 3, maskedEmail: "no***e@example.com" },
+          { serialNo: 4, name: "Missing Email", maskedEmail: "   " },
+          null,
+        ],
+      }),
     } as unknown as Response);
+    global.fetch = globalFetchSpy;
 
     fetchMock.mockResolvedValueOnce({
       instagramHandle: "protect_aravallis",
@@ -150,7 +156,6 @@ describe("CMS client getCampaignPageData Unit Tests", () => {
     fetchMock.mockResolvedValueOnce({
       title: "Citizens Supporting the Aravallis",
       lastUpdatedNote: "Updated December 2026",
-      spreadsheetUrl: "https://cdn.sanity.io/files/proj/prod/supporters.xlsx",
     }); // supporterDirectory
     fetchMock.mockResolvedValueOnce([]); // citizenVideos
     fetchMock.mockResolvedValueOnce([]); // demoVideos
@@ -158,6 +163,11 @@ describe("CMS client getCampaignPageData Unit Tests", () => {
 
     const { getCampaignPageData } = await import("../client");
     const data = await getCampaignPageData();
+
+    expect(globalFetchSpy).toHaveBeenCalledWith(
+      "https://script.google.com/macros/s/test-sheet/exec",
+      { redirect: "follow" }
+    );
 
     expect(data.siteSettings.instagramHandle).toBe("protect_aravallis");
     expect(data.siteSettings.instagramUrl).toBe("https://instagram.com/protect_aravallis");
@@ -178,27 +188,48 @@ describe("CMS client getCampaignPageData Unit Tests", () => {
     expect(data.supporterDirectory).toEqual({
       title: "Citizens Supporting the Aravallis",
       lastUpdatedNote: "Updated December 2026",
-      totalCount: 2,
+      totalCount: 3,
       supporters: [
         {
-          id: "supporter-1",
+          serialNo: 1,
           name: "Kavita Rao",
-          location: "Jaipur, Rajasthan",
-          searchText: "kavita rao jaipur rajasthan india",
+          maskedEmail: "ka***o@example.com",
         },
         {
-          id: "supporter-2",
-          name: "Arjun Mehta",
-          location: "Delhi",
-          searchText: "arjun mehta delhi delhi",
+          serialNo: 2,
+          name: "",
+          maskedEmail: "ar***a@example.com",
+        },
+        {
+          serialNo: 3,
+          name: "",
+          maskedEmail: "no***e@example.com",
         },
       ],
     });
   });
 
-  it("falls back to an empty supporterDirectory when spreadsheet download fails without breaking the page", async () => {
+  it("returns an empty supporterDirectory gracefully without fetching when SUPPORTERS_SHEET_API_URL is missing", async () => {
+    delete process.env.SUPPORTERS_SHEET_API_URL;
+    const globalFetchSpy = vi.fn();
+    global.fetch = globalFetchSpy;
+
+    const { loadSupporterDirectory } = await import("../client");
+    const directory = await loadSupporterDirectory("Citizens Supporting the Aravallis", "Updated December 2026");
+
+    expect(globalFetchSpy).not.toHaveBeenCalled();
+    expect(directory).toEqual({
+      title: "Citizens Supporting the Aravallis",
+      lastUpdatedNote: "Updated December 2026",
+      supporters: [],
+      totalCount: 0,
+    });
+  });
+
+  it("falls back to an empty supporterDirectory when Google Sheet JSON fetch fails or returns non-ok status without breaking the page", async () => {
     const warnSpy = vi.spyOn(console, "warn").mockImplementation(() => {});
-    global.fetch = vi.fn().mockRejectedValue(new Error("Spreadsheet fetch failed"));
+    process.env.SUPPORTERS_SHEET_API_URL = "https://script.google.com/macros/s/test-sheet/exec";
+    global.fetch = vi.fn().mockRejectedValue(new Error("Sheet fetch failed"));
 
     fetchMock.mockResolvedValueOnce(null); // siteSettings
     fetchMock.mockResolvedValueOnce([]); // partnerNgos
@@ -207,17 +238,29 @@ describe("CMS client getCampaignPageData Unit Tests", () => {
     fetchMock.mockResolvedValueOnce({
       title: "Endorsees List",
       lastUpdatedNote: "Updated December 2026",
-      spreadsheetUrl: "https://cdn.sanity.io/files/proj/prod/missing.xlsx",
     }); // supporterDirectory
     fetchMock.mockResolvedValue([]);
 
-    const { getCampaignPageData } = await import("../client");
+    const { getCampaignPageData, loadSupporterDirectory } = await import("../client");
     const data = await getCampaignPageData();
 
     expect(data.isMockMode).toBe(false);
     expect(data.supporterDirectory).toEqual({
       title: "Endorsees List",
       lastUpdatedNote: "Updated December 2026",
+      supporters: [],
+      totalCount: 0,
+    });
+
+    global.fetch = vi.fn().mockResolvedValue({
+      ok: false,
+      status: 503,
+    } as unknown as Response);
+
+    const httpErrorDirectory = await loadSupporterDirectory("Endorsees List");
+    expect(httpErrorDirectory).toEqual({
+      title: "Endorsees List",
+      lastUpdatedNote: undefined,
       supporters: [],
       totalCount: 0,
     });

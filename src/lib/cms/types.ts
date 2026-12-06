@@ -93,10 +93,9 @@ export type OfficialLetterItem = PdfDocumentItem;
 export type CitizenAppealItem = PdfDocumentItem;
 
 export interface SupporterRow {
-  id: string;
+  serialNo: number;
   name: string;
-  location: string;
-  searchText: string;
+  maskedEmail: string;
 }
 
 export interface ParsedSupportersResult {

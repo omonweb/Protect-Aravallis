@@ -77,6 +77,7 @@ export interface TranslationDictionary {
     draftCopiedToast: string;
     signatureReminderNote: string;
     draftCopiedReminder: string;
+    appealSubject: string;
     subjectLabel: string;
     consentNote: string;
     officialLettersHeading: string;
@@ -285,9 +286,11 @@ export const TRANSLATIONS: Record<Language, TranslationDictionary> = {
         "Before sending, add your Name, City, and State/Country.",
       draftCopiedReminder:
         "Draft copied — before sending, remember to add your Name, City, and State/Country.",
+      appealSubject:
+        "NON-NEGOTIABLE REQUIREMENTS FOR CONSERVING AND PROTECTING ARAVALLIS FOR FUTURE GENERATIONS",
       subjectLabel: "Subject:",
       consentNote:
-        "Keeping CC lets us list your Name and City/State in the supporter directory below (email & phone stay private).",
+        "Keeping CC lets us list your Name and masked email (e.g. al***a@domain.com) in the supporter directory below.",
       officialLettersHeading: "Official Letters",
       officialLettersSubheading: "Official submissions to the HPC.",
       officialLettersCount: (count: number) =>
@@ -311,7 +314,7 @@ export const TRANSLATIONS: Record<Language, TranslationDictionary> = {
       defaultTitle: "Citizens Supporting the Aravallis",
       subheading: "Public directory of citizens standing together for the Aravallis.",
       countBadge: (count: number) => `${count} ${count === 1 ? "Supporter" : "Supporters"}`,
-      searchPlaceholder: "Search name or location...",
+      searchPlaceholder: "Search name or email...",
       searchAriaLabel: "Search supporters directory",
       clearSearch: "Clear search",
       colName: "Name",
@@ -510,9 +513,11 @@ export const TRANSLATIONS: Record<Language, TranslationDictionary> = {
         "भेजने से पहले अपना नाम, शहर और राज्य/देश जोड़ना न भूलें।",
       draftCopiedReminder:
         "ड्राफ्ट कॉपी हो गया — भेजने से पहले अपना नाम, शहर और राज्य/देश जोड़ना न भूलें।",
+      appealSubject:
+        "NON-NEGOTIABLE REQUIREMENTS FOR CONSERVING AND PROTECTING ARAVALLIS FOR FUTURE GENERATIONS",
       subjectLabel: "विषय:",
       consentNote:
-        "CC रखने से आपका नाम और शहर/राज्य नीचे समर्थक सूची में दिखाया जा सकेगा (ईमेल और फ़ोन निजी रहेंगे)।",
+        "CC रखने से आपका नाम और मास्क किया गया ईमेल (जैसे al***a@domain.com) नीचे समर्थक सूची में दिखाया जा सकेगा।",
       officialLettersHeading: "आधिकारिक पत्र",
       officialLettersSubheading: "एचपीसी को आधिकारिक पत्र।",
       officialLettersCount: (count: number) => `${count} आधिकारिक पत्र प्रकाशित`,
@@ -535,7 +540,7 @@ export const TRANSLATIONS: Record<Language, TranslationDictionary> = {
       defaultTitle: "अरावली का समर्थन करने वाले नागरिक",
       subheading: "अरावली के संरक्षण के लिए एकजुट नागरिकों की सार्वजनिक सूची।",
       countBadge: (count: number) => `${count} समर्थक`,
-      searchPlaceholder: "नाम या स्थान खोजें...",
+      searchPlaceholder: "नाम या ईमेल खोजें...",
       searchAriaLabel: "समर्थक सूची खोजें",
       clearSearch: "खोज साफ़ करें",
       colName: "नाम",
