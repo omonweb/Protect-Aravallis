@@ -25,29 +25,22 @@ const notoSansDevanagari = Noto_Sans_Devanagari({
   display: "swap",
 });
 
-const siteUrl =
+const siteUrl = (
   process.env.NEXT_PUBLIC_SITE_URL ||
-  "https://www.28nov26aravallibiospherereserve.org";
+  "https://www.28nov26aravallibiospherereserve.org"
+).replace(/\/$/, "");
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
-  title: "Protect the Aravallis",
+  title: {
+    default: "Protect the Aravallis | Save Aravalli Biosphere Reserve Campaign",
+    template: "%s | Protect the Aravallis",
+  },
   description:
-    "Protect the Aravallis — citizen campaign and archive safeguarding the Aravalli Biosphere Reserve across 64+ districts. Send your appeal to the SC-appointed High-Powered Committee before November 30, 2026.",
-  keywords: [
-    "Aravalli",
-    "Aravalli Biosphere Reserve",
-    "Protect the Aravallis",
-    "Save Aravalli",
-    "HPC",
-    "High-Powered Committee",
-    "environment",
-    "Delhi ridge",
-    "Haryana",
-    "Rajasthan",
-    "Gujarat",
-    "citizen appeal",
-  ],
+    "Save Aravalli and protect the Aravalli Biosphere Reserve across 64+ districts. Endorse the citizen appeal to the SC-appointed High-Powered Committee for 12 non-negotiable protections.",
+  alternates: {
+    canonical: "/",
+  },
   authors: [{ name: "Protect the Aravallis Coalition" }],
   creator: "Protect the Aravallis Coalition",
   openGraph: {
@@ -55,23 +48,25 @@ export const metadata: Metadata = {
     locale: "en_IN",
     url: siteUrl,
     siteName: "Protect the Aravallis",
-    title: "Protect the Aravallis",
+    title: "Protect the Aravallis | Save Aravalli Biosphere Reserve",
     description:
-      "Protect the Aravallis — send a citizen appeal to the SC-appointed High-Powered Committee before November 30, 2026 to safeguard the Aravalli Biosphere Reserve with 12 non-negotiable protections.",
+      "Citizen campaign and archive to save the Aravalli Hills. Endorse the appeal to the SC-appointed High-Powered Committee for 12 non-negotiable protections.",
     images: [
       {
         url: "/og-image.jpg",
         width: 1200,
         height: 630,
-        alt: "Protect the Aravallis — Aravalli Biosphere Reserve",
+        alt: "Protect the Aravallis — Save Aravalli Biosphere Reserve",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Protect the Aravallis",
+    site: "@AravalliBioS",
+    creator: "@AravalliBioS",
+    title: "Protect the Aravallis | Save Aravalli Biosphere Reserve",
     description:
-      "Protect the Aravallis — send a citizen appeal to the SC-appointed HPC before Nov 30, 2026 to safeguard the Aravalli Biosphere Reserve with 12 non-negotiable protections.",
+      "Save the Aravalli Hills — endorse the citizen appeal to the SC-appointed High-Powered Committee for 12 non-negotiable protections.",
     images: ["/og-image.jpg"],
   },
   robots: {
@@ -87,6 +82,38 @@ export const metadata: Metadata = {
   },
 };
 
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": `${siteUrl}/#organization`,
+      name: "Protect the Aravallis Coalition",
+      alternateName: [
+        "Protect the Aravallis",
+        "Save Aravalli",
+        "Save the Aravallis",
+        "Aravalli Biosphere Reserve Campaign",
+      ],
+      url: siteUrl,
+      logo: `${siteUrl}/og-image.jpg`,
+      sameAs: [
+        "https://www.instagram.com/AravalliBiosphere",
+        "https://x.com/AravalliBioS",
+      ],
+    },
+    {
+      "@type": "WebSite",
+      "@id": `${siteUrl}/#website`,
+      url: siteUrl,
+      name: "Protect the Aravallis",
+      alternateName: ["Save Aravalli", "Save the Aravallis"],
+      publisher: { "@id": `${siteUrl}/#organization` },
+      inLanguage: ["en-IN", "hi-IN"],
+    },
+  ],
+};
+
 export default function RootLayout({
   children,
 }: {
@@ -100,6 +127,10 @@ export default function RootLayout({
       className={`${lora.variable} ${plusJakartaSans.variable} ${notoSansDevanagari.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col bg-[#F4F1EA] text-[#181E1A] overflow-x-clip">
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+        />
         <LanguageProvider>{children}</LanguageProvider>
         {gaId ? <GoogleAnalytics gaId={gaId} /> : null}
       </body>
